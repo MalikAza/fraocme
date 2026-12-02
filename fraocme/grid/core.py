@@ -1,5 +1,6 @@
 """Core Grid class with optimized immutable operations."""
 
+import re
 from typing import Callable, Generic, Sequence, TypeVar
 
 from .directions import Direction
@@ -123,6 +124,119 @@ class Grid(Generic[T]):
             for x in range(min_x, max_x + 1):
                 row.append(fill if (x, y) in pos_set else default)
             data.append(row)
+        return cls(data)
+
+    @classmethod
+    def from_string(cls, raw: str, cell_parser: Callable[[str], T] = str) -> "Grid[T]":
+        """
+        Create Grid from string with custom cell parser.
+
+        Args:
+            raw: Raw string input
+            cell_parser: Function to parse each character (default: str)
+
+        Returns:
+            Grid with parsed values
+
+        Example:
+            grid = Grid.from_string("123\\n456", int)
+            # Grid[int](3x2) containing:
+            # 1 2 3
+            # 4 5 6
+        """
+        lines = raw.strip().split("\n")
+        data = tuple(tuple(cell_parser(c) for c in line) for line in lines)
+        return cls(data)
+
+    @classmethod
+    def from_digits(cls, raw: str) -> "Grid[int]":
+        """
+        Create Grid from string of single-digit integers.
+
+        Args:
+            raw: String with single-digit integers (no spaces)
+
+        Returns:
+            Grid[int] with parsed integers
+
+        Example:
+            grid = Grid.from_digits("123\\n456\\n789")
+            # Grid[int](3x3) containing:
+            # 1 2 3
+            # 4 5 6
+            # 7 8 9
+        """
+        return cls.from_string(raw, int)
+
+    @classmethod
+    def from_chars(cls, raw: str) -> "Grid[str]":
+        """
+        Create Grid from string of characters.
+
+        Args:
+            raw: String with characters
+
+        Returns:
+            Grid[str] with individual characters
+
+        Example:
+            grid = Grid.from_chars("abc\\ndef\\nghi")
+            # Grid[str](3x3) containing:
+            # a b c
+            # d e f
+            # g h i
+        """
+        return cls.from_string(raw, str)
+
+    @classmethod
+    def from_delimited(
+        cls,
+        raw: str,
+        delimiter: str | re.Pattern[str] | None = None,
+        cell_parser: Callable[[str], T] = int,
+    ) -> "Grid[T]":
+        """
+        Create Grid from delimiter-separated values.
+
+        Args:
+            raw: String with delimited values
+            delimiter: How to split each line into values:
+                - None (default): split on any run of whitespace
+                - str: literal separator (e.g. "," or "|")
+                - re.Pattern: compiled regex (e.g. re.compile(r"[,;]"))
+            cell_parser: Function to parse each value (default: int)
+
+        Returns:
+            Grid with parsed values
+
+        Example (whitespace, default):
+            grid = Grid.from_delimited("10  20 30\\n40 50 60")
+            # Grid[int](3x2) containing:
+            # 10 20 30
+            # 40 50 60
+
+        Example (literal string):
+            grid = Grid.from_delimited("a|b|c\\nd|e|f", delimiter="|", cell_parser=str)
+            # Grid[str](3x2) containing:
+            # a b c
+            # d e f
+
+        Example (regex):
+            grid = Grid.from_delimited("1,2;3\\n4;5,6", delimiter=re.compile(r"[,;]"))
+            # Grid[int](3x2) containing:
+            # 1 2 3
+            # 4 5 6
+        """
+        if delimiter is None:
+            split = str.split
+        elif isinstance(delimiter, str):
+
+            def split(line: str) -> list[str]:
+                return line.split(delimiter)
+        else:
+            split = delimiter.split
+        lines = raw.strip().split("\n")
+        data = tuple(tuple(cell_parser(cell) for cell in split(line)) for line in lines)
         return cls(data)
 
     @property
@@ -360,6 +474,30 @@ class Grid(Generic[T]):
                 if predicate((x, y), cell):
                     positions.append((x, y))
         return positions
+
+    def transpose(self) -> "Grid[T]":
+        """Transpose grid (swap rows and columns)."""
+        return Grid(tuple(zip(*self.data)))
+
+    def flip_horizontal(self) -> "Grid[T]":
+        """Flip grid horizontally (mirror left-right)."""
+        return Grid(tuple(row[::-1] for row in self.data))
+
+    def flip_vertical(self) -> "Grid[T]":
+        """Flip grid vertically (mirror top-bottom)."""
+        return Grid(self.data[::-1])
+
+    def rotate_90(self) -> "Grid[T]":
+        """Rotate grid 90 degrees clockwise."""
+        return self.transpose().flip_horizontal()
+
+    def rotate_180(self) -> "Grid[T]":
+        """Rotate grid 180 degrees."""
+        return self.flip_vertical().flip_horizontal()
+
+    def rotate_270(self) -> "Grid[T]":
+        """Rotate grid 270 degrees clockwise (or 90 counter-clockwise)."""
+        return self.transpose().flip_vertical()
 
     def __hash__(self) -> int:
         """Make Grid hashable for use in sets/dicts."""

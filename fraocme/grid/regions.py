@@ -156,7 +156,3 @@ def find_regions(
                 visited_global.update(region.positions)
 
     return regions
-
-
-Grid.flood_fill = lambda self, start, predicate: flood_fill(self, start, predicate)
-Grid.find_regions = lambda self, predicate: find_regions(self, predicate)

@@ -45,7 +45,7 @@ def char_lines(raw: str, as_int: bool = True) -> list[list[int]] | list[list[str
     """
     Parse input where each line is converted to a list of individual digits.
     Use if all rows haven't the same length.
-    Prefer Grid.from_ints() if all rows have the same length.
+    Prefer Grid.from_digits() if all rows have the same length.
 
     Args:
         as_int: If True, returns integers; if False, returns strings (default: True)

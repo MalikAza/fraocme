@@ -19,7 +19,7 @@ from fraocme.ui.colors import c
 class Day102(Solver):
     def parse(self, raw: str) -> Grid[int]:
         """Parse the input into a numeric grid."""
-        return Grid.from_ints(raw)
+        return Grid.from_digits(raw)
 
     def part1(self, grid: Grid[int]) -> int:
         """

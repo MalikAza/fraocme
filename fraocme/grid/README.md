@@ -19,9 +19,9 @@ A high-performance, immutable 2D grid system for Advent of Code puzzles.
 from fraocme.grid import Grid, NORTH, SOUTH, EAST, WEST
 
 # Parse from string
-grid = Grid.from_ints("123\n456\n789")
+grid = Grid.from_digits("123\n456\n789")
 grid = Grid.from_chars("abc\ndef\nghi")
-grid = Grid.from_dense("1 2 3\n4 5 6")  # space-separated
+grid = Grid.from_delimited("1 2 3\n4 5 6")  # space-separated
 
 # Access cells
 value = grid.at((1, 1))  # x=1, y=1 (center cell)
@@ -223,10 +223,8 @@ Position (1, 1) is the center cell with value 5
 ## Architecture Notes
 
 The grid module is organized into focused modules:
-- `core.py` - Main Grid[T] class with immutable operations
+- `core.py` - Main Grid[T] class: constructors, transformations, immutable operations
 - `directions.py` - Modern direction system with Direction dataclass
-- `parser.py` - Factory methods for grid creation
-- `transformations.py` - Rotation, flip, transpose operations
 - `pathfinding.py` - BFS, Dijkstra, A* algorithms
 - `regions.py` - Connected component analysis
 - `types.py` - Type definitions (Position)

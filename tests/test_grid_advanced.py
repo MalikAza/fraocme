@@ -253,7 +253,7 @@ class TestPrinterFunctions(unittest.TestCase):
 
     def setUp(self):
         """Create test grids."""
-        self.grid = Grid.from_ints("123\n456\n789")
+        self.grid = Grid.from_digits("123\n456\n789")
         self.char_grid = Grid.from_chars("abc\ndef\nghi")
 
     def _capture_print(self, func):
@@ -355,7 +355,7 @@ class TestGridSetOperations(unittest.TestCase):
 
     def setUp(self):
         """Create test grid."""
-        self.grid = Grid.from_ints("123\n456\n789")
+        self.grid = Grid.from_digits("123\n456\n789")
 
     def test_set_updates_value(self):
         """Test single cell update."""
@@ -458,7 +458,7 @@ class TestGridMisc(unittest.TestCase):
 
     def test_filter_positions(self):
         """Test filtering positions."""
-        grid = Grid.from_ints("123\n456\n789")
+        grid = Grid.from_digits("123\n456\n789")
         # Find all positions with value >= 6
         positions = grid.filter_positions(lambda pos, val: val >= 6)
         self.assertEqual(len(positions), 4)
@@ -512,7 +512,7 @@ class TestPrinterEdgeCases(unittest.TestCase):
     """Additional printer coverage for truncation and coords."""
 
     def setUp(self):
-        self.grid = Grid.from_ints("123\n456\n789")
+        self.grid = Grid.from_digits("123\n456\n789")
         self.char_grid = Grid.from_chars("abc\ndef\nghi")
         self.list_grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 

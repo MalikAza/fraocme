@@ -219,7 +219,7 @@ def print_grid_heatmap(
         center: Optional position to center viewport on (x, y)
 
     Example:
-        grid = Grid.from_ints("123\\n456\\n789")
+        grid = Grid.from_digits("123\\n456\\n789")
         print_grid_heatmap(grid)  # Colors: 1=red(min), 5=yellow(median), 9=green(max)
     """
     values = []
