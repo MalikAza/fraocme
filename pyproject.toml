@@ -32,7 +32,6 @@ Documentation = "https://github.com/MalikAza/fraocme#readme"
 
 [project.scripts]
 fraocme = "fraocme.cli:main"
-tests = "fraocme.test_runner:run"
 
 [tool.uv]
 package = true

@@ -310,7 +310,7 @@ class TestPublicAll(unittest.TestCase):
         checked = []
         for info in pkgutil.iter_modules(fraocme.__path__, "fraocme."):
             leaf = info.name.rsplit(".", 1)[1]
-            if leaf.startswith("_") or leaf in ("examples", "cli", "test_runner"):
+            if leaf.startswith("_") or leaf == "cli":
                 continue
             checked.append(info.name)
             with self.subTest(module=info.name):

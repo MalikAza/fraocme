@@ -7,8 +7,8 @@ Comprehensive test suite for the `fraocme` project using Python's `unittest` fra
 ### Using uv (recommended)
 
 ```bash
-# Run all tests using the project's test command
-uv run tests
+# Run all tests
+uv run --extra dev pytest
 
 # Run all tests with verbose output (direct discovery)
 uv run python -m unittest discover tests -v
@@ -22,10 +22,6 @@ uv run python -m unittest tests.test_core.TestSolver -v
 # Run specific test method
 uv run python -m unittest tests.test_core.TestSolver.test_solver_initialization -v
 ```
-
-The primary command is `uv run tests` which uses the test runner configured in `pyproject.toml`.
-
-
 
 ### Using pytest (optional)
 

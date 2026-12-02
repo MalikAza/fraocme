@@ -70,18 +70,20 @@ empty_positions = grid.filter_positions(lambda pos, val: val == '.')
 
 ## Running the Example
 
+From the `examples/` directory:
+
 ```python
-from fraocme.examples.days.day_01.solution import Day1
+from days.day_01.solution import Day1
 from pathlib import Path
 
 solver = Day1(day=1, debug=True)
-solver.set_input_dir(Path('fraocme/examples/days/day_01'))
+solver.set_input_dir(Path('days/day_01'))
 results = solver.run()
 ```
 
 Or use the CLI:
 ```bash
-fraocme run 1 --example
+fraocme run 1
 ```
 
 ## Expected Output
