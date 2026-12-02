@@ -1,6 +1,7 @@
 import time
 import traceback
 from abc import ABC, abstractmethod
+from collections.abc import Sequence
 from copy import deepcopy
 from pathlib import Path
 from typing import TypeVar
@@ -87,7 +88,7 @@ class Solver(ABC):
     # Execution
     # ─────────────────────────────────────────────────────────
 
-    def run(self, parts: list[int] = [1, 2]) -> None:
+    def run(self, parts: Sequence[int] = (1, 2)) -> dict[int, tuple[int | None, float]]:
         """Run and print results."""
         print_day_header(self.day)
         results: dict[int, tuple[int | None, float]] = {}

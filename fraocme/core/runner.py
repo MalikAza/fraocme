@@ -1,6 +1,7 @@
 import importlib
 import importlib.util
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Type
 
@@ -89,11 +90,11 @@ class Runner:
     def run_day(
         self,
         day: int,
-        parts: list[int] = [1, 2],
+        parts: Sequence[int] = (1, 2),
         debug: bool = False,
         show_traceback: bool = True,
         use_example: bool = False,
-    ) -> dict[int, tuple[int, float]]:
+    ) -> dict[int, tuple[int | None, float]]:
         """Run a specific day."""
         solver = self.load_solver(
             day, debug=debug, show_traceback=show_traceback, use_example=use_example
@@ -102,11 +103,11 @@ class Runner:
 
     def run_all(
         self,
-        parts: list[int] = [1, 2],
+        parts: Sequence[int] = (1, 2),
         debug: bool = False,
         show_traceback: bool = True,
         use_example: bool = False,
-    ) -> dict[int, dict[int, tuple[int, float]]]:
+    ) -> dict[int, dict[int, tuple[int | None, float]]]:
         """Run all available days."""
         results = {}
         for day in self.get_all_days():
