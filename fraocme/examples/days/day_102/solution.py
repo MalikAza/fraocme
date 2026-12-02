@@ -5,15 +5,15 @@ Demonstrates all the grid printer utilities for debugging and visualization.
 """
 
 from fraocme import Solver
-from fraocme.grid import Grid
-from fraocme.grid.printer import (
+from fraocme.grid import (
+    Grid,
     print_grid,
     print_grid_diff,
     print_grid_heatmap,
     print_grid_neighbors,
     print_grid_path,
 )
-from fraocme.ui.colors import c
+from fraocme.ui import c
 
 
 class Day102(Solver):
@@ -93,7 +93,7 @@ class Day102(Solver):
         self.debug(c.cyan("\n3. Region highlighting (high values):"))
         # Find region of high values (>= 7)
         high_positions = grid.filter_positions(lambda pos, val: val >= 7)
-        from fraocme.grid.regions import Region
+        from fraocme.grid import Region
 
         region = Region(frozenset(high_positions))
         self.debug(lambda: print_grid(grid, region, separator=" ", show_coords=True))

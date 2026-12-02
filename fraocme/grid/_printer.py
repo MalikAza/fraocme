@@ -3,12 +3,14 @@ from statistics import median
 from typing import TYPE_CHECKING, Any, Callable
 
 from fraocme.geometry import Position
-from fraocme.grid.directions import Direction
-
-from ..ui.colors import c
+from fraocme.grid._directions import Direction
+from fraocme.ui._colors import c
 
 if TYPE_CHECKING:
-    from .core import Grid
+    from ._core import Grid
+
+ViewportSize = tuple[int, int]
+"""Viewport size as (columns, rows) to display centered around a position."""
 
 
 def _calculate_viewport(

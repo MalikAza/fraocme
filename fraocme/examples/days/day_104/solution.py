@@ -6,10 +6,9 @@ Demonstrates BFS, Dijkstra, and A* pathfinding on grids.
 
 from fraocme import Solver
 from fraocme.geometry import manhattan_distance
-from fraocme.grid import Grid, a_star, bfs, dijkstra
-from fraocme.grid.printer import print_grid_path
-from fraocme.profiling.timer import timed
-from fraocme.ui.colors import c
+from fraocme.grid import Grid, a_star, bfs, dijkstra, print_grid_path
+from fraocme.profiling import timed
+from fraocme.ui import c
 
 
 class Day104(Solver):

@@ -1,7 +1,7 @@
 import unittest
 
 from fraocme.geometry import euclidean_distance, squared_euclidean_distance
-from fraocme.math.number_theory import (
+from fraocme.math import (
     chinese_remainder_theorem,
     digits,
     divisors,

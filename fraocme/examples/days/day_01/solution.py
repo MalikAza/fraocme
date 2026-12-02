@@ -13,8 +13,7 @@ Demonstrates all common parser functions from fraocme.common.parser:
 from fraocme import Solver
 from fraocme.parse import char_lines, ints, lines, mapped, ranges, sections
 from fraocme.ranges import print_ranges
-from fraocme.ui import print_row_stats
-from fraocme.ui.colors import c
+from fraocme.ui import c, print_row_stats
 
 
 class Day1(Solver):

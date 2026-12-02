@@ -1,4 +1,4 @@
-from .binary import (
+from ._binary import (
     clear_bit,
     count_bits,
     get_bit,
@@ -8,7 +8,7 @@ from .binary import (
     toggle_bit,
     xor_swap,
 )
-from .number_theory import (
+from ._number_theory import (
     chinese_remainder_theorem,
     digits,
     divisors,

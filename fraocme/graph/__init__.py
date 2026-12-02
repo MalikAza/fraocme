@@ -1,6 +1,7 @@
 """Graph package for node-based network utilities."""
 
-from .analysis import (
+from ._analysis import (
+    Graph,
     count_paths_dag,
     count_paths_with_length,
     enumerate_all_paths,
@@ -14,10 +15,10 @@ from .analysis import (
     paths_through_node,
     reverse_graph,
 )
-from .parser import (
+from ._parser import (
     parse_adjacency_list,
 )
-from .printer import (
+from ._printer import (
     format_bottleneck_edges,
     format_critical_nodes,
     format_edge,
@@ -32,6 +33,7 @@ from .printer import (
 )
 
 __all__ = [
+    "Graph",
     # Analysis - graph properties
     "get_all_nodes",
     "find_sources",

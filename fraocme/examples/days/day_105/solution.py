@@ -10,10 +10,9 @@ from fraocme.geometry import (
     rectangle_area,
     rectangle_points,
 )
-from fraocme.grid.core import Grid
-from fraocme.grid.printer import print_grid
+from fraocme.grid import Grid, print_grid
 from fraocme.parse import coordinates
-from fraocme.ui.colors import c
+from fraocme.ui import c
 
 
 class Day5(Solver):

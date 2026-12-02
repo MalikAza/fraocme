@@ -344,7 +344,7 @@ class TestStats(unittest.TestCase):
 
     def test_stats_print_day(self):
         """Test print_stats_day function."""
-        from fraocme.profiling import printer
+        from fraocme.profiling import _printer as printer
 
         stats = Stats(path=self.stats_file)
         results = {1: (42, 100.0)}
@@ -363,7 +363,7 @@ class TestStats(unittest.TestCase):
 
     def test_stats_print_day_no_stats(self):
         """Test print_stats_day with missing day."""
-        from fraocme.profiling import printer
+        from fraocme.profiling import _printer as printer
 
         stats = Stats(path=self.stats_file)
 
@@ -381,7 +381,7 @@ class TestStats(unittest.TestCase):
         """Test print_stats_summary_table with no data."""
         import re
 
-        from fraocme.profiling import printer
+        from fraocme.profiling import _printer as printer
 
         stats = Stats(path=self.stats_file)
 
@@ -403,7 +403,7 @@ class TestStats(unittest.TestCase):
 
     def test_stats_print_day_best_only(self):
         """Test print_stats_day with best_only flag."""
-        from fraocme.profiling import printer
+        from fraocme.profiling import _printer as printer
 
         stats = Stats(path=self.stats_file)
         results = {1: (42, 100.0), 2: (99, 200.0)}
@@ -428,7 +428,7 @@ class TestStats(unittest.TestCase):
         """Test print_stats_summary_table with data."""
         import re
 
-        from fraocme.profiling import printer
+        from fraocme.profiling import _printer as printer
 
         stats = Stats(path=self.stats_file)
         results1 = {1: (42, 100.0), 2: (99, 200.0)}
@@ -452,7 +452,7 @@ class TestStats(unittest.TestCase):
     def test_stats_print_all_best_only(self):
         """Test print_stats_summary_table with best_only
         flag (no direct param, just call)."""
-        from fraocme.profiling import printer
+        from fraocme.profiling import _printer as printer
 
         stats = Stats(path=self.stats_file)
         results1 = {1: (42, 100.0), 2: (99, 200.0)}
@@ -480,7 +480,7 @@ class TestStats(unittest.TestCase):
 
     def test_stats_print_day_with_partial_results(self):
         """Test print_stats_day when only one part has data."""
-        from fraocme.profiling import printer
+        from fraocme.profiling import _printer as printer
 
         stats = Stats(path=self.stats_file)
         results = {1: (42, 100.0)}  # Only part 1
@@ -501,7 +501,7 @@ class TestStats(unittest.TestCase):
 
     def test_stats_color_time_str_none(self):
         """Test color_time_str colors None times as muted."""
-        from fraocme.profiling import printer
+        from fraocme.profiling import _printer as printer
 
         colored = printer.color_time_str(None, "-")
         self.assertIn("-", colored)

@@ -1,5 +1,5 @@
 from fraocme.ui import c
-from fraocme.ui.printer import print_header
+from fraocme.ui._printer import print_header
 
 
 def print_stats_day(day: int, data: dict, best_only: bool = False):
@@ -7,7 +7,7 @@ def print_stats_day(day: int, data: dict, best_only: bool = False):
         print(c.warning(f"No stats for day {day}"))
         return
 
-    from fraocme.ui.printer import print_section
+    from fraocme.ui._printer import print_section
 
     print_section(f"Day {day}")
 

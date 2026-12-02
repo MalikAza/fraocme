@@ -5,13 +5,15 @@ Demonstrates grid animation functions for visualizing movement and simulations.
 """
 
 from fraocme import Solver
-from fraocme.grid import NORTH, Grid, turn_right
-from fraocme.grid.printer import (
+from fraocme.grid import (
+    NORTH,
+    Grid,
     print_grid,
     print_grid_animated,
     print_grid_animated_with_direction,
+    turn_right,
 )
-from fraocme.ui.colors import c
+from fraocme.ui import c
 
 
 class Day103(Solver):

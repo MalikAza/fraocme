@@ -15,7 +15,7 @@ from fraocme.grid import (
     Grid,
     turn_right,
 )
-from fraocme.ui.colors import c
+from fraocme.ui import c
 
 
 class Day101(Solver):

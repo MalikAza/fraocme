@@ -1,5 +1,5 @@
-from .colors import Colors, c
-from .printer import (
+from ._colors import Colors, c
+from ._printer import (
     print_dict_head,
     print_dict_row,
     print_header,

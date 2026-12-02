@@ -5,7 +5,7 @@ from typing import Callable, Generic, Sequence, TypeVar
 
 from fraocme.geometry import Position
 
-from .directions import Direction
+from ._directions import Direction
 
 T = TypeVar("T")
 U = TypeVar("U")

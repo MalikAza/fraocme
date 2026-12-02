@@ -20,7 +20,7 @@ from fraocme.ranges import (
     ranges_overlap,
     within_range,
 )
-from fraocme.ui.colors import c
+from fraocme.ui import c
 
 
 class Day4(Solver):

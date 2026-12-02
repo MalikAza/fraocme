@@ -325,8 +325,8 @@ class TestCmdRun(unittest.TestCase):
 class TestCmdStats(unittest.TestCase):
     """Test cmd_stats function."""
 
-    @patch("fraocme.profiling.printer.print_stats_day")
-    @patch("fraocme.profiling.printer.print_stats_summary_table")
+    @patch("fraocme.profiling._printer.print_stats_day")
+    @patch("fraocme.profiling._printer.print_stats_summary_table")
     @patch("fraocme.cli.print_header")
     @patch("fraocme.cli.Stats")
     def test_cmd_stats_all(
@@ -353,7 +353,7 @@ class TestCmdStats(unittest.TestCase):
         self.assertEqual(mock_stats_day.call_count, 2)
         mock_summary_table.assert_not_called()
 
-    @patch("fraocme.profiling.printer.print_stats_day")
+    @patch("fraocme.profiling._printer.print_stats_day")
     @patch("fraocme.cli.print_header")
     @patch("fraocme.cli.Stats")
     def test_cmd_stats_specific_day(
@@ -376,7 +376,7 @@ class TestCmdStats(unittest.TestCase):
             5, mock_stats.get_day.return_value, best_only=False
         )
 
-    @patch("fraocme.profiling.printer.print_stats_summary_table")
+    @patch("fraocme.profiling._printer.print_stats_summary_table")
     @patch("fraocme.cli.print_header")
     @patch("fraocme.cli.Stats")
     def test_cmd_stats_best_only(

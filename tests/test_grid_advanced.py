@@ -9,19 +9,17 @@ from fraocme.geometry import chebyshev_distance, manhattan_distance
 from fraocme.grid import (
     CARDINALS,
     DIAGONALS,
-    Grid,
-)
-from fraocme.grid.directions import (
     EAST,
     NORTH,
     WEST,
+    Grid,
+    a_star,
+    bfs,
+    dijkstra,
     direction_from_delta,
+    find_regions,
+    flood_fill,
     opposite,
-    turn_left,
-    turn_right,
-)
-from fraocme.grid.pathfinding import a_star, bfs, dijkstra
-from fraocme.grid.printer import (
     print_grid,
     print_grid_animated,
     print_grid_animated_with_direction,
@@ -29,8 +27,9 @@ from fraocme.grid.printer import (
     print_grid_heatmap,
     print_grid_neighbors,
     print_grid_path,
+    turn_left,
+    turn_right,
 )
-from fraocme.grid.regions import find_regions, flood_fill
 
 
 class TestPathfinding(unittest.TestCase):
@@ -311,7 +310,7 @@ class TestPrinterFunctions(unittest.TestCase):
 
     def test_print_grid_animated_with_direction(self):
         """Test animated grid with direction."""
-        from fraocme.grid.directions import EAST
+        from fraocme.grid import EAST
 
         positions = [(0, 0), (1, 0), (2, 0)]
         directions = [EAST, EAST, EAST]

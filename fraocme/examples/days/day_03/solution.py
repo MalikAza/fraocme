@@ -22,7 +22,7 @@ from fraocme.math import (
     wrap,
 )
 from fraocme.parse import ints, sections
-from fraocme.ui.colors import c
+from fraocme.ui import c
 
 
 class Day3(Solver):

@@ -7,8 +7,8 @@ from typing import Callable, TypeVar
 
 from fraocme.geometry import Position
 
-from .core import Grid
-from .directions import CARDINALS, Direction
+from ._core import Grid
+from ._directions import CARDINALS, Direction
 
 T = TypeVar("T")
 

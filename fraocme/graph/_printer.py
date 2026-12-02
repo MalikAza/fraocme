@@ -5,7 +5,7 @@ These format pre-computed data - they don't do computation themselves.
 User computes data with graph functions, then formats for display.
 """
 
-from fraocme.ui.colors import c
+from fraocme.ui._colors import c
 
 # =============================================================================
 # SIMPLE VALUE FORMATTERS

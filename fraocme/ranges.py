@@ -5,7 +5,7 @@ Range-related utilities split from utils.py
 import statistics
 from enum import Enum
 
-from fraocme.ui.colors import c
+from fraocme.ui._colors import c
 
 
 class RangeMode(Enum):

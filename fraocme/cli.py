@@ -1,11 +1,11 @@
 import argparse
 import sys
 
-from fraocme.ui.printer import print_header
+from fraocme.ui._printer import print_header
 
-from .core.runner import Runner
-from .profiling.stats import Stats
-from .ui.colors import c
+from .core._runner import Runner
+from .profiling._stats import Stats
+from .ui._colors import c
 
 
 def main():
@@ -148,7 +148,7 @@ def cmd_stats(args):
     """Handle stats command."""
     print_header("Profiling Statistics")
     stats = Stats()
-    from fraocme.profiling.printer import print_stats_day, print_stats_summary_table
+    from fraocme.profiling._printer import print_stats_day, print_stats_summary_table
 
     if args.reset:
         if args.all:

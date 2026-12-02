@@ -24,7 +24,7 @@ from fraocme.sequences import (
     unique,
     windows,
 )
-from fraocme.ui.colors import c
+from fraocme.ui import c
 
 
 class Day2(Solver):

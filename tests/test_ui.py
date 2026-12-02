@@ -2,14 +2,8 @@ import sys
 import unittest
 from io import StringIO
 
-from fraocme.ui.colors import Colors, c
-from fraocme.ui.printer import (
-    print_day_header,
-    print_header,
-    print_part_error,
-    print_part_result,
-    print_section,
-)
+from fraocme.ui import Colors, c, print_header, print_section
+from fraocme.ui._printer import print_day_header, print_part_error, print_part_result
 
 
 class TestColors(unittest.TestCase):
