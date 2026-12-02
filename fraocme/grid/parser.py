@@ -86,42 +86,58 @@ def from_chars(raw: str) -> Grid[str]:
 
 
 def from_dense(
-    raw: str, delimiter: str = " ", cell_parser: Callable[[str], T] = int
+    raw: str,
+    delimiter: str | re.Pattern[str] | None = None,
+    cell_parser: Callable[[str], T] = int,
 ) -> Grid[T]:
     """
     Create Grid from delimiter-separated values.
 
     Args:
         raw: String with delimited values
-        delimiter: Separator between values (default: space)
+        delimiter: How to split each line into values:
+            - None (default): split on any run of whitespace
+            - str: literal separator (e.g. "," or "|")
+            - re.Pattern: compiled regex (e.g. re.compile(r"[,;]"))
         cell_parser: Function to parse each value (default: int)
 
     Returns:
         Grid with parsed values
 
-    Example input:
-        "10 20 30\\n40 50 60"
-
-    Example usage:
-        grid = Grid.from_dense("10 20 30\\n40 50 60")
+    Example (whitespace, default):
+        grid = Grid.from_dense("10  20 30\\n40 50 60")
 
     Returns:
         Grid[int](3x2) containing:
         10 20 30
         40 50 60
 
-    With custom delimiter:
-        grid = Grid.from_dense("a,b,c\\nd,e,f", delimiter=",", cell_parser=str)
+    Example (literal string):
+        grid = Grid.from_dense("a|b|c\\nd|e|f", delimiter="|", cell_parser=str)
 
     Returns:
         Grid[str](3x2) containing:
         a b c
         d e f
+
+    Example (regex):
+        grid = Grid.from_dense("1,2;3\\n4;5,6", delimiter=re.compile(r"[,;]"))
+
+    Returns:
+        Grid[int](3x2) containing:
+        1 2 3
+        4 5 6
     """
+    if delimiter is None:
+        split = str.split
+    elif isinstance(delimiter, str):
+
+        def split(line: str) -> list[str]:
+            return line.split(delimiter)
+    else:
+        split = delimiter.split
     lines = raw.strip().split("\n")
-    data = tuple(
-        tuple(cell_parser(cell) for cell in re.split(delimiter, line)) for line in lines
-    )
+    data = tuple(tuple(cell_parser(cell) for cell in split(line)) for line in lines)
     return Grid(data)
 
 
