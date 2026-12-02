@@ -214,6 +214,8 @@ This allows adding more examples in each category as needed.
 
 ## Running Examples
 
+Run these commands from this directory (`cd examples`): `fraocme run` looks for `./days`.
+
 ### Run a specific example:
 ```bash
 fraocme run <day> --debug
