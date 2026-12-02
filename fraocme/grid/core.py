@@ -1,5 +1,6 @@
 """Core Grid class with optimized immutable operations."""
 
+import re
 from typing import Callable, Generic, Sequence, TypeVar
 
 from .directions import Direction
@@ -17,14 +18,14 @@ class Grid(Generic[T]):
     Supports lazy indexing, efficient transformations, and neighbor queries.
 
     Position convention: (x, y) where x is column, y is row.
-    Grid access: grid[y][x] or grid.at(x, y)
+    Grid access: grid.at((x, y)); raw rows via grid.data[y].
 
     Example:
         grid = Grid.from_chars("abc\ndef")    # 3x2 grid of strings
         grid.width, grid.height               # (3, 2)
-        grid.at(1, 0)                         # 'b'
-        grid = grid.set(0, 1, "z")            # structural sharing copy
-        grid.transpose()[0]                   # first column after transpose
+        grid.at((1, 0))                       # 'b'
+        grid = grid.set((0, 1), "z")          # structural sharing copy
+        grid.transpose().data[0]             # first column after transpose
     """
 
     __slots__ = ("data", "_index", "_width", "_height")
@@ -125,6 +126,119 @@ class Grid(Generic[T]):
             data.append(row)
         return cls(data)
 
+    @classmethod
+    def from_string(cls, raw: str, cell_parser: Callable[[str], T] = str) -> "Grid[T]":
+        """
+        Create Grid from string with custom cell parser.
+
+        Args:
+            raw: Raw string input
+            cell_parser: Function to parse each character (default: str)
+
+        Returns:
+            Grid with parsed values
+
+        Example:
+            grid = Grid.from_string("123\\n456", int)
+            # Grid[int](3x2) containing:
+            # 1 2 3
+            # 4 5 6
+        """
+        lines = raw.strip().split("\n")
+        data = tuple(tuple(cell_parser(c) for c in line) for line in lines)
+        return cls(data)
+
+    @classmethod
+    def from_digits(cls, raw: str) -> "Grid[int]":
+        """
+        Create Grid from string of single-digit integers.
+
+        Args:
+            raw: String with single-digit integers (no spaces)
+
+        Returns:
+            Grid[int] with parsed integers
+
+        Example:
+            grid = Grid.from_digits("123\\n456\\n789")
+            # Grid[int](3x3) containing:
+            # 1 2 3
+            # 4 5 6
+            # 7 8 9
+        """
+        return cls.from_string(raw, int)
+
+    @classmethod
+    def from_chars(cls, raw: str) -> "Grid[str]":
+        """
+        Create Grid from string of characters.
+
+        Args:
+            raw: String with characters
+
+        Returns:
+            Grid[str] with individual characters
+
+        Example:
+            grid = Grid.from_chars("abc\\ndef\\nghi")
+            # Grid[str](3x3) containing:
+            # a b c
+            # d e f
+            # g h i
+        """
+        return cls.from_string(raw, str)
+
+    @classmethod
+    def from_delimited(
+        cls,
+        raw: str,
+        delimiter: str | re.Pattern[str] | None = None,
+        cell_parser: Callable[[str], T] = int,
+    ) -> "Grid[T]":
+        """
+        Create Grid from delimiter-separated values.
+
+        Args:
+            raw: String with delimited values
+            delimiter: How to split each line into values:
+                - None (default): split on any run of whitespace
+                - str: literal separator (e.g. "," or "|")
+                - re.Pattern: compiled regex (e.g. re.compile(r"[,;]"))
+            cell_parser: Function to parse each value (default: int)
+
+        Returns:
+            Grid with parsed values
+
+        Example (whitespace, default):
+            grid = Grid.from_delimited("10  20 30\\n40 50 60")
+            # Grid[int](3x2) containing:
+            # 10 20 30
+            # 40 50 60
+
+        Example (literal string):
+            grid = Grid.from_delimited("a|b|c\\nd|e|f", delimiter="|", cell_parser=str)
+            # Grid[str](3x2) containing:
+            # a b c
+            # d e f
+
+        Example (regex):
+            grid = Grid.from_delimited("1,2;3\\n4;5,6", delimiter=re.compile(r"[,;]"))
+            # Grid[int](3x2) containing:
+            # 1 2 3
+            # 4 5 6
+        """
+        if delimiter is None:
+            split = str.split
+        elif isinstance(delimiter, str):
+
+            def split(line: str) -> list[str]:
+                return line.split(delimiter)
+        else:
+            split = delimiter.split
+        lines = raw.strip().split("\n")
+        data = tuple(tuple(cell_parser(cell) for cell in split(line)) for line in lines)
+        return cls(data)
+
     @property
     def width(self) -> int:
         """Get grid width (number of columns)."""
@@ -140,13 +254,12 @@ class Grid(Generic[T]):
         """Get grid dimensions as (width, height)."""
         return (self._width, self._height)
 
-    def at(self, x: int, y: int) -> T:
+    def at(self, pos: Position) -> T:
         """
         Get value at position (x, y).
 
         Args:
-            x: Column index
-            y: Row index
+            pos: (x, y) position
 
         Returns:
             Value at the position
@@ -154,35 +267,28 @@ class Grid(Generic[T]):
         Raises:
             IndexError: If position is out of bounds
         """
+        x, y = pos
         return self.data[y][x]
-
-    def __getitem__(self, key: int) -> tuple[T, ...]:
-        """
-        Support subscript access: grid[y] returns row tuple.
-
-        Enables grid[y][x] syntax for cell access.
-        """
-        return self.data[key]
 
     def in_bounds(self, pos: Position) -> bool:
         """Check if position is within grid boundaries."""
         x, y = pos
         return 0 <= x < self.width and 0 <= y < self.height
 
-    def set(self, x: int, y: int, value: T) -> "Grid[T]":
+    def set(self, pos: Position, value: T) -> "Grid[T]":
         """
         Create new Grid with updated value at (x, y).
 
         Uses structural sharing - only copies the affected row.
 
         Args:
-            x: Column index
-            y: Row index
+            pos: (x, y) position
             value: New value
 
         Returns:
             New Grid instance with the change
         """
+        x, y = pos
         # Create new row with updated value
         old_row = self.data[y]
         new_row = old_row[:x] + (value,) + old_row[x + 1 :]
@@ -270,8 +376,8 @@ class Grid(Generic[T]):
 
         object.__setattr__(self, "_index", index)
 
-    def get_neighbors(
-        self, pos: Position, ring: int = 1, include_diagonals: bool = True
+    def neighbors(
+        self, pos: Position, ring: int = 1, include_diagonals: bool = False
     ) -> list[Position]:
         """
         Get all neighbor positions at a specific ring distance.
@@ -281,17 +387,17 @@ class Grid(Generic[T]):
         Args:
             pos: Center position
             ring: Distance ring (1 = immediate neighbors, 2 = next layer, etc.)
-            include_diagonals: Whether to include diagonal neighbors
+            include_diagonals: Whether to include diagonal neighbors (default: False)
 
         Returns:
             List of valid in-bounds neighbor positions at the specified ring
 
         Example:
             grid = Grid.from_chars("abc\ndef\nghi")
-            grid.get_neighbors((1, 1))
-            # [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
-            grid.get_neighbors((1, 1), include_diagonals=False)
+            grid.neighbors((1, 1))
             # [(1, 0), (2, 1), (1, 2), (0, 1)]
+            grid.neighbors((1, 1), include_diagonals=True)
+            # [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
         """
         x, y = pos
         neighbors = []
@@ -314,29 +420,6 @@ class Grid(Generic[T]):
                             neighbors.append(neighbor)
 
         return neighbors
-
-    def get_neighbor_values(
-        self, pos: Position, ring: int = 1, include_diagonals: bool = True
-    ) -> list[tuple[Position, T]]:
-        """
-        Get all neighbor positions with their values at a specific ring distance.
-
-        Args:
-            pos: Center position
-            ring: Distance ring
-            include_diagonals: Whether to include diagonal neighbors
-
-        Example:
-            grid = Grid.from_chars("abc\ndef\nghi")
-            grid.get_neighbor_values((1, 1), include_diagonals=False)
-
-        Returns:
-            List of (position, value) tuples for neighbors at the specified ring
-            [((1, 0), 'b'), ((2, 1), 'f'), ((1, 2), 'h'), ((0, 1), 'd')]
-
-        """
-        neighbors = self.get_neighbors(pos, ring, include_diagonals)
-        return [(neighbor, self.at(*neighbor)) for neighbor in neighbors]
 
     def neighbor(
         self, pos: Position, direction: Direction, distance: int = 1
@@ -391,6 +474,30 @@ class Grid(Generic[T]):
                 if predicate((x, y), cell):
                     positions.append((x, y))
         return positions
+
+    def transpose(self) -> "Grid[T]":
+        """Transpose grid (swap rows and columns)."""
+        return Grid(tuple(zip(*self.data)))
+
+    def flip_horizontal(self) -> "Grid[T]":
+        """Flip grid horizontally (mirror left-right)."""
+        return Grid(tuple(row[::-1] for row in self.data))
+
+    def flip_vertical(self) -> "Grid[T]":
+        """Flip grid vertically (mirror top-bottom)."""
+        return Grid(self.data[::-1])
+
+    def rotate_90(self) -> "Grid[T]":
+        """Rotate grid 90 degrees clockwise."""
+        return self.transpose().flip_horizontal()
+
+    def rotate_180(self) -> "Grid[T]":
+        """Rotate grid 180 degrees."""
+        return self.flip_vertical().flip_horizontal()
+
+    def rotate_270(self) -> "Grid[T]":
+        """Rotate grid 270 degrees clockwise (or 90 counter-clockwise)."""
+        return self.transpose().flip_vertical()
 
     def __hash__(self) -> int:
         """Make Grid hashable for use in sets/dicts."""

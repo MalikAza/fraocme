@@ -293,7 +293,7 @@ parts = digits(1234)            # [1,2,3,4]
 grid = Grid.from_chars(raw)
 pos = grid.find_first("S")
 next_pos = grid.neighbor(pos, NORTH)
-value = grid.at(x, y)
+value = grid.at((x, y))
 ```     return result
     
     def part2(self, data):
@@ -306,7 +306,7 @@ value = grid.at(x, y)
 grid = Grid.from_chars(raw)
 pos = grid.find_first("S")
 next_pos = grid.neighbor(pos, NORTH)
-value = grid.at(x, y)
+value = grid.at((x, y))
 ```
 
 ### Debugging

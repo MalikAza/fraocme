@@ -184,39 +184,39 @@ class TestTransformations(unittest.TestCase):
     def test_rotate_90(self):
         """Test 90-degree clockwise rotation."""
         rotated = self.grid.rotate_90()
-        self.assertEqual(rotated.at(0, 0), "g")
-        self.assertEqual(rotated.at(2, 2), "c")
+        self.assertEqual(rotated.at((0, 0)), "g")
+        self.assertEqual(rotated.at((2, 2)), "c")
 
     def test_rotate_180(self):
         """Test 180-degree rotation."""
         rotated = self.grid.rotate_180()
-        self.assertEqual(rotated.at(0, 0), "i")
-        self.assertEqual(rotated.at(2, 2), "a")
+        self.assertEqual(rotated.at((0, 0)), "i")
+        self.assertEqual(rotated.at((2, 2)), "a")
 
     def test_rotate_270(self):
         """Test 270-degree rotation."""
         rotated = self.grid.rotate_270()
-        self.assertEqual(rotated.at(0, 0), "c")
-        self.assertEqual(rotated.at(2, 2), "g")
+        self.assertEqual(rotated.at((0, 0)), "c")
+        self.assertEqual(rotated.at((2, 2)), "g")
 
     def test_flip_horizontal(self):
         """Test horizontal flip."""
         flipped = self.grid.flip_horizontal()
-        self.assertEqual(flipped.at(0, 0), "c")
-        self.assertEqual(flipped.at(2, 0), "a")
+        self.assertEqual(flipped.at((0, 0)), "c")
+        self.assertEqual(flipped.at((2, 0)), "a")
 
     def test_flip_vertical(self):
         """Test vertical flip."""
         flipped = self.grid.flip_vertical()
-        self.assertEqual(flipped.at(0, 0), "g")
-        self.assertEqual(flipped.at(0, 2), "a")
+        self.assertEqual(flipped.at((0, 0)), "g")
+        self.assertEqual(flipped.at((0, 2)), "a")
 
     def test_transpose(self):
         """Test matrix transpose."""
         transposed = self.grid.transpose()
-        self.assertEqual(transposed.at(0, 0), "a")
-        self.assertEqual(transposed.at(1, 0), "d")
-        self.assertEqual(transposed.at(0, 1), "b")
+        self.assertEqual(transposed.at((0, 0)), "a")
+        self.assertEqual(transposed.at((1, 0)), "d")
+        self.assertEqual(transposed.at((0, 1)), "b")
         self.assertEqual(transposed.dimensions, (3, 3))
 
 
@@ -226,25 +226,25 @@ class TestRegions(unittest.TestCase):
     def test_flood_fill_basic(self):
         """Test basic flood fill."""
         grid = Grid.from_chars("...\n.#.\n...")
-        region = flood_fill(grid, (0, 0), predicate=lambda val: val != "#")
+        region = flood_fill(grid, (0, 0), predicate=lambda pos, val: val != "#")
         self.assertEqual(region.size, 8)  # All cells except #
 
     def test_flood_fill_enclosed(self):
         """Test flood fill doesn't cross boundaries."""
         grid = Grid.from_chars("###\n#.#\n###")
-        region = flood_fill(grid, (1, 1), predicate=lambda val: val != "#")
+        region = flood_fill(grid, (1, 1), predicate=lambda pos, val: val != "#")
         self.assertEqual(region.size, 1)  # Only center cell
 
     def test_flood_fill_by_value(self):
         """Test flood fill targeting specific values."""
         grid = Grid.from_chars("aaa\naab\naaa")
-        region = flood_fill(grid, (0, 0), predicate=lambda val: val == "a")
+        region = flood_fill(grid, (0, 0), predicate=lambda pos, val: val == "a")
         self.assertEqual(region.size, 8)
 
     def test_find_regions_multiple(self):
         """Test finding multiple disconnected regions."""
         grid = Grid.from_chars(".#.\n###\n.#.")
-        regions = find_regions(grid, predicate=lambda val: val == ".")
+        regions = find_regions(grid, predicate=lambda pos, val: val == ".")
         self.assertEqual(len(regions), 4)  # 4 corner regions
 
 
@@ -253,7 +253,7 @@ class TestPrinterFunctions(unittest.TestCase):
 
     def setUp(self):
         """Create test grids."""
-        self.grid = Grid.from_ints("123\n456\n789")
+        self.grid = Grid.from_digits("123\n456\n789")
         self.char_grid = Grid.from_chars("abc\ndef\nghi")
 
     def _capture_print(self, func):
@@ -288,7 +288,7 @@ class TestPrinterFunctions(unittest.TestCase):
     def test_print_grid_diff(self):
         """Test diff printing."""
         grid1 = Grid.from_chars("abc\ndef\nghi")
-        grid2 = grid1.set(1, 1, "X")
+        grid2 = grid1.set((1, 1), "X")
         output = self._capture_print(lambda: print_grid_diff(grid1, grid2))
         self.assertIn("X", output)
 
@@ -355,28 +355,28 @@ class TestGridSetOperations(unittest.TestCase):
 
     def setUp(self):
         """Create test grid."""
-        self.grid = Grid.from_ints("123\n456\n789")
+        self.grid = Grid.from_digits("123\n456\n789")
 
     def test_set_updates_value(self):
         """Test single cell update."""
-        new_grid = self.grid.set(1, 1, 99)
-        self.assertEqual(new_grid.at(1, 1), 99)
-        self.assertEqual(self.grid.at(1, 1), 5)  # Original unchanged
+        new_grid = self.grid.set((1, 1), 99)
+        self.assertEqual(new_grid.at((1, 1)), 99)
+        self.assertEqual(self.grid.at((1, 1)), 5)  # Original unchanged
 
     def test_bulk_set(self):
         """Test multiple cell updates."""
         changes = {(0, 0): 0, (2, 2): 0, (1, 1): 0}
         new_grid = self.grid.bulk_set(changes)
-        self.assertEqual(new_grid.at(0, 0), 0)
-        self.assertEqual(new_grid.at(2, 2), 0)
-        self.assertEqual(new_grid.at(1, 1), 0)
-        self.assertEqual(new_grid.at(0, 1), 4)  # Unchanged
+        self.assertEqual(new_grid.at((0, 0)), 0)
+        self.assertEqual(new_grid.at((2, 2)), 0)
+        self.assertEqual(new_grid.at((1, 1)), 0)
+        self.assertEqual(new_grid.at((0, 1)), 4)  # Unchanged
 
     def test_map_transform(self):
         """Test map function."""
         doubled = self.grid.map(lambda x: x * 2)
-        self.assertEqual(doubled.at(0, 0), 2)
-        self.assertEqual(doubled.at(1, 1), 10)
+        self.assertEqual(doubled.at((0, 0)), 2)
+        self.assertEqual(doubled.at((1, 1)), 10)
 
 
 class TestGridEdgeCases(unittest.TestCase):
@@ -403,10 +403,10 @@ class TestGridEdgeCases(unittest.TestCase):
         grid = Grid.from_chars("ab\ncd")
         self.assertIsNone(grid.neighbor((0, 0), NORTH, distance=5))
 
-    def test_get_neighbors_ring_two_cardinal_only(self):
+    def test_neighbors_ring_two_cardinal_only(self):
         """Ring>1 cardinal neighbor lookup returns expected positions."""
         grid = Grid.from_chars(".....\n.....\n.....\n.....\n.....")
-        neighbors = grid.get_neighbors((2, 2), ring=2, include_diagonals=False)
+        neighbors = grid.neighbors((2, 2), ring=2, include_diagonals=False)
         neighbor_set = set(neighbors)
         expected = {(2, 0), (4, 2), (2, 4), (0, 2)}
         self.assertTrue(expected.issubset(neighbor_set))
@@ -458,7 +458,7 @@ class TestGridMisc(unittest.TestCase):
 
     def test_filter_positions(self):
         """Test filtering positions."""
-        grid = Grid.from_ints("123\n456\n789")
+        grid = Grid.from_digits("123\n456\n789")
         # Find all positions with value >= 6
         positions = grid.filter_positions(lambda pos, val: val >= 6)
         self.assertEqual(len(positions), 4)
@@ -481,24 +481,30 @@ class TestDirectionsHelpers(unittest.TestCase):
 
 
 class TestRegionsEdge(unittest.TestCase):
-    """Region edge cases and predicate normalization."""
+    """Region edge cases."""
 
     def test_flood_fill_value_predicate(self):
-        """Value-based predicate hits normalization branch."""
+        """Predicate (pos, value) can compare values."""
         grid = Grid.from_chars("aa\nab")
-        region = flood_fill(grid, (0, 0), "a")
+        region = flood_fill(grid, (0, 0), lambda pos, val: val == "a")
+        self.assertEqual(region.size, 3)
+
+    def test_flood_fill_position_predicate(self):
+        """Predicate receives the position too."""
+        grid = Grid.from_chars("aaa\naaa")
+        region = flood_fill(grid, (0, 0), lambda pos, val: pos[1] == 0)
         self.assertEqual(region.size, 3)
 
     def test_flood_fill_out_of_bounds(self):
         """Out-of-bounds start yields empty region."""
         grid = Grid.from_chars("...")
-        region = flood_fill(grid, (-1, -1), predicate=lambda v: True)
+        region = flood_fill(grid, (-1, -1), predicate=lambda pos, v: True)
         self.assertEqual(region.size, 0)
 
     def test_find_regions_none_match(self):
         """No matching cells returns empty list."""
         grid = Grid.from_chars("###")
-        regions = find_regions(grid, predicate=lambda v: v == ".")
+        regions = find_regions(grid, predicate=lambda pos, v: v == ".")
         self.assertEqual(regions, [])
 
 
@@ -506,7 +512,7 @@ class TestPrinterEdgeCases(unittest.TestCase):
     """Additional printer coverage for truncation and coords."""
 
     def setUp(self):
-        self.grid = Grid.from_ints("123\n456\n789")
+        self.grid = Grid.from_digits("123\n456\n789")
         self.char_grid = Grid.from_chars("abc\ndef\nghi")
         self.list_grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 

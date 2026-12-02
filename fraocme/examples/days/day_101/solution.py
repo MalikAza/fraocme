@@ -60,7 +60,7 @@ class Day101(Solver):
                 break
 
             # Check what's at the next position
-            next_cell = grid.at(*next_pos)
+            next_cell = grid.at(next_pos)
 
             if next_cell == "#":
                 # Obstacle ahead - turn right
@@ -110,7 +110,7 @@ class Day101(Solver):
 
         for test_idx, obstacle_pos in enumerate(empty_positions):
             # Create new grid with obstacle
-            test_grid = grid.set(*obstacle_pos, "#")
+            test_grid = grid.set(obstacle_pos, "#")
 
             # Simulate movement with loop detection
             if self._creates_loop(test_grid, start):
@@ -150,7 +150,7 @@ class Day101(Solver):
                 return False
 
             # Check what's ahead
-            next_cell = grid.at(*next_pos)
+            next_cell = grid.at(next_pos)
 
             if next_cell == "#":
                 # Turn right at obstacle

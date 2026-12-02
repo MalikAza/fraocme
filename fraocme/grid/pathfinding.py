@@ -90,7 +90,7 @@ def bfs(
             next_pos = grid.neighbor(current, direction)
 
             if next_pos and next_pos not in visited:
-                if is_walkable(next_pos, grid.at(*next_pos)):
+                if is_walkable(next_pos, grid.at(next_pos)):
                     visited.add(next_pos)
                     queue.append((next_pos, path + [next_pos]))
 
@@ -142,7 +142,7 @@ def dijkstra(
 
             if next_pos and next_pos not in visited:
                 move_cost = cost_fn(
-                    current, grid.at(*current), next_pos, grid.at(*next_pos)
+                    current, grid.at(current), next_pos, grid.at(next_pos)
                 )
                 new_cost = current_cost + move_cost
 
@@ -203,7 +203,7 @@ def a_star(
 
             if next_pos and next_pos not in visited:
                 move_cost = cost_fn(
-                    current, grid.at(*current), next_pos, grid.at(*next_pos)
+                    current, grid.at(current), next_pos, grid.at(next_pos)
                 )
                 tentative_g = g_score + move_cost
 

@@ -19,13 +19,12 @@ A high-performance, immutable 2D grid system for Advent of Code puzzles.
 from fraocme.grid import Grid, NORTH, SOUTH, EAST, WEST
 
 # Parse from string
-grid = Grid.from_ints("123\n456\n789")
+grid = Grid.from_digits("123\n456\n789")
 grid = Grid.from_chars("abc\ndef\nghi")
-grid = Grid.from_dense("1 2 3\n4 5 6")  # space-separated
+grid = Grid.from_delimited("1 2 3\n4 5 6")  # space-separated
 
 # Access cells
-value = grid.at(1, 1)  # x=1, y=1 (center cell)
-value = grid[1][1]     # also works (row, then column)
+value = grid.at((1, 1))  # x=1, y=1 (center cell)
 
 # Grid properties
 w, h = grid.dimensions
@@ -39,17 +38,18 @@ pos = grid.find_first('a')      # first position with 'a', or None
 ## Neighbor Operations
 
 ```python
-# Get neighbors at different rings
-neighbors = grid.get_neighbors((1, 1), ring=1, include_diagonals=True)
-# Ring 1 with diagonals = 8 neighbors (3x3 minus center)
+# Get neighbors at different rings (cardinal by default)
+neighbors = grid.neighbors((1, 1))
 # Ring 1 cardinal only = 4 neighbors (NSEW)
 
-neighbors = grid.get_neighbors((1, 1), ring=2, include_diagonals=True)
+neighbors = grid.neighbors((1, 1), ring=1, include_diagonals=True)
+# Ring 1 with diagonals = 8 neighbors (3x3 minus center)
+
+neighbors = grid.neighbors((1, 1), ring=2, include_diagonals=True)
 # Ring 2 with diagonals = 16 neighbors (5x5 minus inner 3x3)
 
-# Get neighbor values
-neighbor_vals = grid.get_neighbor_values((1, 1), ring=1)
-# Returns list of (position, value) tuples
+# Neighbor values: combine with at()
+neighbor_vals = [(p, grid.at(p)) for p in grid.neighbors((1, 1))]
 ```
 
 ## Directions
@@ -79,7 +79,7 @@ print(NORTH.delta)  # (0, -1)
 
 ```python
 # Single cell update (creates new Grid, reuses unchanged rows)
-new_grid = grid.set(1, 1, 9)
+new_grid = grid.set((1, 1), 9)
 
 # Bulk updates (efficient - groups by row)
 changes = {(0, 0): 9, (2, 2): 9, (1, 1): 5}
@@ -168,14 +168,15 @@ if path:
 
 ```python
 # Flood fill from a position
-region = grid.flood_fill(start=(0, 0), predicate='.')
-# Or use a function: predicate=lambda cell: cell != '#'
+from fraocme.grid.regions import find_regions, flood_fill
+
+region = flood_fill(grid, (0, 0), lambda pos, val: val == '.')
 
 print(f"Region size: {region.size}")
 print(f"Bounds: {region.bounds}")  # ((min_x, min_y), (max_x, max_y))
 
 # Find all connected regions
-regions = grid.find_regions('#')
+regions = find_regions(grid, lambda pos, val: val == '#')
 for i, region in enumerate(regions):
     print(f"Region {i}: size={region.size}")
 ```
@@ -191,7 +192,7 @@ positions = grid.filter_positions(lambda pos, val: val > 5)
 
 # Check bounds
 if grid.in_bounds((10, 10)):
-    value = grid.at(10, 10)
+    value = grid.at((10, 10))
 ```
 
 ## Position Convention
@@ -200,7 +201,7 @@ if grid.in_bounds((10, 10)):
 - `x` = column (horizontal, increases right)
 - `y` = row (vertical, increases down)
 
-Grid access: `grid[y][x]` or `grid.at(x, y)`
+Grid access: `grid.at((x, y))`; raw rows via `grid.data[y]`
 
 ```
      x=0 x=1 x=2
@@ -222,10 +223,8 @@ Position (1, 1) is the center cell with value 5
 ## Architecture Notes
 
 The grid module is organized into focused modules:
-- `core.py` - Main Grid[T] class with immutable operations
+- `core.py` - Main Grid[T] class: constructors, transformations, immutable operations
 - `directions.py` - Modern direction system with Direction dataclass
-- `parser.py` - Factory methods for grid creation
-- `transformations.py` - Rotation, flip, transpose operations
 - `pathfinding.py` - BFS, Dijkstra, A* algorithms
 - `regions.py` - Connected component analysis
 - `types.py` - Type definitions (Position)
