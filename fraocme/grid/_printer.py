@@ -87,10 +87,37 @@ def format_grid(
         The rendered text (lines joined by newlines, no trailing newline)
 
     Example:
-        grid = Grid.from_chars("abc\\ndef\\nghi")
-        format_grid(grid, separator=' ', highlight={(1, 1)}, show_coords=True)
-        # 10x10 window centered on (5,5)
-        format_grid(grid, center=(5, 5), max_cols=10, max_rows=10)
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.grid import Grid
+
+        >>> grid = Grid.from_chars("abc\\ndef\\nghi")
+        >>> out = format_grid(grid, separator=' ', highlight={(1, 1)}, show_coords=True)
+        >>> print(out)  # doctest: +SKIP
+        Grid[str](3x3)
+           1 2 3
+         1  a b c
+         2  d e f
+         3  g h i
+
+        A 10x10 window centered on (5, 5):
+
+        >>> big = Grid.create(20, 20, ".")
+        >>> print(format_grid(big, center=(5, 5), max_cols=10, max_rows=10))
+        ... # doctest: +SKIP
+        Grid[str](20x20), Center: (5, 5) (viewport: 10x10)
+           1234567890 ...
+         1 .............
+         2 .............
+         3 .............
+         4 .............
+         5 .............
+         6 .............
+         7 .............
+         8 .............
+         9 .............
+        10 .............
+        Showing 10x10 centered on (5, 5) (grid: 20x20)
     """
     out: list[str] = []
     # Get dimensions
@@ -229,8 +256,19 @@ def format_grid_heatmap(
         The rendered text (lines joined by newlines, no trailing newline)
 
     Example:
-        grid = Grid.from_digits("123\\n456\\n789")
-        format_grid_heatmap(grid)  # Colors: 1=red(min), 5=yellow(median), 9=green(max)
+        The output is colored with ANSI codes (shown here without them).
+
+        Colors: 1=red (min), 5=yellow (median), 9=green (max).
+
+        >>> from fraocme.grid import Grid
+
+        >>> grid = Grid.from_digits("123\\n456\\n789")
+        >>> print(format_grid_heatmap(grid))  # doctest: +SKIP
+           0 1 2
+        Legend: max=9 median=5 min=1
+         0  1 2 3
+         1  4 5 6
+         2  7 8 9
     """
     out: list[str] = []
     values = []
@@ -336,10 +374,17 @@ def format_grid_path(
         The rendered text (lines joined by newlines, no trailing newline)
 
     Example:
-        from ._pathfinding import bfs
-        path_result = bfs(grid, start=(0,0), end=(5,5), is_walkable=lambda p,v: v!='#')
-        if path_result:
-            format_grid_path(grid, path_result.positions)
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.grid import Grid, bfs
+        >>> grid = Grid.from_chars("...\\n.#.\\n...")
+        >>> path = bfs(grid, (0, 0), (2, 2), is_walkable=lambda pos, v: v != "#")
+        >>> print(format_grid_path(grid, path.positions))  # doctest: +SKIP
+           0 1 2
+         0  S → →
+         1  . # ↓
+         2  . . E
+        Path length: 5 steps
     """
     out: list[str] = []
     path_set = set(path)
@@ -454,9 +499,19 @@ def format_grid_diff(
         The rendered text (lines joined by newlines, no trailing newline)
 
     Example:
-        original = Grid.from_chars("abc\\ndef\\nghi")
-        modified = original.set((1, 1), "X")
-        format_grid_diff(original, modified)  # Shows X highlighted
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.grid import Grid
+
+        >>> original = Grid.from_chars("abc\\ndef\\nghi")
+        >>> modified = original.set((1, 1), "X")
+        >>> print(format_grid_diff(original, modified))  # X is highlighted
+        ... # doctest: +SKIP
+           0 1 2
+         0  a b c
+         1  d X f
+         2  g h i
+        Changes: 1 cells
     """
     out: list[str] = []
     if grid1.dimensions != grid2.dimensions:
@@ -552,8 +607,18 @@ def format_grid_neighbors(
         The rendered text (lines joined by newlines, no trailing newline)
 
     Example:
-        grid = Grid.from_chars("abc\\ndef\\nghi")
-        format_grid_neighbors(grid, (1, 1), ring=1, include_diagonals=True)
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.grid import Grid
+
+        >>> grid = Grid.from_chars("abc\\ndef\\nghi")
+        >>> print(format_grid_neighbors(grid, (1, 1), ring=1, include_diagonals=True))
+        ... # doctest: +SKIP
+           0 1 2
+        Center: (1, 1), Ring: 1 (with diagonals), Neighbors: 8
+         0  a b c
+         1  d e f
+         2  g h i
     """
     out: list[str] = []
     neighbors = grid.neighbors(pos, ring=ring, include_diagonals=include_diagonals)
@@ -650,14 +715,17 @@ def animate_grid(
         erase_after: Erase animation from console after completion (default: False)
 
     Example:
-        # Day 1 guard patrol animation
-        grid = Grid.from_chars(raw_input)
-        path = simulate_guard_patrol(grid)
-        animate_grid(grid, path, delay=0.05, trail_length=10)
-        # Multiple animations: use erase_after=True to prevent stacking
-        animate_grid(
-                            grid, path2, delay=0.05,
-                            erase_after=True)
+        The console is cleared at each frame, so nothing is checked here.
+
+        >>> from fraocme.grid import Grid
+
+        >>> grid = Grid.from_chars("....\\n....\\n....")
+        >>> path = [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2)]
+        >>> animate_grid(grid, path, delay=0.05, trail_length=10)  # doctest: +SKIP
+
+        Multiple animations: use ``erase_after=True`` to prevent stacking.
+
+        >>> animate_grid(grid, path, delay=0.05, erase_after=True)  # doctest: +SKIP
     """
     if not positions:
         print(c.dim("(no positions to animate)"))
@@ -810,15 +878,19 @@ def animate_grid_with_direction(
         erase_after: Erase animation after completion (default: False)
 
     Example:
-        # With direction tracking
-        path = [(0,0), (1,0), (2,0)]
-        dirs = [EAST, EAST, EAST]
-        animate_grid_with_direction(grid, path, dirs, delay=0.05)
-        # Multiple animations: use erase_after=True to prevent stacking
-        animate_grid_with_direction(
-                                        grid, path2, dirs2, delay=0.05,
-                                        erase_after=True
-                                        )
+        The console is cleared at each frame, so nothing is checked here.
+
+        >>> from fraocme.grid import Grid, EAST
+        >>> grid = Grid.from_chars("....\\n....\\n....")
+        >>> path = [(0, 0), (1, 0), (2, 0)]
+        >>> dirs = [EAST, EAST, EAST]
+        >>> animate_grid_with_direction(grid, path, dirs, delay=0.05)  # doctest: +SKIP
+
+        Multiple animations: use ``erase_after=True`` to prevent stacking.
+
+        >>> animate_grid_with_direction(
+        ...     grid, path, dirs, delay=0.05, erase_after=True
+        ... )  # doctest: +SKIP
     """
     if not positions:
         print(c.dim("(no positions to animate)"))
