@@ -62,7 +62,7 @@ def _calculate_viewport(
     return (start_x, start_y, num_cols, num_rows)
 
 
-def print_grid(
+def format_grid(
     grid: "Grid | list[list[Any]]",
     separator: str = "",
     highlight: set[Position] | None = None,
@@ -70,12 +70,12 @@ def print_grid(
     max_cols: int | None = 80,
     show_coords: bool = True,
     center: Position | None = None,
-) -> None:
+) -> str:
     """
-    Print a 2D grid with optional position highlighting and size limits.
+    Format a 2D grid with optional position highlighting and size limits.
 
     Args:
-        grid: 2D grid to print
+        grid: 2D grid to format
         separator: String to place between cells (default: no separator)
         highlight: Optional set of positions to highlight in cyan
         max_rows: Maximum rows to display (None = all). Default: 25
@@ -83,12 +83,16 @@ def print_grid(
         show_coords: Show row/column coordinates
         center: Optional position to center viewport on (x, y)
 
+    Returns:
+        The rendered text (lines joined by newlines, no trailing newline)
+
     Example:
         grid = Grid.from_chars("abc\\ndef\\nghi")
-        print_grid(grid, separator=' ', highlight={(1, 1)}, show_coords=True)
+        format_grid(grid, separator=' ', highlight={(1, 1)}, show_coords=True)
         # 10x10 window centered on (5,5)
-        print_grid(grid, center=(5, 5), max_cols=10, max_rows=10)
+        format_grid(grid, center=(5, 5), max_cols=10, max_rows=10)
     """
+    out: list[str] = []
     # Get dimensions
     if hasattr(grid, "height"):
         height, width = grid.height, grid.width
@@ -136,7 +140,7 @@ def print_grid(
         info += f", Center: {center}"
     if truncated_rows or truncated_cols:
         info += f" (viewport: {num_cols}x{num_rows})"
-    print(c.dim(info))
+    out.append(c.dim(info))
 
     # Print header if coords enabled
     if show_coords and num_cols > 0:
@@ -150,14 +154,14 @@ def print_grid(
                     upper_parts.append(str(col_num // 10))
                 else:
                     upper_parts.append(" ")
-            print(c.dim(separator.join(upper_parts)))
+            out.append(c.dim(separator.join(upper_parts)))
 
         col_header = digits_spacer + separator.join(
             str((start_x + x + 1) % 10) for x in range(num_cols)
         )
         if truncated_cols:
             col_header += f" {c.dim('...')}"
-        print(c.bold(col_header))
+        out.append(c.bold(col_header))
 
     # Print rows
     for row_idx in range(num_rows):
@@ -180,7 +184,7 @@ def print_grid(
         if truncated_cols:
             line_parts.append(c.dim("..."))
 
-        print(separator.join(line_parts))
+        out.append(separator.join(line_parts))
 
     # Footer if truncated
     if truncated_rows or truncated_cols:
@@ -193,10 +197,11 @@ def print_grid(
             footer = c.dim(
                 f"... ({height - num_rows} more rows, {height}x{width} total)"
             )
-        print(footer)
+        out.append(footer)
+    return "\n".join(out)
 
 
-def print_grid_heatmap(
+def format_grid_heatmap(
     grid: "Grid",
     value_fn: Callable[[Any], float] | None = None,
     separator: str = " ",
@@ -204,9 +209,9 @@ def print_grid_heatmap(
     max_cols: int | None = 80,
     show_coords: bool = True,
     center: Position | None = None,
-) -> None:
+) -> str:
     """
-    Print grid with color-coded values (heat map visualization).
+    Format grid with color-coded values (heat map visualization).
 
     Automatically colors cells based on min/max/median values using c.stat().
 
@@ -220,10 +225,14 @@ def print_grid_heatmap(
         show_coords: Show row/column coordinates
         center: Optional position to center viewport on (x, y)
 
+    Returns:
+        The rendered text (lines joined by newlines, no trailing newline)
+
     Example:
         grid = Grid.from_digits("123\\n456\\n789")
-        print_grid_heatmap(grid)  # Colors: 1=red(min), 5=yellow(median), 9=green(max)
+        format_grid_heatmap(grid)  # Colors: 1=red(min), 5=yellow(median), 9=green(max)
     """
+    out: list[str] = []
     values = []
     for y in range(grid.height):
         for x in range(grid.width):
@@ -233,8 +242,7 @@ def print_grid_heatmap(
                 values.append(val)
 
     if not values:
-        print(c.dim("(empty or non-numeric grid)"))
-        return
+        return c.dim("(empty or non-numeric grid)")
 
     min_val, max_val, median_val = min(values), max(values), median(values)
 
@@ -253,14 +261,14 @@ def print_grid_heatmap(
         )
         if truncated_cols:
             header += f" {c.dim('...')}"
-        print(c.dim(header))
+        out.append(c.dim(header))
 
     # Print legend
     legend = (
         f"Legend: {c.green('max')}={max_val} "
         f"{c.yellow('median')}={median_val} {c.red('min')}={min_val}"
     )
-    print(c.dim(legend))
+    out.append(c.dim(legend))
 
     # Print rows
     for row_idx in range(num_rows):
@@ -286,7 +294,7 @@ def print_grid_heatmap(
         if truncated_cols:
             line_parts.append(c.dim("..."))
 
-        print(separator.join(line_parts))
+        out.append(separator.join(line_parts))
 
     if truncated_rows or truncated_cols:
         if center:
@@ -299,10 +307,11 @@ def print_grid_heatmap(
                 f"... ({grid.height - num_rows} more rows, "
                 f"{grid.height}x{grid.width} total)"
             )
-        print(footer)
+        out.append(footer)
+    return "\n".join(out)
 
 
-def print_grid_path(
+def format_grid_path(
     grid: "Grid",
     path: list[Position],
     separator: str = " ",
@@ -310,12 +319,12 @@ def print_grid_path(
     max_cols: int | None = 80,
     show_coords: bool = True,
     center: Position | None = None,
-) -> None:
+) -> str:
     """
-    Print grid with a path highlighted (shows direction arrows).
+    Format grid with a path highlighted (shows direction arrows).
 
     Args:
-        grid: Grid to print
+        grid: Grid to format
         path: List of positions forming a path
         separator: String between cells
         max_rows: Maximum rows to display
@@ -323,12 +332,16 @@ def print_grid_path(
         show_coords: Show coordinates
         center: Optional position to center viewport on (x, y)
 
+    Returns:
+        The rendered text (lines joined by newlines, no trailing newline)
+
     Example:
         from ._pathfinding import bfs
         path_result = bfs(grid, start=(0,0), end=(5,5), is_walkable=lambda p,v: v!='#')
         if path_result:
-            print_grid_path(grid, path_result.positions)
+            format_grid_path(grid, path_result.positions)
     """
+    out: list[str] = []
     path_set = set(path)
     path_indices = {pos: i for i, pos in enumerate(path)}
 
@@ -347,7 +360,7 @@ def print_grid_path(
         )
         if truncated_cols:
             header += f" {c.dim('...')}"
-        print(c.dim(header))
+        out.append(c.dim(header))
 
     # Print rows
     for row_idx in range(num_rows):
@@ -397,7 +410,7 @@ def print_grid_path(
         if truncated_cols:
             line_parts.append(c.dim("..."))
 
-        print(separator.join(line_parts))
+        out.append(separator.join(line_parts))
 
     if truncated_rows or truncated_cols:
         if center:
@@ -410,12 +423,13 @@ def print_grid_path(
                 f"... ({grid.height - num_rows} more rows, "
                 f"{grid.height}x{grid.width} total)"
             )
-        print(footer)
+        out.append(footer)
 
-    print(c.dim(f"Path length: {len(path)} steps"))
+    out.append(c.dim(f"Path length: {len(path)} steps"))
+    return "\n".join(out)
 
 
-def print_grid_diff(
+def format_grid_diff(
     grid1: "Grid",
     grid2: "Grid",
     separator: str = " ",
@@ -423,9 +437,9 @@ def print_grid_diff(
     max_cols: int | None = 80,
     show_coords: bool = True,
     center: Position | None = None,
-) -> None:
+) -> str:
     """
-    Print difference between two grids (highlights changes).
+    Format difference between two grids (highlights changes).
 
     Args:
         grid1: First grid (baseline)
@@ -436,14 +450,17 @@ def print_grid_diff(
         show_coords: Show coordinates
         center: Optional position to center viewport on (x, y)
 
+    Returns:
+        The rendered text (lines joined by newlines, no trailing newline)
+
     Example:
         original = Grid.from_chars("abc\\ndef\\nghi")
         modified = original.set((1, 1), "X")
-        print_grid_diff(original, modified)  # Shows X highlighted
+        format_grid_diff(original, modified)  # Shows X highlighted
     """
+    out: list[str] = []
     if grid1.dimensions != grid2.dimensions:
-        print(c.error(f"Dimension mismatch: {grid1.dimensions} vs {grid2.dimensions}"))
-        return
+        return c.error(f"Dimension mismatch: {grid1.dimensions} vs {grid2.dimensions}")
 
     # Calculate viewport
     start_x, start_y, num_cols, num_rows = _calculate_viewport(
@@ -462,7 +479,7 @@ def print_grid_diff(
         )
         if truncated_cols:
             header += f" {c.dim('...')}"
-        print(c.dim(header))
+        out.append(c.dim(header))
 
     # Print rows
     for row_idx in range(num_rows):
@@ -488,7 +505,7 @@ def print_grid_diff(
         if truncated_cols:
             line_parts.append(c.dim("..."))
 
-        print(separator.join(line_parts))
+        out.append(separator.join(line_parts))
 
     if truncated_rows or truncated_cols:
         if center:
@@ -501,27 +518,28 @@ def print_grid_diff(
                 f"... ({grid1.height - num_rows} more rows, "
                 f"{grid1.height}x{grid1.width} total)"
             )
-        print(footer)
+        out.append(footer)
 
-    print(c.dim(f"Changes: {changes} cells"))
+    out.append(c.dim(f"Changes: {changes} cells"))
+    return "\n".join(out)
 
 
-def print_grid_neighbors(
+def format_grid_neighbors(
     grid: "Grid",
     pos: Position,
     ring: int = 1,
-    include_diagonals: bool = True,
+    include_diagonals: bool = False,
     separator: str = " ",
     max_rows: int | None = 25,
     max_cols: int | None = 80,
     show_coords: bool = True,
-) -> None:
+) -> str:
     """
-    Print grid with neighbors of a position highlighted.
+    Format grid with neighbors of a position highlighted.
     Viewport is automatically centered on pos.
 
     Args:
-        grid: Grid to print
+        grid: Grid to format
         pos: Center position (viewport will be centered here)
         ring: Neighbor ring distance (1=immediate, 2=next layer, etc.)
         include_diagonals: Include diagonal neighbors
@@ -530,10 +548,14 @@ def print_grid_neighbors(
         max_cols: Maximum cols to display
         show_coords: Show coordinates
 
+    Returns:
+        The rendered text (lines joined by newlines, no trailing newline)
+
     Example:
         grid = Grid.from_chars("abc\\ndef\\nghi")
-        print_grid_neighbors(grid, (1, 1), ring=1, include_diagonals=True)
+        format_grid_neighbors(grid, (1, 1), ring=1, include_diagonals=True)
     """
+    out: list[str] = []
     neighbors = grid.neighbors(pos, ring=ring, include_diagonals=include_diagonals)
     neighbor_set = set(neighbors)
 
@@ -552,11 +574,11 @@ def print_grid_neighbors(
         )
         if truncated_cols:
             header += f" {c.dim('...')}"
-        print(c.dim(header))
+        out.append(c.dim(header))
 
     diagonal_text = "with diagonals" if include_diagonals else "cardinal only"
     info = f"Center: {pos}, Ring: {ring} ({diagonal_text}), Neighbors: {len(neighbors)}"
-    print(c.dim(info))
+    out.append(c.dim(info))
 
     # Print rows
     for row_idx in range(num_rows):
@@ -583,17 +605,18 @@ def print_grid_neighbors(
         if truncated_cols:
             line_parts.append(c.dim("..."))
 
-        print(separator.join(line_parts))
+        out.append(separator.join(line_parts))
 
     if truncated_rows or truncated_cols:
         footer = c.dim(
             f"Showing {num_cols}x{num_rows} centered on {pos} "
             f"(grid: {grid.width}x{grid.height})"
         )
-        print(footer)
+        out.append(footer)
+    return "\n".join(out)
 
 
-def print_grid_animated(
+def animate_grid(
     grid: "Grid",
     positions: list[Position],
     delay: float = 0.1,
@@ -630,9 +653,9 @@ def print_grid_animated(
         # Day 1 guard patrol animation
         grid = Grid.from_chars(raw_input)
         path = simulate_guard_patrol(grid)
-        print_grid_animated(grid, path, delay=0.05, trail_length=10)
+        animate_grid(grid, path, delay=0.05, trail_length=10)
         # Multiple animations: use erase_after=True to prevent stacking
-        print_grid_animated(
+        animate_grid(
                             grid, path2, delay=0.05,
                             erase_after=True)
     """
@@ -751,7 +774,7 @@ def print_grid_animated(
         print(c.success(f"\n Animation complete! ({total_positions} steps)"))
 
 
-def print_grid_animated_with_direction(
+def animate_grid_with_direction(
     grid: "Grid",
     positions: list[Position],
     directions: list[Direction] | None = None,
@@ -790,9 +813,9 @@ def print_grid_animated_with_direction(
         # With direction tracking
         path = [(0,0), (1,0), (2,0)]
         dirs = [EAST, EAST, EAST]
-        print_grid_animated_with_direction(grid, path, dirs, delay=0.05)
+        animate_grid_with_direction(grid, path, dirs, delay=0.05)
         # Multiple animations: use erase_after=True to prevent stacking
-        print_grid_animated_with_direction(
+        animate_grid_with_direction(
                                         grid, path2, dirs2, delay=0.05,
                                         erase_after=True
                                         )

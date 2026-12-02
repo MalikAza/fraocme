@@ -39,13 +39,13 @@ from ._pathfinding import (
     dijkstra,
 )
 from ._printer import (
-    print_grid,
-    print_grid_animated,
-    print_grid_animated_with_direction,
-    print_grid_diff,
-    print_grid_heatmap,
-    print_grid_neighbors,
-    print_grid_path,
+    animate_grid,
+    animate_grid_with_direction,
+    format_grid,
+    format_grid_diff,
+    format_grid_heatmap,
+    format_grid_neighbors,
+    format_grid_path,
 )
 from ._regions import Region, find_regions, flood_fill
 
@@ -80,11 +80,11 @@ __all__ = [
     "flood_fill",
     "find_regions",
     # Printers
-    "print_grid",
-    "print_grid_heatmap",
-    "print_grid_path",
-    "print_grid_diff",
-    "print_grid_neighbors",
-    "print_grid_animated",
-    "print_grid_animated_with_direction",
+    "format_grid",
+    "format_grid_heatmap",
+    "format_grid_path",
+    "format_grid_diff",
+    "format_grid_neighbors",
+    "animate_grid",
+    "animate_grid_with_direction",
 ]

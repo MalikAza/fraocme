@@ -8,9 +8,9 @@ from fraocme import Solver
 from fraocme.grid import (
     NORTH,
     Grid,
-    print_grid,
-    print_grid_animated,
-    print_grid_animated_with_direction,
+    animate_grid,
+    animate_grid_with_direction,
+    format_grid,
     turn_right,
 )
 from fraocme.ui import c
@@ -70,7 +70,7 @@ class Day103(Solver):
         """
         Demonstrate basic animation (position only).
         """
-        self.debug(lambda: print_grid(grid, separator=" ", max_cols=15, max_rows=10))
+        self.debug(lambda: format_grid(grid, separator=" ", max_cols=15, max_rows=10))
         self.debug(c.bold("\n=== Part 1: Basic Animation ===\n"))
 
         # Simulate patrol
@@ -89,7 +89,7 @@ class Day103(Solver):
 
             # Animate with trail
             self.debug(
-                lambda: print_grid_animated(
+                lambda: animate_grid(
                     grid,
                     positions[:50],  # First 50 steps
                     delay=0.1,  # 100ms per frame
@@ -126,7 +126,7 @@ class Day103(Solver):
 
             # Animate with directions
             self.debug(
-                lambda: print_grid_animated_with_direction(
+                lambda: animate_grid_with_direction(
                     grid,
                     positions[:300],  # First 30 steps
                     directions[:300],
