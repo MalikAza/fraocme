@@ -298,3 +298,26 @@ class TestCommonPrinterExtras(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPublicAll(unittest.TestCase):
+    """Every name in a package's __all__ must exist."""
+
+    def test_all_names_exist(self):
+        import importlib
+        import pkgutil
+
+        import fraocme
+
+        for info in pkgutil.iter_modules(fraocme.__path__, "fraocme."):
+            if not info.ispkg or info.name == "fraocme.examples":
+                continue
+            with self.subTest(package=info.name):
+                mod = importlib.import_module(info.name)
+                for name in getattr(mod, "__all__", []):
+                    self.assertTrue(hasattr(mod, name), f"{info.name}.{name}")
+
+    def test_common_star_import(self):
+        ns: dict = {}
+        exec("from fraocme.common import *", ns)
+        self.assertIn("ints", ns)
