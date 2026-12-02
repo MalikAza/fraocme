@@ -152,12 +152,14 @@ uv run ruff check --fix .    # Fix fixable issues
 ## 🧪 Testing
 
 ```bash
-python -m unittest discover -v tests/
-# or with uv:
-uv run tests
+uv run --extra dev pytest
 ```
 
 See [tests/README.md](tests/README.md) for more details on test organization.
+
+## 📚 Examples
+
+Example solutions live in [examples/](examples/README.md) (not shipped in the installed package). Run one with `cd examples && fraocme run <day>`.
 
 ## 🎄 Happy Coding!
 

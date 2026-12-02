@@ -33,6 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `format_grid_neighbors` (ex-`print_grid_neighbors`): `include_diagonals` now defaults to `False`, like `Grid.neighbors`
 
 ### Removed
+- `tests` command (`fraocme.test_runner`): run the tests with `uv run --extra dev pytest`
+- `fraocme.examples` is no longer part of the installed package: examples moved to `examples/` at the repository root (run with `cd examples && fraocme run <day>`)
 - `Grid.__getitem__`: `grid[y][x]` no longer works, use `grid.at((x, y))` or `grid.data[y]`
 - `Grid.get_neighbor_values`: use `[(p, grid.at(p)) for p in grid.neighbors(pos)]`
 - Value shortcut for `flood_fill` / `find_regions` (`find_regions(grid, "#")`): use `lambda pos, value: value == "#"`
