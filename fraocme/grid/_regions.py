@@ -17,9 +17,11 @@ class Region:
     Represents a connected region in a grid.
 
     Example:
-        region = Region(frozenset([(0, 0), (1, 0), (0, 1)]))
-        print(region.size)    # 3
-        print(region.bounds)  # ((0, 0), (1, 1))
+        >>> region = Region(frozenset([(0, 0), (1, 0), (0, 1)]))
+        >>> region.size
+        3
+        >>> region.bounds
+        ((0, 0), (1, 1))
     """
 
     positions: frozenset[Position]
@@ -44,8 +46,9 @@ class Region:
             ((min_x, min_y), (max_x, max_y))
 
         Example:
-            region = Region(frozenset([(1, 2), (3, 2), (2, 4)]))
-            bounds = region.bounds  # ((1, 2), (3, 4))
+            >>> region = Region(frozenset([(1, 2), (3, 2), (2, 4)]))
+            >>> region.bounds
+            ((1, 2), (3, 4))
         """
         if not self.positions:
             return ((0, 0), (0, 0))
@@ -72,19 +75,15 @@ def flood_fill(
     Returns:
         Region containing all connected matching positions
 
-    Example input:
-        grid = Grid.from_chars("##.
-                                #..
-                                #..")
-
-    Example usage:
-        region = flood_fill(grid, (0, 0), lambda pos, value: value == '#')
-
-    Returns:
-        Region with:
-        - positions: {(0, 0), (1, 0), (0, 1)}
-        - size: 3
-        - bounds: ((0, 0), (1, 1))
+    Example:
+        >>> grid = Grid.from_chars("##.\\n#..\\n#..")
+        >>> region = flood_fill(grid, (0, 0), lambda pos, value: value == "#")
+        >>> sorted(region.positions)
+        [(0, 0), (0, 1), (0, 2), (1, 0)]
+        >>> region.size
+        4
+        >>> region.bounds
+        ((0, 0), (1, 2))
     """
     # Check if start position matches
     if not grid.in_bounds(start) or not predicate(start, grid.at(start)):
@@ -127,16 +126,11 @@ def find_regions(
     Returns:
         List of all distinct connected regions
 
-    Example input:
-        grid = Grid.from_chars("##.#\\n#...\\n..##")
-
-    Example usage:
-        regions = find_regions(grid, lambda pos, value: value == '#')
-
-    Returns:
-        [Region(size=3, bounds=((0,0), (1,1))),
-         Region(size=1, bounds=((3,0), (3,0))),
-         Region(size=2, bounds=((2,2), (3,2)))]
+    Example:
+        >>> grid = Grid.from_chars("##.#\\n#...\\n..##")
+        >>> regions = find_regions(grid, lambda pos, value: value == "#")
+        >>> [(region.size, region.bounds) for region in regions]
+        [(3, ((0, 0), (1, 1))), (1, ((3, 0), (3, 0))), (2, ((2, 2), (3, 2)))]
 
     Note:
         Uses 4-directional connectivity (NSEW).

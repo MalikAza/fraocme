@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Documentation site generated with `pdoc` (new `docs` extra) and published to GitHub Pages by `.github/workflows/docs.yml` on pushes to `main`; each public module docstring is now the guide of its domain
+- Examples in docstrings are runnable doctests (`pytest` runs them with `--doctest-modules`) and every example day runs in CI (`tests/test_examples.py`)
+
 ### Changed
 - `Grid.at(x, y)` is now `Grid.at(pos)` and `Grid.set(x, y, value)` is now `Grid.set(pos, value)`
 - `Grid.get_neighbors` is renamed `Grid.neighbors`; `include_diagonals` now defaults to `False` (4 neighbors instead of 8)
@@ -32,7 +36,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `str(grid)` now renders the grid (same as `format_grid(grid)` with default options) instead of a one-line summary; `repr(grid)` is unchanged
 - `format_grid_neighbors` (ex-`print_grid_neighbors`): `include_diagonals` now defaults to `False`, like `Grid.neighbors`
 
+### Fixed
+- `format_row_stats` raised `type object 'c' has no attribute 'underline'` (swallowed by `Solver.debug`): `c.underline` now exists
+- `examples/days/day_102` passed the highlighted region where `format_grid` expects the separator
+
 ### Removed
+- `fraocme/grid/README.md`, `tests/README.md` and the per-day READMEs of `examples/`: their content moved to the module docstrings; `README.md` is shorter and `examples/README.md` is an index
 - `tests` command (`fraocme.test_runner`): run the tests with `uv run --extra dev pytest`
 - `fraocme.examples` is no longer part of the installed package: examples moved to `examples/` at the repository root (run with `cd examples && fraocme run <day>`)
 - `Grid.__getitem__`: `grid[y][x]` no longer works, use `grid.at((x, y))` or `grid.data[y]`

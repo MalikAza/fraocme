@@ -1,5 +1,26 @@
 """
-Range-related utilities split from utils.py
+Integer ranges: overlap, merge, subtract, coverage.
+
+## When to use
+
+"Fresh ingredient IDs", "seed ranges", "how many positions are covered":
+anything described by `(start, end)` intervals. By default ranges are
+inclusive on both ends; `RangeMode` switches to half-open or exclusive.
+
+## Typical AoC example
+
+>>> from fraocme.ranges import merge_ranges, range_coverage, within_range
+>>> spans = [(1, 5), (3, 8), (10, 12)]
+>>> merge_ranges(spans)
+[(1, 8), (10, 12)]
+>>> range_coverage(spans)
+9
+>>> within_range(7, spans)
+True
+
+## Display
+
+`format_ranges` returns a colored summary string for `Solver.debug`.
 """
 
 import statistics
@@ -24,17 +45,21 @@ def ranges_overlap(r1: tuple[int, int], r2: tuple[int, int]) -> bool:
         r1: First range as (start, end)
         r2: Second range as (start, end)
 
-    Example (overlapping):
-        ranges_overlap((1, 5), (3, 8))
-        Returns: True  # They share 3, 4, 5
+    Example:
+        Overlapping (they share 3, 4, 5):
 
-    Example (not overlapping):
-        ranges_overlap((1, 5), (6, 10))
-        Returns: False  # No shared values
+        >>> ranges_overlap((1, 5), (3, 8))
+        True
 
-    Example (touching):
-        ranges_overlap((1, 5), (5, 10))
-        Returns: True  # They share 5
+        Not overlapping (no shared values):
+
+        >>> ranges_overlap((1, 5), (6, 10))
+        False
+
+        Touching (they share 5):
+
+        >>> ranges_overlap((1, 5), (5, 10))
+        True
     """
     return r1[0] <= r2[1] and r2[0] <= r1[1]
 
@@ -52,17 +77,19 @@ def range_intersection(
     Returns:
         Overlapping range or None if no overlap
 
-    Example (overlapping):
-        range_intersection((1, 10), (5, 15))
-        Returns: (5, 10)
+    Example:
+        >>> range_intersection((1, 10), (5, 15))
+        (5, 10)
 
-    Example (no overlap):
-        range_intersection((1, 5), (7, 10))
-        Returns: None
+        No overlap gives None:
 
-    Example (one contains other):
-        range_intersection((1, 20), (5, 10))
-        Returns: (5, 10)
+        >>> range_intersection((1, 5), (7, 10)) is None
+        True
+
+        One range contains the other:
+
+        >>> range_intersection((1, 20), (5, 10))
+        (5, 10)
     """
     start = max(r1[0], r2[0])
     end = min(r1[1], r2[1])
@@ -78,23 +105,25 @@ def merge_ranges(
     Merge overlapping/adjacent ranges into non-overlapping ones.
 
     Example:
-        ranges = [(1, 5), (3, 8), (10, 15)]
-        merge_ranges(ranges)
-        Returns: [(1, 8), (10, 15)]  # First two merged
+        The first two ranges are merged:
 
-    Example (adjacent ranges):
-        ranges = [(1, 5), (6, 10), (20, 25)]
-        merge_ranges(ranges)
-        Returns: [(1, 10), (20, 25)]  # Adjacent 5-6 merged when inclusive=True
+        >>> merge_ranges([(1, 5), (3, 8), (10, 15)])
+        [(1, 8), (10, 15)]
 
-    Example (exclusive):
-        ranges = [(1, 5), (6, 10), (20, 25)]
-        merge_ranges(ranges, inclusive=False)
-        Returns: [(1, 5), (6, 10), (20, 25)]  # No merge since exclusive
-    Example (unsorted input):
-        ranges = [(10, 15), (1, 5), (3, 8)]
-        merge_ranges(ranges)
-        Returns: [(1, 8), (10, 15)]  # Sorted and merged
+        Adjacent ranges (5 and 6) are merged when ``inclusive=True``:
+
+        >>> merge_ranges([(1, 5), (6, 10), (20, 25)])
+        [(1, 10), (20, 25)]
+
+        With ``inclusive=False`` adjacent ranges stay separate:
+
+        >>> merge_ranges([(1, 5), (6, 10), (20, 25)], inclusive=False)
+        [(1, 5), (6, 10), (20, 25)]
+
+        Unsorted input is sorted first:
+
+        >>> merge_ranges([(10, 15), (1, 5), (3, 8)])
+        [(1, 8), (10, 15)]
     """
     if not ranges:
         return []
@@ -121,16 +150,18 @@ def within_range(
         Boolean indicating if the int is in any range
 
     Example:
-        within_range (1, [(1, 5), (3, 7), (10, 15), (14, 20)])
-        Returns: True
+        >>> within_range(1, [(1, 5), (3, 7), (10, 15), (14, 20)])
+        True
 
-    Example (exclusive):
-        within_range (5, [(1, 5), (6, 10)], inclusive=False)
-        Returns: False
+        Exclusive (endpoints do not count):
 
-    Example (contiguous):
-        within_range (7, [(1, 3), (4, 6), (8, 10)])
-        Returns: False
+        >>> within_range(5, [(1, 5), (6, 10)], inclusive=False)
+        False
+
+        Value falling between ranges:
+
+        >>> within_range(7, [(1, 3), (4, 6), (8, 10)])
+        False
     """
     for start, end in ranges:
         if inclusive:
@@ -155,10 +186,16 @@ def subtract_interval(
     Returns:
         List of remaining intervals (0, 1 or 2 tuples). Endpoints are inclusive.
 
-    Examples:
-        subtract_interval((1, 10), (3, 5)) -> [(1, 2), (6, 10)]
-        subtract_interval((1, 5), (5, 10)) -> [(1, 4)]
-        subtract_interval((1, 5), (6, 10)) -> [(1, 5)]  # no overlap
+    Example:
+        >>> subtract_interval((1, 10), (3, 5))
+        [(1, 2), (6, 10)]
+        >>> subtract_interval((1, 5), (5, 10))
+        [(1, 4)]
+
+        No overlap leaves the base unchanged:
+
+        >>> subtract_interval((1, 5), (6, 10))
+        [(1, 5)]
     """
     a, b = base
     c, d = remove
@@ -204,21 +241,21 @@ def range_coverage(
     Returns:
         Total coverage as int
 
-    Examples:
+    Example:
         For range (10, 15):
-        - INCLUSIVE: 6 values (10,11,12,13,14,15)
-        - HALF_OPEN: 5 values (10,11,12,13,14)
-        - EXCLUSIVE: 4 values (11,12,13,14)
 
-        from fraocme.ranges import RangeMode
-        range_coverage([(3, 5), (10, 14), (16, 20), (12, 18)], mode=RangeMode.INCLUSIVE)
-        Returns: 17
+        - INCLUSIVE: 6 values (10, 11, 12, 13, 14, 15)
+        - HALF_OPEN: 5 values (10, 11, 12, 13, 14)
+        - EXCLUSIVE: 4 values (11, 12, 13, 14)
 
-        range_coverage([(3, 5), (10, 14), (16, 20), (12, 18)], mode=RangeMode.HALF_OPEN)
-        Returns: 14
-
-        range_coverage([(3, 5), (10, 14), (16, 20), (12, 18)], mode=RangeMode.EXCLUSIVE)
-        Returns: 11
+        >>> from fraocme.ranges import RangeMode
+        >>> ranges = [(3, 5), (10, 14), (16, 20), (12, 18)]
+        >>> range_coverage(ranges, mode=RangeMode.INCLUSIVE)
+        14
+        >>> range_coverage(ranges, mode=RangeMode.HALF_OPEN)
+        12
+        >>> range_coverage(ranges, mode=RangeMode.EXCLUSIVE)
+        10
     """
     # Convert mode to inclusive boolean for merge_ranges
     merge_inclusive = mode != RangeMode.EXCLUSIVE
@@ -254,15 +291,23 @@ def format_ranges(
         head: Show first N ranges (default: 5, None for all)
         tail: Show last N ranges (default: None)
 
-    Examples:
+    Example:
         For range (10, 15):
-        - INCLUSIVE: 6 values (10,11,12,13,14,15)
-        - HALF_OPEN: 5 values (10,11,12,13,14)
-        - EXCLUSIVE: 4 values (11,12,13,14)
 
-        from fraocme.ranges import RangeMode
-        ranges = [(1, 5), (10, 15), (20, 25)]
-        format_ranges(ranges, mode=RangeMode.INCLUSIVE)
+        - INCLUSIVE: 6 values (10, 11, 12, 13, 14, 15)
+        - HALF_OPEN: 5 values (10, 11, 12, 13, 14)
+        - EXCLUSIVE: 4 values (11, 12, 13, 14)
+
+        The output is colored with ANSI codes (shown here without them):
+
+        >>> from fraocme.ranges import RangeMode
+        >>> ranges = [(1, 5), (10, 15), (20, 25)]
+        >>> print(format_ranges(ranges, mode=RangeMode.INCLUSIVE))  # doctest: +SKIP
+        📏 Ranges: 3 total │ Span: 1 → 25 │ Coverage: 17
+        📊 Length → Min: 5 │ Max: 6 │ Med: 6 │ Avg: 5.67
+          1-5 (5)  [████████··········································]
+        10-15 (6)  [··················███████████·····················]
+        20-25 (6)  [·······································███████████]
     """
     if not ranges:
         return "No ranges"

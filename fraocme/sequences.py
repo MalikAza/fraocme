@@ -1,5 +1,23 @@
 """
-Sequence-related utilities split from utils.py
+Small helpers for lists and other sequences.
+
+## When to use
+
+Counting, comparing neighbours, splitting into pieces. These mirror the
+standard library on purpose (`frequencies` is a `Counter`, `pairwise` is
+`itertools.pairwise`) to keep the AoC vocabulary in one place.
+
+## Typical AoC example
+
+Count how often a window of three increases:
+
+>>> from fraocme.sequences import frequencies, windows
+>>> depths = [199, 200, 208, 210, 200, 207]
+>>> sums = [sum(w) for w in windows(depths, 3)]
+>>> sums
+[607, 618, 618, 617]
+>>> frequencies("mississippi")
+{'m': 1, 'i': 4, 's': 4, 'p': 2}
 """
 
 from collections import Counter
@@ -13,9 +31,8 @@ def frequencies(data: Sequence[T]) -> dict[T, int]:
     Count occurrences of each element.
 
     Example:
-        data = ["a", "b", "a", "c", "a", "b"]
-        frequencies(data)
-        Returns: {"a": 3, "b": 2, "c": 1}
+        >>> frequencies(["a", "b", "a", "c", "a", "b"])
+        {'a': 3, 'b': 2, 'c': 1}
     """
     return dict(Counter(data))
 
@@ -25,16 +42,14 @@ def all_equal(data: Sequence[T]) -> bool:
     Check if all elements in the sequence are the same.
 
     Example:
-        all_equal([1, 1, 1, 1])
-        Returns: True
-
-    Example (different elements):
-        all_equal([1, 2, 1, 1])
-        Returns: False
-
-    Example (empty or single):
-        all_equal([])      Returns: True
-        all_equal([42])    Returns: True
+        >>> all_equal([1, 1, 1, 1])
+        True
+        >>> all_equal([1, 2, 1, 1])
+        False
+        >>> all_equal([])
+        True
+        >>> all_equal([42])
+        True
     """
     return len(set(data)) <= 1
 
@@ -48,16 +63,17 @@ def chunks(data: Sequence[T], size: int) -> list[Sequence[T]]:
         size: Size of each chunk
 
     Example:
-        data = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-        chunks(data, 3)
-        Returns: [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+        >>> chunks([1, 2, 3, 4, 5, 6, 7, 8, 9], 3)
+        [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 
-    Example (input grouped by 3 lines):
-        lines = ["name: Alice", "age: 30", "city: Paris",
-                 "name: Bob", "age: 25", "city: London"]
-        chunks(lines, 3)
-        Returns: [["name: Alice", "age: 30", "city: Paris"],
-                  ["name: Bob", "age: 25", "city: London"]]
+        Input grouped by 3 lines:
+
+        >>> lines = ["name: Alice", "age: 30", "city: Paris",
+        ...          "name: Bob", "age: 25", "city: London"]
+        >>> for group in chunks(lines, 3):
+        ...     print(group)
+        ['name: Alice', 'age: 30', 'city: Paris']
+        ['name: Bob', 'age: 25', 'city: London']
     """
     return [data[i : i + size] for i in range(0, len(data), size)]
 
@@ -71,14 +87,13 @@ def windows(data: Sequence[T], size: int) -> list[Sequence[T]]:
         size: Window size
 
     Example:
-        data = [1, 2, 3, 4, 5]
-        windows(data, 3)
-        Returns: [[1, 2, 3], [2, 3, 4], [3, 4, 5]]
+        >>> windows([1, 2, 3, 4, 5], 3)
+        [[1, 2, 3], [2, 3, 4], [3, 4, 5]]
 
-    Example (sum of 3 consecutive):
-        data = [199, 200, 208, 210, 200]
-        sums = [sum(w) for w in windows(data, 3)]
-        Returns: [607, 618, 618]
+        Sum of 3 consecutive values:
+
+        >>> [sum(w) for w in windows([199, 200, 208, 210, 200], 3)]
+        [607, 618, 618]
     """
     return [data[i : i + size] for i in range(len(data) - size + 1)]
 
@@ -88,14 +103,13 @@ def pairwise(data: Sequence[T]) -> list[tuple[T, T]]:
     Return consecutive pairs.
 
     Example:
-        data = [1, 2, 3, 4]
-        pairwise(data)
-        Returns: [(1, 2), (2, 3), (3, 4)]
+        >>> pairwise([1, 2, 3, 4])
+        [(1, 2), (2, 3), (3, 4)]
 
-    Example (count increases):
-        data = [199, 200, 208, 200, 207]
-        increases = sum(1 for a, b in pairwise(data) if b > a)
-        Returns: 3
+        Count increases:
+
+        >>> sum(1 for a, b in pairwise([199, 200, 208, 200, 207]) if b > a)
+        3
     """
     return list(zip(data, data[1:]))
 
@@ -108,9 +122,16 @@ def rotate(data: Sequence[T], n: int) -> list[T]:
         data: Sequence to rotate
         n: Positions to rotate (positive = right, negative = left)
 
-    Example (rotate left):
-        rotate([1, 2, 3, 4, 5], -2)
-        Returns: [3, 4, 5, 1, 2]
+    Example:
+        Rotate left:
+
+        >>> rotate([1, 2, 3, 4, 5], -2)
+        [3, 4, 5, 1, 2]
+
+        Rotate right:
+
+        >>> rotate([1, 2, 3, 4, 5], 2)
+        [4, 5, 1, 2, 3]
     """
     if not data:
         return []
@@ -123,8 +144,8 @@ def unique(data: Sequence[T]) -> list[T]:
     Remove duplicates while preserving order.
 
     Example:
-        unique([1, 2, 2, 3, 1, 4, 2])
-        Returns: [1, 2, 3, 4]
+        >>> unique([1, 2, 2, 3, 1, 4, 2])
+        [1, 2, 3, 4]
 
     Note: Unlike set(), this preserves the first occurrence order.
     """
@@ -142,13 +163,10 @@ def flatten(nested: Sequence[Sequence[T]]) -> list[T]:
     Flatten one level of nesting.
 
     Example:
-        flatten([[1, 2], [3, 4], [5]])
-        Returns: [1, 2, 3, 4, 5]
-
-    Example (flatten parsed sections):
-        data = [["a", "b"], ["c"], ["d", "e", "f"]]
-        flatten(data)
-        Returns: ["a", "b", "c", "d", "e", "f"]
+        >>> flatten([[1, 2], [3, 4], [5]])
+        [1, 2, 3, 4, 5]
+        >>> flatten([["a", "b"], ["c"], ["d", "e", "f"]])
+        ['a', 'b', 'c', 'd', 'e', 'f']
 
     Note: Only flattens one level. For deeper nesting, apply multiple times.
     """

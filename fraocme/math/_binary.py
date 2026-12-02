@@ -8,21 +8,24 @@ def count_bits(n: int) -> int:
     Returns:
         Number of 1-bits in the binary representation
 
-    Example (basic):
-        count_bits(7)  # binary: 111
-        Returns: 3
+    Example:
+        >>> count_bits(7)  # binary: 111
+        3
 
-    Example (power of 2):
-        count_bits(8)  # binary: 1000
-        Returns: 1
+        Power of 2:
 
-    Example (zero):
-        count_bits(0)
-        Returns: 0
+        >>> count_bits(8)  # binary: 1000
+        1
 
-    Example (larger number):
-        count_bits(255)  # binary: 11111111
-        Returns: 8
+        Zero:
+
+        >>> count_bits(0)
+        0
+
+        Larger number:
+
+        >>> count_bits(255)  # binary: 11111111
+        8
     """
     return bin(n).count("1")
 
@@ -41,21 +44,24 @@ def get_bit(n: int, position: int) -> int:
     Raises:
         ValueError: If position is negative
 
-    Example (LSB):
-        get_bit(5, 0)  # binary: 101, position 0
-        Returns: 1
+    Example:
+        >>> get_bit(5, 0)  # binary: 101, position 0
+        1
 
-    Example (middle bit):
-        get_bit(5, 1)  # binary: 101, position 1
-        Returns: 0
+        Middle bit:
 
-    Example (MSB of small number):
-        get_bit(5, 2)  # binary: 101, position 2
-        Returns: 1
+        >>> get_bit(5, 1)  # binary: 101, position 1
+        0
 
-    Example (beyond set bits):
-        get_bit(5, 10)  # binary: 101, position 10
-        Returns: 0
+        MSB of small number:
+
+        >>> get_bit(5, 2)  # binary: 101, position 2
+        1
+
+        Beyond set bits:
+
+        >>> get_bit(5, 10)  # binary: 101, position 10
+        0
     """
     if position < 0:
         raise ValueError(f"Position must be non-negative: got {position}")
@@ -76,17 +82,19 @@ def set_bit(n: int, position: int) -> int:
     Raises:
         ValueError: If position is negative
 
-    Example (set unset bit):
-        set_bit(5, 1)  # binary: 101 -> 111
-        Returns: 7
+    Example:
+        >>> set_bit(5, 1)  # binary: 101 -> 111
+        7
 
-    Example (set already set bit):
-        set_bit(5, 0)  # binary: 101 -> 101
-        Returns: 5
+        Set already set bit:
 
-    Example (set high bit):
-        set_bit(0, 3)  # binary: 0 -> 1000
-        Returns: 8
+        >>> set_bit(5, 0)  # binary: 101 -> 101
+        5
+
+        Set high bit:
+
+        >>> set_bit(0, 3)  # binary: 0 -> 1000
+        8
     """
     if position < 0:
         raise ValueError(f"Position must be non-negative: got {position}")
@@ -107,13 +115,14 @@ def clear_bit(n: int, position: int) -> int:
     Raises:
         ValueError: If position is negative
 
-    Example (clear set bit):
-        clear_bit(7, 1)  # binary: 111 -> 101
-        Returns: 5
+    Example:
+        >>> clear_bit(7, 1)  # binary: 111 -> 101
+        5
 
-    Example (clear already clear bit):
-        clear_bit(5, 1)  # binary: 101 -> 101
-        Returns: 5
+        Clear already clear bit:
+
+        >>> clear_bit(5, 1)  # binary: 101 -> 101
+        5
     """
     if position < 0:
         raise ValueError(f"Position must be non-negative: got {position}")
@@ -134,13 +143,14 @@ def toggle_bit(n: int, position: int) -> int:
     Raises:
         ValueError: If position is negative
 
-    Example (toggle 1 to 0):
-        toggle_bit(7, 1)  # binary: 111 -> 101
-        Returns: 5
+    Example:
+        >>> toggle_bit(7, 1)  # binary: 111 -> 101
+        5
 
-    Example (toggle 0 to 1):
-        toggle_bit(5, 1)  # binary: 101 -> 111
-        Returns: 7
+        Toggle 0 to 1:
+
+        >>> toggle_bit(5, 1)  # binary: 101 -> 111
+        7
     """
     if position < 0:
         raise ValueError(f"Position must be non-negative: got {position}")
@@ -158,21 +168,24 @@ def int_to_binary(n: int, width: int | None = None) -> str:
     Returns:
         Binary string (without '0b' prefix)
 
-    Example (basic):
-        int_to_binary(5)
-        Returns: '101'
+    Example:
+        >>> int_to_binary(5)
+        '101'
 
-    Example (with padding):
-        int_to_binary(5, 8)
-        Returns: '00000101'
+        With padding:
 
-    Example (byte representation):
-        int_to_binary(255, 8)
-        Returns: '11111111'
+        >>> int_to_binary(5, 8)
+        '00000101'
 
-    Example (negative - shows two's complement):
-        int_to_binary(-1, 8)
-        Returns: '11111111'
+        Byte representation:
+
+        >>> int_to_binary(255, 8)
+        '11111111'
+
+        Negative - shows two's complement:
+
+        >>> int_to_binary(-1, 8)
+        '11111111'
     """
     if n < 0 and width:
         # Two's complement for negative numbers
@@ -192,19 +205,21 @@ def is_power_of_two(n: int) -> bool:
     Returns:
         True if n is a power of 2, False otherwise
 
-    Example (powers of 2):
-        is_power_of_two(8)   # 2³
-        Returns: True
+    Example:
+        >>> is_power_of_two(8)  # 2³
+        True
 
-    Example (not power of 2):
-        is_power_of_two(6)
-        Returns: False
+        Not power of 2:
 
-    Example (edge cases):
-        is_power_of_two(0)
-        Returns: False
-        is_power_of_two(1)  # 2⁰
-        Returns: True
+        >>> is_power_of_two(6)
+        False
+
+        Edge cases:
+
+        >>> is_power_of_two(0)
+        False
+        >>> is_power_of_two(1)  # 2⁰
+        True
     """
     return n > 0 and (n & (n - 1)) == 0
 
@@ -221,8 +236,8 @@ def xor_swap(a: int, b: int) -> tuple[int, int]:
         Tuple of (b, a) - values swapped
 
     Example:
-        xor_swap(5, 10)
-        Returns: (10, 5)
+        >>> xor_swap(5, 10)
+        (10, 5)
 
     Note:
         In practice, Python's tuple unpacking (a, b = b, a) is preferred.

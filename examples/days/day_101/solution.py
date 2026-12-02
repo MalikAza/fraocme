@@ -7,6 +7,24 @@ This example demonstrates the new Grid module features:
 - Moving with Direction objects (NORTH, SOUTH, EAST, WEST)
 - Using turn_left() and turn_right()
 - Tracking visited positions
+
+Puzzle: a guard starts on '^' facing NORTH. If an obstacle '#' is directly
+ahead it turns right, otherwise it steps forward, until it leaves the map.
+- Part 1: count the distinct positions visited.
+- Part 2: count the single extra obstacles that trap the guard in a loop.
+
+Grid features shown: Grid.from_chars, find / find_first, dimensions,
+in_bounds, NORTH/turn_right, neighbor() (None when out of bounds), at(),
+immutable set() and filter_positions().
+
+Key points:
+- Direction objects (name + delta) instead of string symbols
+- neighbor() returns None out of bounds, ending the walk
+- A (pos, direction) state in a set detects loops
+- set() leaves the original grid unchanged, so testing every candidate
+  obstacle is cheap and safe
+
+Run: fraocme run 101 --debug
 """
 
 from fraocme import Solver

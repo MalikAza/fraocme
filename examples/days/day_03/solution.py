@@ -9,6 +9,15 @@ Demonstrates numeric functions from fraocme.math.:
 - divisors() - Get all divisors
 - gcd() - Greatest common divisor
 - lcm() - Least common multiple
+
+Key takeaways:
+- sign() is great for movement toward targets
+- digits() and from_digits() work together
+- wrap() handles circular/toroidal grids
+- gcd() simplifies fractions, lcm() finds cycle alignments
+- divisors() can detect prime numbers
+
+Run: fraocme run 3 --debug
 """
 
 from fraocme import Solver

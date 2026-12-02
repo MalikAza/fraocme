@@ -130,7 +130,11 @@ class Solver(ABC):
             pass a callable as argument (lambda).
 
         Example:
+            Inside a ``Solver`` method, so not run as a doctest:
+
+            ```python
             self.debug("Value is", lambda: compute_expensive_value())
+            ```
         """
         if not self.debug_enabled:
             return

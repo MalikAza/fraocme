@@ -7,6 +7,13 @@ Demonstrates graph utilities:
 - Enumerating paths
 - Finding critical nodes and bottleneck edges
 - Node importance analysis
+
+Input: an adjacency list, one node per line ("you: a b").
+parse() builds a dict[str, list[str]] with parse_adjacency_list(); part1()
+counts all DAG paths from "you" to "out", shows up to 10 example paths and
+prints the critical nodes (nodes every path passes through).
+
+Run: fraocme run 6 --debug
 """
 
 from fraocme import Solver

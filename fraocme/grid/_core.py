@@ -23,11 +23,16 @@ class Grid(Generic[T]):
     Grid access: grid.at((x, y)); raw rows via grid.data[y].
 
     Example:
-        grid = Grid.from_chars("abc\ndef")    # 3x2 grid of strings
-        grid.width, grid.height               # (3, 2)
-        grid.at((1, 0))                       # 'b'
-        grid = grid.set((0, 1), "z")          # structural sharing copy
-        grid.transpose().data[0]             # first column after transpose
+        >>> grid = Grid.from_chars("abc\\ndef")  # 3x2 grid of strings
+        >>> grid.width, grid.height
+        (3, 2)
+        >>> grid.at((1, 0))
+        'b'
+        >>> grid = grid.set((0, 1), "z")  # structural sharing copy
+        >>> grid.data[1]
+        ('z', 'e', 'f')
+        >>> grid.transpose().data[0]  # first column after transpose
+        ('a', 'z')
     """
 
     __slots__ = ("data", "_index", "_width", "_height")
@@ -79,10 +84,13 @@ class Grid(Generic[T]):
             ValueError: If width or height is less than 1
 
         Example:
-            grid = Grid.create(3, 2, ".")
-            # Creates a 3x2 grid filled with "."
-            # . . .
-            # . . .
+            Creates a 3x2 grid filled with ".":
+
+            >>> grid = Grid.create(3, 2, ".")
+            >>> grid
+            Grid[str](3x2)
+            >>> grid.data
+            (('.', '.', '.'), ('.', '.', '.'))
         """
         if width < 1 or height < 1:
             raise ValueError("Width and height must be at least 1")
@@ -110,7 +118,9 @@ class Grid(Generic[T]):
             Grid instance covering the minimal bounding box of positions
 
         Example:
-            Grid.from_positions({(1, 1), (2, 2)}, fill="*")
+            >>> grid = Grid.from_positions({(1, 1), (2, 2)}, fill="*")
+            >>> grid.data
+            (('*', '.'), ('.', '*'))
         """
         if not positions:
             return cls.create(1, 1, default)
@@ -141,10 +151,11 @@ class Grid(Generic[T]):
             Grid with parsed values
 
         Example:
-            grid = Grid.from_string("123\\n456", int)
-            # Grid[int](3x2) containing:
-            # 1 2 3
-            # 4 5 6
+            >>> grid = Grid.from_string("123\\n456", int)
+            >>> grid
+            Grid[int](3x2)
+            >>> grid.data
+            ((1, 2, 3), (4, 5, 6))
         """
         lines = raw.strip().split("\n")
         data = tuple(tuple(cell_parser(c) for c in line) for line in lines)
@@ -162,11 +173,11 @@ class Grid(Generic[T]):
             Grid[int] with parsed integers
 
         Example:
-            grid = Grid.from_digits("123\\n456\\n789")
-            # Grid[int](3x3) containing:
-            # 1 2 3
-            # 4 5 6
-            # 7 8 9
+            >>> grid = Grid.from_digits("123\\n456\\n789")
+            >>> grid
+            Grid[int](3x3)
+            >>> grid.data[0]
+            (1, 2, 3)
         """
         return cls.from_string(raw, int)
 
@@ -182,11 +193,11 @@ class Grid(Generic[T]):
             Grid[str] with individual characters
 
         Example:
-            grid = Grid.from_chars("abc\\ndef\\nghi")
-            # Grid[str](3x3) containing:
-            # a b c
-            # d e f
-            # g h i
+            >>> grid = Grid.from_chars("abc\\ndef\\nghi")
+            >>> grid
+            Grid[str](3x3)
+            >>> grid.data[0]
+            ('a', 'b', 'c')
         """
         return cls.from_string(raw, str)
 
@@ -211,23 +222,25 @@ class Grid(Generic[T]):
         Returns:
             Grid with parsed values
 
-        Example (whitespace, default):
-            grid = Grid.from_delimited("10  20 30\\n40 50 60")
-            # Grid[int](3x2) containing:
-            # 10 20 30
-            # 40 50 60
+        Example:
+            Whitespace (default):
 
-        Example (literal string):
-            grid = Grid.from_delimited("a|b|c\\nd|e|f", delimiter="|", cell_parser=str)
-            # Grid[str](3x2) containing:
-            # a b c
-            # d e f
+            >>> Grid.from_delimited("10  20 30\\n40 50 60").data
+            ((10, 20, 30), (40, 50, 60))
 
-        Example (regex):
-            grid = Grid.from_delimited("1,2;3\\n4;5,6", delimiter=re.compile(r"[,;]"))
-            # Grid[int](3x2) containing:
-            # 1 2 3
-            # 4 5 6
+            Literal string:
+
+            >>> grid = Grid.from_delimited("a|b|c\\nd|e|f", "|", cell_parser=str)
+            >>> grid.data
+            (('a', 'b', 'c'), ('d', 'e', 'f'))
+
+            Regex:
+
+            >>> import re
+            >>> separators = re.compile(r"[,;]")
+            >>> grid = Grid.from_delimited("1,2;3\\n4;5,6", delimiter=separators)
+            >>> grid.data
+            ((1, 2, 3), (4, 5, 6))
         """
         if delimiter is None:
             split = str.split
@@ -395,11 +408,11 @@ class Grid(Generic[T]):
             List of valid in-bounds neighbor positions at the specified ring
 
         Example:
-            grid = Grid.from_chars("abc\ndef\nghi")
-            grid.neighbors((1, 1))
-            # [(1, 0), (2, 1), (1, 2), (0, 1)]
-            grid.neighbors((1, 1), include_diagonals=True)
-            # [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
+            >>> grid = Grid.from_chars("abc\\ndef\\nghi")
+            >>> grid.neighbors((1, 1))
+            [(0, 1), (1, 0), (1, 2), (2, 1)]
+            >>> grid.neighbors((1, 1), include_diagonals=True)
+            [(0, 0), (0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1), (2, 2)]
         """
         x, y = pos
         neighbors = []
@@ -435,12 +448,17 @@ class Grid(Generic[T]):
             distance: Distance to neighbor (default 1)
 
         Example:
-            grid.neighbor((1, 1), NORTH)       # (1, 0)
-            grid.neighbor((1, 1), EAST, 3)     # (4, 1)
+            >>> from fraocme.grid import NORTH, EAST
+            >>> grid = Grid.create(5, 3, ".")
+            >>> grid.neighbor((1, 1), NORTH)
+            (1, 0)
+            >>> grid.neighbor((1, 1), EAST, 3)
+            (4, 1)
+            >>> grid.neighbor((1, 1), EAST, 4) is None  # out of bounds
+            True
 
         Returns:
             Neighbor position if in bounds, None otherwise
-            [(1, 0), (4, 1)]
         """
         new_pos = direction.apply(pos, distance)
         return new_pos if self.in_bounds(new_pos) else None

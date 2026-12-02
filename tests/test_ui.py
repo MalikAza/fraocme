@@ -88,6 +88,10 @@ class TestColorHelper(unittest.TestCase):
         self.assertIn("muted", result)
         self.assertIn(Colors.DIM, result)
 
+    def test_underline_style(self):
+        """Test underline style."""
+        self.assertEqual(c.underline("u"), "\033[4mu\033[0m")
+
     def test_success_semantic(self):
         """Test success semantic color."""
         result = c.success("ok")

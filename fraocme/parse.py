@@ -1,3 +1,39 @@
+r"""
+Turn raw puzzle input into Python values.
+
+## When to use
+
+Start of every solution: `Solver.parse(raw)` is usually one call to one of
+these helpers. Input is stripped first, so a trailing newline is harmless.
+
+## Typical AoC example
+
+A puzzle gives a list of ranges, then coordinates:
+
+>>> from fraocme.parse import coordinates, ints, lines, ranges, sections
+>>> raw = "1-5,10-15\n\n3,4\n7,8"
+>>> head, tail = sections(raw)
+>>> ranges(head)
+[(1, 5), (10, 15)]
+>>> coordinates(tail)
+[(3, 4), (7, 8)]
+>>> ints("4\n8\n15")
+[4, 8, 15]
+
+## Which parser?
+
+| Input shape | Parser |
+|---|---|
+| blocks separated by blank lines | `sections` |
+| one string per line | `lines` |
+| one integer per line | `ints` |
+| digit/character grid rows | `char_lines` |
+| `a-b,c-d` ranges | `ranges` |
+| `x,y` pairs | `coordinates` |
+| anything else | `mapped(raw, line_parser)` |
+| `key: v1 v2` graphs | `fraocme.graph.parse_adjacency_list` |
+"""
+
 from typing import Callable, TypeVar
 
 T = TypeVar("T")
@@ -9,40 +45,39 @@ V = TypeVar("V")
 # Basic parsers
 # ─────────────────────────────────────────────────────────
 def sections(raw: str) -> list[str]:
-    """Parse input as list of blocks (separated by blank lines).
+    r"""Parse input as list of blocks (separated by blank lines).
 
-    Example input:
-        block 1, 0
-        block 1, 1
-
-        block 2, 0
-        block 2, 1
-
-    Returns: ["block 1, 0\nblock 1, 1", "block 2, 0\nblock 2, 1"]
+    Example:
+        >>> raw = "block 1, 0\nblock 1, 1\n\nblock 2, 0\nblock 2, 1"
+        >>> sections(raw)
+        ['block 1, 0\nblock 1, 1', 'block 2, 0\nblock 2, 1']
     """
     return [block.strip() for block in raw.strip().split("\n\n")]
 
 
 def lines(raw: str) -> list[str]:
-    """Parse input as list of strings (one per line)."""
+    r"""Parse input as list of strings (one per line).
+
+    Example:
+        >>> lines("abc\ndef\n")
+        ['abc', 'def']
+    """
     return raw.strip().split("\n")
 
 
 def ints(raw: str) -> list[int]:
-    """
+    r"""
     Parse input as list of integers (one per line).
 
-    Example input:
-        42
-        100
-        -5
-    Returns: [42, 100, -5]
+    Example:
+        >>> ints("42\n100\n-5")
+        [42, 100, -5]
     """
     return [int(line) for line in lines(raw)]
 
 
 def char_lines(raw: str, as_int: bool = True) -> list[list[int]] | list[list[str]]:
-    """
+    r"""
     Parse input where each line is converted to a list of individual digits.
     Use if all rows haven't the same length.
     Prefer Grid.from_digits() if all rows have the same length.
@@ -50,15 +85,12 @@ def char_lines(raw: str, as_int: bool = True) -> list[list[int]] | list[list[str
     Args:
         as_int: If True, returns integers; if False, returns strings (default: True)
 
-    Example input:
-        1234521
-        67890
-        11111
-    Returns (as_int=True): [[1, 2, 3, 4, 5, 2, 1], [6, 7, 8, 9, 0],
-        [1, 1, 1, 1, 1]]
-    Returns (as_int=False):
-        [['1', '2', '3', '4', '5', '2', '1',],
-        ['6', '7', '8', '9', '0'], ['1', '1', '1', '1', '1']]
+    Example:
+        >>> raw = "1234521\n67890\n11111"
+        >>> char_lines(raw)
+        [[1, 2, 3, 4, 5, 2, 1], [6, 7, 8, 9, 0], [1, 1, 1, 1, 1]]
+        >>> char_lines(raw, as_int=False)[1]
+        ['6', '7', '8', '9', '0']
     """
     if as_int:
         return [[int(digit) for digit in line] for line in lines(raw)]
@@ -80,9 +112,10 @@ def ranges(
     Args:
         range_delimiter: Separator between start and end of range (default: "-")
         entry_delimiter: Separator between different ranges (default: ",")
-    Example input:
-        1-5,10-15,20-25
-    Returns: [(1,5), (10,15), (20,25)]
+
+    Example:
+        >>> ranges("1-5,10-15,20-25")
+        [(1, 5), (10, 15), (20, 25)]
     """
     return [
         tuple(map(int, entry.strip().split(range_delimiter)))
@@ -99,7 +132,7 @@ def coordinates(
     value_type: Callable[[str], T] = int,
     coord_delimiter: str | None = None,
 ) -> list[tuple[T, ...]]:
-    """
+    r"""
     Parse input as list of coordinate tuples (supports n-dimensional coordinates).
 
     Args:
@@ -111,35 +144,31 @@ def coordinates(
             each line is a coordinate. Use " " or other separator
             for inline coordinates like "x-y x-y x-y"
 
-    Example input (2D, one per line):
-        10,20
-        30,40
-        50,60
+    Example:
+        2D, one coordinate per line (default):
 
-    Returns: [(10, 20), (30, 40), (50, 60)]
+        >>> coordinates("10,20\n30,40\n50,60")
+        [(10, 20), (30, 40), (50, 60)]
 
-    Example input (3D):
-        1,2,3
-        4,5,6
+        3D:
 
-    Returns: [(1, 2, 3), (4, 5, 6)]
+        >>> coordinates("1,2,3\n4,5,6")
+        [(1, 2, 3), (4, 5, 6)]
 
-    Example input :
-        1-2 3-4 5-6
-        1-2,3-4,5-6
+        Float coordinates:
 
-    Usage:
-        Integer coordinates, one per line (default)
-        coords = coordinates(raw)
+        >>> coordinates("1.5,2.5\n3,4", value_type=float)
+        [(1.5, 2.5), (3.0, 4.0)]
 
-        Float coordinates
-        coords = coordinates(raw, value_type=float)
+        Space-separated inline coordinates:
 
-        Space-separated inline: "1,2 3,4 5,6"
-        coords = coordinates(raw, coord_delimiter=" ")
+        >>> coordinates("1,2 3,4 5,6", coord_delimiter=" ")
+        [(1, 2), (3, 4), (5, 6)]
 
-        Dash notation inline: "1-2 3-4 5-6"
-        coords = coordinates(raw, delimiter="-", coord_delimiter=" ")
+        Dash notation inline:
+
+        >>> coordinates("1-2 3-4 5-6", delimiter="-", coord_delimiter=" ")
+        [(1, 2), (3, 4), (5, 6)]
     """
     result: list[tuple[T, ...]] = []
 
@@ -174,22 +203,19 @@ def mapped(raw: str, line_parser: Callable[[str], T]) -> list[T]:
         line_parser: Function to parse each line
 
     Example:
-        def parse_coords(line):
-            x, y = line.split(',')
-            return (int(x), int(y))
+        >>> def parse_coords(line):
+        ...     x, y = line.split(",")
+        ...     return (int(x), int(y))
+        >>> mapped("1,2\n3,4", parse_coords)
+        [(1, 2), (3, 4)]
 
-        coords = mapped(raw, parse_coords)
+        For complex formats like "x=10, y=20", use a regex:
 
-    Example input (named coordinates - use regex or custom parsing):
-        x=10, y=20, z=30
-        x=40, y=50, z=60
-
-    For complex formats like "x=10, y=20", use the mapped() function:
-        import re
-        def parse_named(line):
-            nums = [int(x) for x in re.findall(r'-?\d+', line)]
-            return tuple(nums)
-        coords = mapped(raw, parse_named)
+        >>> import re
+        >>> def parse_named(line):
+        ...     return tuple(int(n) for n in re.findall(r"-?\d+", line))
+        >>> mapped("x=10, y=20, z=30\nx=40, y=50, z=60", parse_named)
+        [(10, 20, 30), (40, 50, 60)]
     """
     return [line_parser(line) for line in lines(raw)]
 

@@ -7,6 +7,14 @@ Demonstrates range manipulation functions from fraocme.ranges:
 - merge_ranges() - Merge overlapping ranges
 - within_range() - Check if value in any range
 - range_coverage() - Calculate total coverage
+
+Key takeaways:
+- merge_ranges() eliminates overlap; adjacent ranges merge when inclusive
+- range_coverage() calculates the total covered length
+- Inclusive vs exclusive modes (RangeMode) matter
+- Great for interval scheduling and sensor-range puzzles
+
+Run: fraocme run 4 --debug
 """
 
 from fraocme import Solver

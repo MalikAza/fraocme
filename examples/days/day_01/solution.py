@@ -8,6 +8,15 @@ Demonstrates all common parser functions from fraocme.parse:
 - char_lines() - Parse digits per line
 - ranges() - Parse integer ranges
 - mapped() - Custom line parser
+
+Key takeaways:
+- Use sections() when input has multiple blocks
+- char_lines() is perfect for digit grids (rows may differ in length)
+- parse_adjacency_list(raw, key_type=int, value_type=int) handles
+  equation-style formats ("190: 10 19")
+- mapped() allows any custom parsing logic
+
+Run: fraocme run 1 --debug
 """
 
 from fraocme import Solver

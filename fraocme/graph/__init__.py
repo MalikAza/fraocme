@@ -1,4 +1,27 @@
-"""Graph package for node-based network utilities."""
+r"""
+Directed graphs stored as `dict[node, list[node]]`.
+
+## When to use
+
+Puzzles described as "node: neighbours" lines: counting paths, finding sources
+and sinks, locating critical nodes. For grids, use `fraocme.grid` instead.
+
+## Typical AoC example
+
+>>> from fraocme.graph import count_paths_dag, find_sinks, parse_adjacency_list
+>>> graph = parse_adjacency_list("you: a b\na: out\nb: out")
+>>> graph
+{'you': ['a', 'b'], 'a': ['out'], 'b': ['out']}
+>>> count_paths_dag(graph, "you", "out")
+2
+>>> find_sinks(graph)
+{'out'}
+
+## Display
+
+The `format_*` functions return strings (colored) for `Solver.debug`:
+`format_graph`, `format_graph_as_tree`, `format_paths`, `format_path_count`, ...
+"""
 
 from ._analysis import (
     Graph,
