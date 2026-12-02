@@ -12,7 +12,7 @@ Demonstrates all parser functions from `fraocme.common.parser`.
 - `char_lines()` - Parse digit characters
 
 ### Advanced Parsers
-- `key_ints()` - Parse key-value format
+- `parse_adjacency_list()` (from `fraocme.graph`) - Parse key-value format
 - `ranges()` - Parse range tuples
 - `mapped()` - Custom line transformation
 
@@ -24,5 +24,5 @@ fraocme run 1 --debug
 ## Key Takeaways
 - Use `sections()` when input has multiple blocks
 - `char_lines()` is perfect for digit grids (when rows have different lengths)
-- `key_ints()` handles equation-style formats
+- `parse_adjacency_list(raw, key_type=int, value_type=int)` handles equation-style formats (`"190: 10 19"`)
 - `mapped()` allows any custom parsing logic

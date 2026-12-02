@@ -95,11 +95,19 @@ Common parsing patterns are built right in:
 
 ```python
 from fraocme.common.parser import (
-    lines,      # Split into lines
-    ints,       # Parse integers (one per line)
-    digits,     # Parse digits into lists [[1,2,3], [4,5,6]]
-    sections,   # Split by blank lines
+    lines,        # Split into lines
+    ints,         # Parse integers (one per line)
+    char_lines,   # Split each line into characters (or digits)
+    sections,     # Split by blank lines
+    ranges,       # Parse "a-b" ranges
+    coordinates,  # Parse "x,y" coordinates
+    mapped,       # Apply a custom function to each line
+)
 ```
+
+There is also a `Grid` class and helpers for points/directions used in grid-style puzzles
+(`from fraocme.grid import Grid`).
+
 ## 🐛 Debugging
 
 Enable debug output with the `--debug` flag:
@@ -113,14 +121,35 @@ self.debug(lambda: expensive_visualization(grid))  # Only computed when --debug 
 ```python
 from fraocme.common.printer import (
     print_dict_row,      # Pretty-print dictionaries
+    print_dict_head,     # Show the first entries of a dictionary
     print_ranges,        # Show range summaries
+    print_max_in_rows,   # Show the max of each row
+    print_row_stats,     # Show stats for a row
+)
 ```
+
+## ⏱️ Stats & Timing
+
+Run times are collected by the framework and saved to `stats.json`; display them
+with `fraocme stats`. The decorators `@timed` and `@benchmark` are available under
+`fraocme.profiling`.
+
+## ✨ Code Quality
+
+The project uses [Ruff](https://github.com/astral-sh/ruff) for linting and formatting.
+
+```bash
+uv run ruff check .          # Check for linting issues
+uv run ruff format .         # Format code
+uv run ruff check --fix .    # Fix fixable issues
+```
+
 ## 🧪 Testing
 
 ```bash
 python -m unittest discover -v tests/
 # or with uv:
-uv run test
+uv run tests
 ```
 
 See [tests/README.md](tests/README.md) for more details on test organization.
@@ -132,39 +161,3 @@ May your solutions be elegant, your bugs be few, and your stars be plentiful! �
 ---
 
 *Built with ❤️ for Advent of Code enthusiasts*
-There is also a `Grid` class and helpers for points/directions used in grid-style puzzles.
-
-**Debugging**
-
-Call `self.debug(...)` inside your `Solver` methods. If you need to avoid evaluating
-expressions unless debug is enabled, pass a callable:
-
-```python
-self.debug(lambda: expensive_debug_print(data))
-```
-
-**Stats & Timing**
-
-Run times are collected by the framework and can be saved to `stats.json`. Some helper
-decorators (e.g. `@timed`, `@benchmark`) are available under `fraocme.profiling`.
-
-**Code Quality**
-
-The project uses [Ruff](https://github.com/astral-sh/ruff) for linting and formatting.
-
-```bash
-# Check for linting issues
-uv run ruff check .
-
-# Format code
-uv run ruff format .
-
-# Fix fixable issues
-uv run ruff check --fix .
-```
-
-**Tests**
-
-See [tests/README.md](tests/README.md) for test organization and running tests.
-
----

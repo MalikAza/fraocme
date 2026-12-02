@@ -161,7 +161,7 @@ def print_dict_row(data: dict[int, list[int]], key: int) -> None:
     Print a single row from a dict by key with stats.
 
     Args:
-        data: Dict from key_ints parser
+        data: Dict from parse_adjacency_list
         key: The key to print
 
     Example:
@@ -197,7 +197,7 @@ def print_dict_head(data: dict[int, list[int]], n: int = 5) -> None:
     Print first N rows from a dict with key stats.
 
     Args:
-        data: Dict from key_ints parser
+        data: Dict from parse_adjacency_list
         n: Number of rows to print (default: 5)
 
     Example:

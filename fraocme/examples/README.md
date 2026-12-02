@@ -43,7 +43,7 @@ This allows adding more examples in each category as needed.
 - `lines()` - Parse as list of strings
 - `ints()` - Parse integers per line
 - `char_lines()` - Parse digit characters
-- `key_ints()` - Parse key-value format
+- `parse_adjacency_list()` (from `fraocme.graph`) - Parse key-value format
 - `ranges()` - Parse integer ranges
 - `mapped()` - Custom line transformation
 
@@ -248,7 +248,8 @@ fraocme show <day>
 ### Common Domain Imports
 ```python
 from fraocme import Solver
-from fraocme.common.parser import sections, lines, ints, key_ints
+from fraocme.common.parser import sections, lines, ints
+from fraocme.graph import parse_adjacency_list
 from fraocme.common.sequence_utils import chunks, windows, frequencies, pairwise, all_equal
 from fraocme.common.printer import print_ranges, print_dict_head
 from fraocme.ui.colors import c
@@ -274,7 +275,7 @@ class DayX(Solver):
 # Parsing
 blocks = sections(raw)          # Split by blank lines
 numbers = ints(raw)             # Parse integers
-equations = key_ints(raw)       # Parse key: values
+equations = parse_adjacency_list(raw, key_type=int, value_type=int)  # "190: 10 19"
 
 # Sequences
 groups = chunks(data, 3)        # Fixed groups
