@@ -324,7 +324,7 @@ def print_grid_path(
         center: Optional position to center viewport on (x, y)
 
     Example:
-        from fraocme.grid import bfs
+        from ._pathfinding import bfs
         path_result = bfs(grid, start=(0,0), end=(5,5), is_walkable=lambda p,v: v!='#')
         if path_result:
             print_grid_path(grid, path_result.positions)

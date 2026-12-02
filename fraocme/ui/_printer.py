@@ -1,6 +1,6 @@
 import statistics
 
-from fraocme.ui import c
+from ._colors import c
 
 
 def print_header(text: str, width: int = 30) -> None:
