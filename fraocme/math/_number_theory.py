@@ -7,15 +7,19 @@ def sign(n: int) -> int:
     Return -1, 0, or 1 based on sign of n.
 
     Example:
-        sign(5)   Returns: 1
-        sign(-3)  Returns: -1
-        sign(0)   Returns: 0
+        >>> sign(5)
+        1
+        >>> sign(-3)
+        -1
+        >>> sign(0)
+        0
 
-    Example (moving toward target):
-        current = 10
-        target = 3
-        step = sign(target - current)
-        Returns: -1 (need to decrease)
+        Moving toward target:
+
+        >>> current = 10
+        >>> target = 3
+        >>> sign(target - current)  # need to decrease
+        -1
     """
     return (n > 0) - (n < 0)
 
@@ -25,15 +29,20 @@ def digits(n: int) -> list[int]:
     Extract digits from an integer.
 
     Example:
-        digits(1234)
-        Returns: [1, 2, 3, 4]
+        >>> digits(1234)
+        [1, 2, 3, 4]
 
-    Example (single digit):
-        digits(7)
-        Returns: [7]
-    Example (use with from_digits for round-trip):
-        digits(987)        Returns: [9, 8, 7]
-        from_digits([9, 8, 7])  Returns: 987
+        Single digit:
+
+        >>> digits(7)
+        [7]
+
+        Use with from_digits for round-trip:
+
+        >>> digits(987)
+        [9, 8, 7]
+        >>> from_digits([9, 8, 7])
+        987
     """
     return [int(d) for d in str(abs(n))]
 
@@ -47,16 +56,19 @@ def wrap(value: int, size: int) -> int:
         size: The size of the range (exclusive upper bound)
 
     Example:
-        wrap(105, 100)
-        Returns: 5
+        >>> wrap(105, 100)
+        5
 
-    Example (negative wrap):
-        wrap(-10, 100)
-        Returns: 90
-    Example (circular position):
-        position = 50
-        position = wrap(position + 60, 100)
-        Returns: 10  # Wrapped around
+        Negative wrap:
+
+        >>> wrap(-10, 100)
+        90
+
+        Circular position:
+
+        >>> position = 50
+        >>> wrap(position + 60, 100)  # wrapped around
+        10
     """
     return value % size
 
@@ -66,15 +78,16 @@ def divisors(n: int) -> list[int]:
     Get all divisors of n (including 1 and n).
 
     Example:
-        divisors(12)
-        Returns: [1, 2, 3, 4, 6, 12]
+        >>> divisors(12)
+        [1, 2, 3, 4, 6, 12]
 
-    Example:
-        divisors(28)
-        Returns: [1, 2, 4, 7, 14, 28]
-    Example (prime number):
-        divisors(17)
-        Returns: [1, 17]
+        >>> divisors(28)
+        [1, 2, 4, 7, 14, 28]
+
+        Prime number:
+
+        >>> divisors(17)
+        [1, 17]
     """
     result = []
     sqrt_n = int(math.sqrt(n))
@@ -91,17 +104,22 @@ def gcd(*args: int) -> int:
     Greatest common divisor of multiple numbers.
 
     Example:
-        gcd(12, 8)
-        Returns: 4
+        >>> gcd(12, 8)
+        4
 
-    Example with multiple numbers:
-        gcd(24, 36, 48)
-        Returns: 12
+        With multiple numbers:
 
-    Common use case (simplifying fractions):
-        numerator, denominator = 15, 25
-        divisor = gcd(numerator, denominator)
-        Returns: 5 → simplified: 3/5
+        >>> gcd(24, 36, 48)
+        12
+
+        Common use case (simplifying fractions):
+
+        >>> numerator, denominator = 15, 25
+        >>> divisor = gcd(numerator, denominator)
+        >>> divisor
+        5
+        >>> numerator // divisor, denominator // divisor  # simplified: 3/5
+        (3, 5)
     """
     result = args[0]
     for n in args[1:]:
@@ -114,17 +132,19 @@ def lcm(*args: int) -> int:
     Least common multiple of multiple numbers.
 
     Example:
-        lcm(4, 6)
-        Returns: 12
+        >>> lcm(4, 6)
+        12
 
-    Example with multiple numbers:
-        lcm(3, 4, 5)
-        Returns: 60
+        With multiple numbers:
 
-    Common use case (cycle detection):
-        cycles = [5, 7, 11]  # Different periods
-        lcm(*cycles)
-        Returns: 385  # When all cycles align
+        >>> lcm(3, 4, 5)
+        60
+
+        Common use case (cycle detection):
+
+        >>> cycles = [5, 7, 11]  # Different periods
+        >>> lcm(*cycles)  # When all cycles align
+        385
     """
     result = args[0]
     for n in args[1:]:
@@ -137,14 +157,15 @@ def from_digits(digits: Sequence[int]) -> int:
     Combine digits back into an integer.
 
     Example:
-        digits = [1, 2, 3, 4]
-        from_digits(digits)
-        Returns: 1234
+        >>> digits = [1, 2, 3, 4]
+        >>> from_digits(digits)
+        1234
 
-    Example (reverse operation of splitting):
-        digits = [9, 8, 7]
-        from_digits(digits)
-        Returns: 987
+        Reverse operation of splitting:
+
+        >>> digits = [9, 8, 7]
+        >>> from_digits(digits)
+        987
     """
     return int("".join(map(str, digits)))
 
@@ -154,17 +175,20 @@ def is_prime(n: int) -> bool:
     Check if n is prime.
 
     Example:
-        is_prime(17)
-        Returns: True
+        >>> is_prime(17)
+        True
 
-    Example:
-        is_prime(18)
-        Returns: False
+        >>> is_prime(18)
+        False
 
-    Example (edge cases):
-        is_prime(2)   Returns: True
-        is_prime(1)   Returns: False
-        is_prime(0)   Returns: False
+        Edge cases:
+
+        >>> is_prime(2)
+        True
+        >>> is_prime(1)
+        False
+        >>> is_prime(0)
+        False
     """
     if n < 2:
         return False
@@ -183,16 +207,16 @@ def prime_factors(n: int) -> dict[int, int]:
     Get prime factorization as {prime: exponent}.
 
     Example:
-        prime_factors(360)
-        Returns: {2: 3, 3: 2, 5: 1}  # 360 = 2³ × 3² × 5
+        >>> prime_factors(360)  # 360 = 2³ × 3² × 5
+        {2: 3, 3: 2, 5: 1}
 
-    Example:
-        prime_factors(100)
-        Returns: {2: 2, 5: 2}  # 100 = 2² × 5²
+        >>> prime_factors(100)  # 100 = 2² × 5²
+        {2: 2, 5: 2}
 
-    Example (prime number):
-        prime_factors(17)
-        Returns: {17: 1}
+        Prime number:
+
+        >>> prime_factors(17)
+        {17: 1}
     """
     factors = {}
     d = 2
@@ -213,16 +237,18 @@ def extended_gcd(a: int, b: int) -> tuple[int, int, int]:
     Returns (gcd, x, y) where ax + by = gcd.
 
     Example:
-        extended_gcd(35, 15)
-        Returns: (5, 1, -2)  # 35*1 + 15*(-2) = 5
+        >>> extended_gcd(35, 15)  # 35*1 + 15*(-2) = 5
+        (5, 1, -2)
 
-    Example:
-        extended_gcd(240, 46)
-        Returns: (2, -9, 47)  # 240*(-9) + 46*47 = 2
+        >>> extended_gcd(240, 46)  # 240*(-9) + 46*47 = 2
+        (2, -9, 47)
 
-    Common use case (finding modular inverse):
-        g, x, _ = extended_gcd(3, 11)
-        # If g == 1, then x is the modular inverse of 3 mod 11
+        Common use case (finding modular inverse):
+
+        >>> g, x, _ = extended_gcd(3, 11)
+        >>> # If g == 1, then x is the modular inverse of 3 mod 11
+        >>> g, x % 11
+        (1, 4)
     """
     if b == 0:
         return a, 1, 0
@@ -242,17 +268,20 @@ def mod_inverse(a: int, m: int) -> int:
         ValueError: If no inverse exists (gcd(a, m) != 1)
 
     Example:
-        mod_inverse(3, 11)
-        Returns: 4  # because 3 * 4 = 12 ≡ 1 (mod 11)
+        >>> mod_inverse(3, 11)  # because 3 * 4 = 12 ≡ 1 (mod 11)
+        4
 
-    Example:
-        mod_inverse(7, 26)
-        Returns: 15  # because 7 * 15 = 105 ≡ 1 (mod 26)
+        >>> mod_inverse(7, 26)  # because 7 * 15 = 105 ≡ 1 (mod 26)
+        15
 
-    Common use case (cryptography, CRT):
-        # Solve: 3x ≡ 5 (mod 11)
-        inv = mod_inverse(3, 11)  # 4
-        x = (5 * inv) % 11  # 20 % 11 = 9
+        Common use case (cryptography, CRT):
+
+        >>> # Solve: 3x ≡ 5 (mod 11)
+        >>> inv = mod_inverse(3, 11)
+        >>> inv
+        4
+        >>> (5 * inv) % 11  # 20 % 11 = 9
+        9
     """
     g, x, _ = extended_gcd(a, m)
     if g != 1:
@@ -269,16 +298,20 @@ def chinese_remainder_theorem(remainders: list[int], moduli: list[int]) -> int:
         moduli: List of moduli (must be pairwise coprime)
 
     Example:
-        chinese_remainder_theorem([2, 3, 2], [3, 5, 7])
-        Returns: 23  # 23 % 3 = 2, 23 % 5 = 3, 23 % 7 = 2
+        >>> chinese_remainder_theorem([2, 3, 2], [3, 5, 7])  # 23 % 3, 23 % 5, 23 % 7
+        23
 
-    Example (two equations):
-        chinese_remainder_theorem([1, 4], [3, 5])
-        Returns: 4  # 4 % 3 = 1, 4 % 5 = 4
+        Two equations:
 
-    Common use case (bus schedules, cycle alignment):
-        # Bus 7 departs at t=0, bus 13 departs at t=1, bus 59 departs at t=4
-        # Find t where: t ≡ 0 (mod 7), t ≡ -1 (mod 13), t ≡ -4 (mod 59)
+        >>> chinese_remainder_theorem([1, 4], [3, 5])  # 4 % 3 = 1, 4 % 5 = 4
+        4
+
+        Common use case (bus schedules, cycle alignment):
+
+        >>> # Bus 7 departs at t=0, bus 13 departs at t=1, bus 59 departs at t=4
+        >>> # Find t where: t ≡ 0 (mod 7), t ≡ -1 (mod 13), t ≡ -4 (mod 59)
+        >>> chinese_remainder_theorem([0, -1 % 13, -4 % 59], [7, 13, 59])
+        350
     """
     from functools import reduce
 
@@ -297,16 +330,18 @@ def sieve_of_eratosthenes(limit: int) -> list[int]:
     Generate all primes up to limit using Sieve of Eratosthenes.
 
     Example:
-        sieve_of_eratosthenes(20)
-        Returns: [2, 3, 5, 7, 11, 13, 17, 19]
+        >>> sieve_of_eratosthenes(20)
+        [2, 3, 5, 7, 11, 13, 17, 19]
 
-    Example:
-        sieve_of_eratosthenes(50)
-        Returns: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+        >>> sieve_of_eratosthenes(50)
+        [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
 
-    Common use case (precompute primes for multiple queries):
-        primes = sieve_of_eratosthenes(1000000)
-        prime_set = set(primes)  # O(1) lookup
+        Common use case (precompute primes for multiple queries):
+
+        >>> primes = sieve_of_eratosthenes(1000000)
+        >>> prime_set = set(primes)  # O(1) lookup
+        >>> len(prime_set)
+        78498
     """
     if limit < 2:
         return []
@@ -327,16 +362,17 @@ def mod_pow(base: int, exp: int, mod: int) -> int:
     Fast modular exponentiation: (base^exp) % mod.
 
     Example:
-        mod_pow(2, 10, 1000)
-        Returns: 24  # 2^10 = 1024, 1024 % 1000 = 24
+        >>> mod_pow(2, 10, 1000)  # 2^10 = 1024, 1024 % 1000 = 24
+        24
 
-    Example:
-        mod_pow(3, 1000, 7)
-        Returns: 4
+        >>> mod_pow(3, 1000, 7)
+        4
 
-    Common use case (large exponents in cryptography):
-        # Compute 7^256 mod 13 without overflow
-        result = mod_pow(7, 256, 13)
+        Common use case (large exponents in cryptography):
+
+        >>> # Compute 7^256 mod 13 without overflow
+        >>> mod_pow(7, 256, 13)
+        9
     """
     result = 1
     base = base % mod
@@ -353,16 +389,16 @@ def totient(n: int) -> int:
     Euler's totient function φ(n): count of integers 1..n coprime to n.
 
     Example:
-        totient(9)
-        Returns: 6  # 1,2,4,5,7,8 are coprime to 9
+        >>> totient(9)  # 1,2,4,5,7,8 are coprime to 9
+        6
 
-    Example:
-        totient(12)
-        Returns: 4  # 1,5,7,11 are coprime to 12
+        >>> totient(12)  # 1,5,7,11 are coprime to 12
+        4
 
-    Example (prime):
-        totient(7)
-        Returns: 6  # φ(p) = p-1 for prime p
+        Prime:
+
+        >>> totient(7)  # φ(p) = p-1 for prime p
+        6
     """
     result = n
     p = 2
