@@ -24,7 +24,8 @@ class Grid(Generic[T]):
         grid.width, grid.height               # (3, 2)
         grid.at(1, 0)                         # 'b'
         grid = grid.set(0, 1, "z")            # structural sharing copy
-        grid.transpose()[0]                   # first column after transpose
+        transpose(grid)[0]                    # first column, using
+                                          # fraocme.grid.transformations.transpose
     """
 
     __slots__ = ("data", "_index", "_width", "_height")
