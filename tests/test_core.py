@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from fraocme.core import Runner, Solver
+from fraocme import Runner, Solver
 
 
 class DummySolver(Solver):

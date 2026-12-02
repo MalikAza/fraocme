@@ -4,8 +4,7 @@ import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 
-from fraocme import parse
-from fraocme.core import memoize_recursive
+from fraocme import memoize_recursive, parse
 from fraocme.ranges import print_ranges
 from fraocme.sequences import (
     all_equal,
