@@ -1,0 +1,8 @@
+# Coverage reports stay on codecov.io and feed the README badge; nothing is posted on GitHub.
+comment: false # no PR comments (and so no notification e-mails)
+coverage:
+  status:
+    project: off # no codecov/project commit status
+    patch: off # no codecov/patch commit status
+github_checks:
+  annotations: false # no coverage annotations in PR diffs
