@@ -13,8 +13,8 @@ from fraocme import Solver
 from fraocme.parse import ranges, sections
 from fraocme.ranges import (
     RangeMode,
+    format_ranges,
     merge_ranges,
-    print_ranges,
     range_coverage,
     range_intersection,
     ranges_overlap,
@@ -37,7 +37,7 @@ class Day4(Solver):
         # Parse ranges from input
         range_data = ranges(data[0].strip(), range_delimiter="-", entry_delimiter=",")
         self.debug(c.cyan("Input ranges:"))
-        self.debug(lambda: print_ranges(range_data, head=5))
+        self.debug(lambda: format_ranges(range_data, head=5))
 
         # 1. ranges_overlap() - Check if ranges overlap
         self.debug(c.cyan("\n1. ranges_overlap() - Check overlaps:"))
@@ -85,7 +85,7 @@ class Day4(Solver):
         self.debug(f"   Original: {len(range_data)} ranges")
         merged = merge_ranges(range_data, inclusive=True)
         self.debug(f"   Merged: {c.green(str(len(merged)))} ranges")
-        self.debug(lambda: print_ranges(merged, head=5))
+        self.debug(lambda: format_ranges(merged, head=5))
 
         # Show specific merge example
         self.debug(c.muted("\n   Example merge:"))

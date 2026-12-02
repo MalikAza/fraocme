@@ -1,20 +1,20 @@
 from ._colors import Colors, c
 from ._printer import (
-    print_dict_head,
-    print_dict_row,
-    print_header,
-    print_max_in_rows,
-    print_row_stats,
-    print_section,
+    format_dict_head,
+    format_dict_row,
+    format_header,
+    format_max_in_rows,
+    format_row_stats,
+    format_section,
 )
 
 __all__ = [
     "Colors",
     "c",
-    "print_header",
-    "print_section",
-    "print_row_stats",
-    "print_dict_row",
-    "print_dict_head",
-    "print_max_in_rows",
+    "format_header",
+    "format_section",
+    "format_row_stats",
+    "format_dict_row",
+    "format_dict_head",
+    "format_max_in_rows",
 ]

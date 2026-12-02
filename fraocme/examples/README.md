@@ -23,10 +23,10 @@ This allows adding more examples in each category as needed.
 - `@timed` decorator for performance measurement
 - `@benchmark` decorator for detailed profiling
 - Common printer functions:
-  - `print_row_stats()` - statistical analysis
-  - `print_ranges()` - range visualization
-  - `print_dict_row()` - dictionary row display
-  - `print_dict_head()` - dictionary preview
+  - `format_row_stats()` - statistical analysis
+  - `format_ranges()` - range visualization
+  - `format_dict_row()` - dictionary row display
+  - `format_dict_head()` - dictionary preview
 - Debug output with `self.debug()`
 - Color utilities from `fraocme.ui`
 
@@ -150,11 +150,11 @@ This allows adding more examples in each category as needed.
 
 **Demonstrates**:
 - All grid printer functions:
-  - `print_grid()` - basic grid display with pagination
-  - `print_grid_heatmap()` - value-based color coding
-  - `print_grid_path()` - path visualization with arrows
-  - `print_grid_diff()` - comparing two grids
-  - `print_grid_neighbors()` - neighbor visualization
+  - `format_grid()` - basic grid display with pagination
+  - `format_grid_heatmap()` - value-based color coding
+  - `format_grid_path()` - path visualization with arrows
+  - `format_grid_diff()` - comparing two grids
+  - `format_grid_neighbors()` - neighbor visualization
 - Coordinate display options
 - Truncation for large grids
 - Color-coded value display
@@ -167,8 +167,8 @@ This allows adding more examples in each category as needed.
 **File**: `day_103/solution.py`
 
 **Demonstrates**:
-- `print_grid_animated()` - basic movement animation
-- `print_grid_animated_with_direction()` - directional arrows
+- `animate_grid()` - basic movement animation
+- `animate_grid_with_direction()` - directional arrows
 - Console clearing for smooth animation
 - Trail effects showing movement history
 - Speed control with `delay` parameter
@@ -251,14 +251,14 @@ from fraocme import Solver
 from fraocme.parse import sections, lines, ints
 from fraocme.graph import parse_adjacency_list
 from fraocme.sequences import chunks, windows, frequencies, pairwise, all_equal
-from fraocme.ranges import print_ranges
-from fraocme.ui import c, print_dict_head
+from fraocme.ranges import format_ranges
+from fraocme.ui import c, format_dict_head
 ```
 
 ### Grid Domain Imports
 ```python
 from fraocme import Solver
-from fraocme.grid import Grid, NORTH, SOUTH, EAST, WEST, print_grid, print_grid_animated
+from fraocme.grid import Grid, NORTH, SOUTH, EAST, WEST, format_grid, animate_grid
 from fraocme.ui import c
 ```
 

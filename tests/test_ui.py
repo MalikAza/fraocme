@@ -2,7 +2,7 @@ import sys
 import unittest
 from io import StringIO
 
-from fraocme.ui import Colors, c, print_header, print_section
+from fraocme.ui import Colors, c, format_header, format_section
 from fraocme.ui._printer import print_day_header, print_part_error, print_part_result
 
 
@@ -147,71 +147,43 @@ class TestColorHelper(unittest.TestCase):
 class TestPrinter(unittest.TestCase):
     """Test printer functions."""
 
-    def test_print_header_default_width(self):
-        """Test print_header with default width."""
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_header("Test Header")
-        sys.stdout = sys.__stdout__
-
-        output = captured_output.getvalue()
+    def test_format_header_default_width(self):
+        """Test format_header with default width."""
+        output = format_header("Test Header")
         self.assertIn("Test Header", output)
         self.assertIn("❄", output)
         self.assertIn("🎄", output)
 
-    def test_print_header_custom_width(self):
-        """Test print_header with custom width."""
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_header("Test", width=20)
-        sys.stdout = sys.__stdout__
-
-        output = captured_output.getvalue()
+    def test_format_header_custom_width(self):
+        """Test format_header with custom width."""
+        output = format_header("Test", width=20)
         self.assertIn("Test", output)
         self.assertIn("❄", output)
 
-    def test_print_section_default_width(self):
-        """Test print_section with default width."""
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_section("Test Section")
-        sys.stdout = sys.__stdout__
-
-        output = captured_output.getvalue()
+    def test_format_section_default_width(self):
+        """Test format_section with default width."""
+        output = format_section("Test Section")
         self.assertIn("Test Section", output)
         self.assertIn("⭐", output)
 
-    def test_print_section_custom_width(self):
-        """Test print_section with custom width."""
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_section("Test", width=30)
-        sys.stdout = sys.__stdout__
-
-        output = captured_output.getvalue()
+    def test_format_section_custom_width(self):
+        """Test format_section with custom width."""
+        output = format_section("Test", width=30)
         self.assertIn("Test", output)
         self.assertIn("⭐", output)
 
-    def test_print_header_structure(self):
-        """Test print_header has correct structure."""
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_header("Title")
-        sys.stdout = sys.__stdout__
+    def test_format_header_structure(self):
+        """Test format_header has correct structure."""
+        result = format_header("Title")
 
-        lines = captured_output.getvalue().strip().split("\n")
+        lines = result.strip().split("\n")
         self.assertTrue(lines[0].startswith("❄"))
         self.assertIn("Title", lines[1])
         self.assertTrue(lines[2].startswith("❄"))
 
-    def test_print_section_structure(self):
-        """Test print_section has correct structure."""
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_section("Section")
-        sys.stdout = sys.__stdout__
-
-        output = captured_output.getvalue()
+    def test_format_section_structure(self):
+        """Test format_section has correct structure."""
+        output = format_section("Section")
         self.assertIn("Section", output)
         self.assertIn("⭐", output)
 

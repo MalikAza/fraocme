@@ -1,5 +1,5 @@
 from fraocme.ui import c
-from fraocme.ui._printer import print_header
+from fraocme.ui._printer import format_header
 
 
 def print_stats_day(day: int, data: dict, best_only: bool = False):
@@ -7,9 +7,9 @@ def print_stats_day(day: int, data: dict, best_only: bool = False):
         print(c.warning(f"No stats for day {day}"))
         return
 
-    from fraocme.ui._printer import print_section
+    from fraocme.ui._printer import format_section
 
-    print_section(f"Day {day}")
+    print(format_section(f"Day {day}"))
 
     for part in ["part1", "part2"]:
         if part not in data:
@@ -50,7 +50,7 @@ def print_stats_summary_table(data: dict):
     if not data:
         print(c.warning("No statistics available."))
         return
-    print_header("Profiling Statistics")
+    print(format_header("Profiling Statistics"))
     # Determine column widths dynamically
     day_col = max(5, max(len(str(int(x.split("_")[1]))) for x in data.keys()))
     p1_col = 8

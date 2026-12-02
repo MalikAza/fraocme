@@ -234,15 +234,15 @@ def range_coverage(
     return total
 
 
-def print_ranges(
+def format_ranges(
     ranges: list[tuple[int, int]],
     mode: RangeMode = RangeMode.HALF_OPEN,
     head: int | None = 5,
     width: int = 50,
     tail: int | None = None,
-) -> None:
+) -> str:
     """
-    Visualize ranges on a number line with stats.
+    Format ranges on a number line with stats.
 
     Args:
         ranges: List of (start, end) tuples
@@ -262,11 +262,10 @@ def print_ranges(
 
         from fraocme.ranges import RangeMode
         ranges = [(1, 5), (10, 15), (20, 25)]
-        print_ranges(ranges, mode=RangeMode.INCLUSIVE)
+        format_ranges(ranges, mode=RangeMode.INCLUSIVE)
     """
     if not ranges:
-        print("No ranges")
-        return
+        return "No ranges"
 
     total = len(ranges)
     all_starts = [r[0] for r in ranges]
@@ -291,13 +290,15 @@ def print_ranges(
     median_len = statistics.median(lengths)
     total_coverage = sum(lengths)
 
-    # Print summary header
-    print(
+    out: list[str] = []
+
+    # Summary header
+    out.append(
         f"📏 Ranges: {c.cyan(str(total))} total │ "
         f"Span: {c.green(str(global_min))} → {c.green(str(global_max))} │ "
         f"Coverage: {c.magenta(str(total_coverage))}"
     )
-    print(
+    out.append(
         f"📊 Length → {c.red('Min')}: {c.red(str(min_len))} │ "
         f"{c.green('Max')}: {c.green(str(max_len))} │ "
         f"{c.yellow('Med')}: {c.yellow(str(median_len))} │ "
@@ -308,7 +309,7 @@ def print_ranges(
     max_label_len = max(len(f"{s}-{e}") for s, e in ranges)
     max_len_digits = len(str(max_len))
 
-    def print_range(start: int, end: int) -> None:
+    def format_range(start: int, end: int) -> str:
         if mode == RangeMode.INCLUSIVE:
             length = end - start + 1  # [start, end]
         elif mode == RangeMode.EXCLUSIVE:
@@ -328,7 +329,7 @@ def print_ranges(
             + c.green("█") * bar_len
             + c.muted("·") * (width - start_pos - bar_len)
         )
-        print(f"{c.cyan(label)} ({len_display})  [{line}]")
+        return f"{c.cyan(label)} ({len_display})  [{line}]"
 
     # Calculate ellipsis padding
     ellipsis_pad = max_label_len + max_len_digits + 6
@@ -336,21 +337,23 @@ def print_ranges(
     # Determine which ranges to show
     if head is None and tail is None:
         for start, end in ranges:
-            print_range(start, end)
+            out.append(format_range(start, end))
     else:
         head_n = head or 0
         tail_n = tail or 0
 
         for start, end in ranges[:head_n]:
-            print_range(start, end)
+            out.append(format_range(start, end))
 
         hidden = total - head_n - tail_n
         if hidden > 0:
-            print(" " * ellipsis_pad + c.muted(f"... {hidden} more ..."))
+            out.append(" " * ellipsis_pad + c.muted(f"... {hidden} more ..."))
 
         if tail_n > 0:
             for start, end in ranges[-tail_n:]:
-                print_range(start, end)
+                out.append(format_range(start, end))
+
+    return "\n".join(out)
 
 
 __all__ = [
@@ -361,5 +364,5 @@ __all__ = [
     "within_range",
     "subtract_interval",
     "range_coverage",
-    "print_ranges",
+    "format_ranges",
 ]

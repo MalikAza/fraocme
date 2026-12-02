@@ -12,8 +12,8 @@ Demonstrates all common parser functions from fraocme.parse:
 
 from fraocme import Solver
 from fraocme.parse import char_lines, ints, lines, mapped, ranges, sections
-from fraocme.ranges import print_ranges
-from fraocme.ui import c, print_row_stats
+from fraocme.ranges import format_ranges
+from fraocme.ui import c, format_row_stats
 
 
 class Day1(Solver):
@@ -45,7 +45,7 @@ class Day1(Solver):
         numbers_text = blocks[1]
         numbers = ints(numbers_text)
         self.debug(f"   Parsed {len(numbers)} numbers")
-        self.debug(lambda: print_row_stats(numbers))
+        self.debug(lambda: format_row_stats(numbers))
 
         # 4. char_lines() - Parse digits per line
         self.debug(c.cyan("\n4. char_lines() - Parse digit lines:"))
@@ -70,7 +70,7 @@ class Day1(Solver):
         range_text = blocks[4].strip()
         parsed_ranges = ranges(range_text, range_delimiter="-", entry_delimiter=",")
         self.debug(f"   Parsed {len(parsed_ranges)} ranges")
-        self.debug(lambda: print_ranges(parsed_ranges, head=5, tail=2))
+        self.debug(lambda: format_ranges(parsed_ranges, head=5, tail=2))
 
         # 7. mapped() - Custom line parser
         self.debug(c.cyan("\n7. mapped() - Custom parser:"))

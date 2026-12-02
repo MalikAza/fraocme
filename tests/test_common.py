@@ -1,11 +1,18 @@
 import re
-import sys
 import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 
 from fraocme import memoize_recursive, parse
-from fraocme.ranges import print_ranges
+from fraocme.grid import (
+    Grid,
+    format_grid,
+    format_grid_diff,
+    format_grid_heatmap,
+    format_grid_neighbors,
+    format_grid_path,
+)
+from fraocme.ranges import format_ranges
 from fraocme.sequences import (
     all_equal,
     chunks,
@@ -17,10 +24,12 @@ from fraocme.sequences import (
     windows,
 )
 from fraocme.ui import (
-    print_dict_head,
-    print_dict_row,
-    print_max_in_rows,
-    print_row_stats,
+    format_dict_head,
+    format_dict_row,
+    format_header,
+    format_max_in_rows,
+    format_row_stats,
+    format_section,
 )
 
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
@@ -30,81 +39,90 @@ def strip_ansi(text: str) -> str:
     return ANSI_RE.sub("", text)
 
 
+class TestFormatReturnsStr(unittest.TestCase):
+    """Every format_* returns a str and writes nothing to stdout."""
+
+    def test_format_functions_return_str_without_printing(self):
+        grid = Grid.from_digits("123\n456")
+        calls = [
+            lambda: format_grid(grid),
+            lambda: format_grid_heatmap(grid),
+            lambda: format_grid_path(grid, [(0, 0), (1, 0), (2, 0)]),
+            lambda: format_grid_diff(grid, grid),
+            lambda: format_grid_neighbors(grid, (1, 1)),
+            lambda: format_ranges([(1, 3), (5, 6)]),
+            lambda: format_row_stats([1, 2, 4, 4]),
+            lambda: format_dict_row({1: [1, 2]}, 1),
+            lambda: format_dict_head({1: [1, 2]}),
+            lambda: format_max_in_rows([[1, 2]]),
+            lambda: format_header("x"),
+            lambda: format_section("x"),
+        ]
+        for call in calls:
+            buf = StringIO()
+            with redirect_stdout(buf):
+                result = call()
+            self.assertIsInstance(result, str)
+            self.assertEqual(buf.getvalue(), "")
+
+
 class TestCommonPrinter(unittest.TestCase):
     """Test common printer functions."""
 
-    def test_print_max_in_rows_basic(self):
-        """Test print_max_in_rows prints max of each row."""
+    def test_format_max_in_rows_basic(self):
+        """Test format_max_in_rows prints max of each row."""
         grid = [[1, 5, 3], [2, 4, 6], [7, 2, 1]]
 
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_max_in_rows(grid)
-        sys.stdout = sys.__stdout__
+        result = format_max_in_rows(grid)
 
-        output = captured_output.getvalue().strip().split("\n")
+        output = result.strip().split("\n")
         self.assertEqual(output, ["5", "6", "7"])
 
-    def test_print_max_in_rows_single_row(self):
-        """Test print_max_in_rows with single row."""
+    def test_format_max_in_rows_single_row(self):
+        """Test format_max_in_rows with single row."""
         grid = [[1, 5, 3]]
 
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_max_in_rows(grid)
-        sys.stdout = sys.__stdout__
+        result = format_max_in_rows(grid)
 
-        output = captured_output.getvalue().strip()
+        output = result.strip()
         self.assertEqual(output, "5")
 
-    def test_print_max_in_rows_single_element(self):
-        """Test print_max_in_rows with single element per row."""
+    def test_format_max_in_rows_single_element(self):
+        """Test format_max_in_rows with single element per row."""
         grid = [[1], [5], [3]]
 
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_max_in_rows(grid)
-        sys.stdout = sys.__stdout__
+        result = format_max_in_rows(grid)
 
-        output = captured_output.getvalue().strip().split("\n")
+        output = result.strip().split("\n")
         self.assertEqual(output, ["1", "5", "3"])
 
-    def test_print_max_in_rows_empty_row(self):
-        """Test print_max_in_rows handles empty row."""
+    def test_format_max_in_rows_empty_row(self):
+        """Test format_max_in_rows handles empty row."""
         grid = [[1, 2], [], [3, 4]]
 
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_max_in_rows(grid)
-        sys.stdout = sys.__stdout__
+        result = format_max_in_rows(grid)
 
-        output = captured_output.getvalue().strip().split("\n")
+        output = result.strip().split("\n")
         self.assertEqual(output[0], "2")
         self.assertEqual(output[1], "Empty row")
         self.assertEqual(output[2], "4")
 
-    def test_print_max_in_rows_negative_numbers(self):
-        """Test print_max_in_rows with negative numbers."""
+    def test_format_max_in_rows_negative_numbers(self):
+        """Test format_max_in_rows with negative numbers."""
         grid = [[-1, -5, -3], [-2, -4, -6]]
 
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_max_in_rows(grid)
-        sys.stdout = sys.__stdout__
+        result = format_max_in_rows(grid)
 
-        output = captured_output.getvalue().strip().split("\n")
+        output = result.strip().split("\n")
         self.assertEqual(output, ["-1", "-2"])
 
-    def test_print_max_in_rows_mixed_numbers(self):
-        """Test print_max_in_rows with mixed positive/negative numbers."""
+    def test_format_max_in_rows_mixed_numbers(self):
+        """Test format_max_in_rows with mixed positive/negative numbers."""
         grid = [[1, -5, 3], [-2, 4, -6]]
 
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_max_in_rows(grid)
-        sys.stdout = sys.__stdout__
+        result = format_max_in_rows(grid)
 
-        output = captured_output.getvalue().strip().split("\n")
+        output = result.strip().split("\n")
         self.assertEqual(output, ["3", "4"])
 
 
@@ -234,63 +252,47 @@ class TestCommonUtils(unittest.TestCase):
 
 
 class TestCommonPrinterExtras(unittest.TestCase):
-    def test_print_row_stats_empty_and_basic(self):
-        buf = StringIO()
-        with redirect_stdout(buf):
-            print_row_stats([])
-        self.assertIn("Empty row", buf.getvalue())
+    def test_format_row_stats_empty_and_basic(self):
+        buf = format_row_stats([])
+        self.assertIn("Empty row", buf)
 
-        buf = StringIO()
-        with redirect_stdout(buf):
-            print_row_stats([1, 2, 4, 4])
-        output = strip_ansi(buf.getvalue())
+        buf = format_row_stats([1, 2, 4, 4])
+        output = strip_ansi(buf)
         self.assertIn("Min", output)
         self.assertIn("Max", output)
         self.assertIn("Med", output)
         self.assertIn("Avg", output)
         self.assertIn("[", output)
 
-    def test_print_ranges_empty_and_basic(self):
-        buf = StringIO()
-        with redirect_stdout(buf):
-            print_ranges([])
-        self.assertIn("No ranges", buf.getvalue())
+    def test_format_ranges_empty_and_basic(self):
+        buf = format_ranges([])
+        self.assertIn("No ranges", buf)
 
-        buf = StringIO()
-        with redirect_stdout(buf):
-            print_ranges([(1, 3), (5, 6)], width=10, head=None)
-        output = strip_ansi(buf.getvalue())
+        buf = format_ranges([(1, 3), (5, 6)], width=10, head=None)
+        output = strip_ansi(buf)
         self.assertIn("Ranges", output)
         self.assertIn("1-3", output)
         self.assertIn("5-6", output)
 
-    def test_print_dict_row(self):
+    def test_format_dict_row(self):
         data = {190: [10, 19], 83: [17, 5]}
 
-        buf = StringIO()
-        with redirect_stdout(buf):
-            print_dict_row(data, 999)
-        self.assertIn("Key not found", buf.getvalue())
+        buf = format_dict_row(data, 999)
+        self.assertIn("Key not found", buf)
 
-        buf = StringIO()
-        with redirect_stdout(buf):
-            print_dict_row(data, 190)
-        output = strip_ansi(buf.getvalue())
+        buf = format_dict_row(data, 190)
+        output = strip_ansi(buf)
         self.assertIn("190", output)
         self.assertIn("10", output)
         self.assertIn("19", output)
 
-    def test_print_dict_head(self):
-        empty_buf = StringIO()
-        with redirect_stdout(empty_buf):
-            print_dict_head({})
-        self.assertIn("Empty dict", empty_buf.getvalue())
+    def test_format_dict_head(self):
+        empty_buf = format_dict_head({})
+        self.assertIn("Empty dict", empty_buf)
 
         data = {190: [10, 19], 83: [17, 5], 3267: [81, 40, 27]}
-        buf = StringIO()
-        with redirect_stdout(buf):
-            print_dict_head(data, n=2)
-        output = strip_ansi(buf.getvalue())
+        buf = format_dict_head(data, n=2)
+        output = strip_ansi(buf)
         self.assertIn("Keys", output)
         self.assertIn("Values", output)
         self.assertIn("... and 1 more", output)
