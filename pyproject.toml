@@ -1,6 +1,6 @@
 [project]
 name = "fraocme"
-version = "1.0.0b1"
+version = "1.0.0b2"
 description = "A compact, testable framework for writing Advent of Code solutions in Python"
 readme = "README.md"
 requires-python = ">=3.13"

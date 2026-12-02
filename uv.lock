@@ -74,7 +74,7 @@ wheels = [
 
 [[package]]
 name = "fraocme"
-version = "1.0.0b1"
+version = "1.0.0b2"
 source = { editable = "." }
 
 [package.optional-dependencies]

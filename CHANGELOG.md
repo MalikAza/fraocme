@@ -5,7 +5,7 @@ All notable changes to the fraocme project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0b2]
 
 ### Added
 - Documentation site generated with `pdoc` (new `docs` extra) and published to GitHub Pages by `.github/workflows/docs.yml` on pushes to `main`; each public module docstring is now the guide of its domain
