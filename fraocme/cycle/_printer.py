@@ -21,8 +21,16 @@ def format_cycle_result(
         result: (cycle_start, cycle_length, state_at_start) or None
 
     Example:
-        >>> result = find_cycle(initial, step)
-        >>> print(format_cycle_result(result))
+        The output is colored with ANSI codes (shown here without them).
+        >>> from fraocme.cycle import find_cycle, find_cycle_with_history
+        >>> def step(x):
+        ...     return 1 if x == 3 else x + 1  # 0 -> 1 -> 2 -> 3 -> 1 -> ...
+        >>> result = find_cycle(0, step)
+        >>> print(format_cycle_result(result))  # doctest: +SKIP
+        Cycle detected:
+          Start index: 1
+          Cycle length: 3
+          State at start: 1
     """
     if result is None:
         return c.red("No cycle found")
@@ -52,8 +60,19 @@ def format_cycle_history(
         max_cycle: Max cycle states to show
 
     Example:
-        >>> result = find_cycle_with_history(initial, step)
-        >>> print(format_cycle_history(result))
+        The output is colored with ANSI codes (shown here without them).
+        >>> from fraocme.cycle import find_cycle, find_cycle_with_history
+        >>> def step(x):
+        ...     return 1 if x == 3 else x + 1  # 0 -> 1 -> 2 -> 3 -> 1 -> ...
+        >>> result = find_cycle_with_history(0, step)
+        >>> print(format_cycle_history(result))  # doctest: +SKIP
+        Cycle with history:
+          Start index: 1
+          Cycle length: 3
+          Total states: 4
+
+          Prefix: 0
+          Cycle:  [1 → 2 → 3] ↺
     """
     if result is None:
         return c.red("No cycle found")
@@ -104,8 +123,14 @@ def format_repeat_result(
         result: (iteration, repeated_state) or None
 
     Example:
-        >>> result = simulate_until_repeat(initial, step)
-        >>> print(format_repeat_result(result))
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.cycle import simulate_until_repeat
+        >>> def step(x):
+        ...     return 1 if x == 3 else x + 1
+        >>> result = simulate_until_repeat(0, step)
+        >>> print(format_repeat_result(result))  # doctest: +SKIP
+        First repeat at iteration 4, state: 1
     """
     if result is None:
         return c.red("No repeat found")
@@ -131,10 +156,27 @@ def format_iteration_lookup(
         result_state: The computed state
 
     Example:
-        >>> result = find_cycle_with_history(initial, step)
-        >>> cycle_start, cycle_length, history = result
-        >>> state = get_state_at_iteration(initial, step, target)
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.cycle import find_cycle, find_cycle_with_history
+        >>> def step(x):
+        ...     return 1 if x == 3 else x + 1  # 0 -> 1 -> 2 -> 3 -> 1 -> ...
+        >>> from fraocme.cycle import get_state_at_iteration
+        >>> target = 1_000_000_000
+        >>> cycle_start, cycle_length, history = find_cycle_with_history(0, step)
+        >>> state = get_state_at_iteration(0, step, target)
         >>> print(format_iteration_lookup(target, cycle_start, cycle_length, state))
+        ... # doctest: +SKIP
+        Iteration lookup:
+          Target: 1,000,000,000
+          Cycle start: 1
+          Cycle length: 3
+          ──────────────────────────────
+          Steps after start: 999,999,999
+          Position: 999,999,999 mod 3 = 0
+          Index: 1 + 0 = 1
+          ──────────────────────────────
+          Result: 1
     """
     lines = []
     lines.append(c.bold("Iteration lookup:"))
@@ -182,9 +224,20 @@ def format_history_table(
         max_rows: Max rows to display
 
     Example:
-        >>> result = find_cycle_with_history(initial, step)
-        >>> cycle_start, cycle_length, history = result
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.cycle import find_cycle, find_cycle_with_history
+        >>> def step(x):
+        ...     return 1 if x == 3 else x + 1  # 0 -> 1 -> 2 -> 3 -> 1 -> ...
+        >>> cycle_start, cycle_length, history = find_cycle_with_history(0, step)
         >>> print(format_history_table(history, cycle_start, cycle_length))
+        ... # doctest: +SKIP
+         Step │      State │ Phase
+        ─────┼────────────┼───────────────
+            0 │ 0 │ prefix
+            1 │ 1 │ ← cycle start
+            2 │ 2 │ cycle[1]
+            3 │ 3 │ cycle[2]
     """
     lines = []
     lines.append(c.bold(f"{'Step':>5} │ {'State':>10} │ Phase"))
@@ -233,7 +286,13 @@ def format_state_at_target(
     Format result from get_state_at_iteration().
 
     Example:
-        >>> state = get_state_at_iteration(initial, step, 1_000_000_000)
-        >>> print(format_state_at_target(state, 1_000_000_000))
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.cycle import get_state_at_iteration
+        >>> def step(x):
+        ...     return 1 if x == 3 else x + 1
+        >>> state = get_state_at_iteration(0, step, 1_000_000_000)
+        >>> print(format_state_at_target(state, 1_000_000_000))  # doctest: +SKIP
+        State at iteration 1,000,000,000: 1
     """
     return f"State at iteration {c.cyan(f'{target:,}')}: {c.bold(c.green(state))}"

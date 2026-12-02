@@ -29,13 +29,15 @@ def find_cycle(
         (cycle_start, cycle_length, state_at_cycle_start) or None if no cycle found
 
     Example:
-        >>> # Sequence: 0, 1, 2, 3, 4, 2, 3, 4, 2, 3, 4, ...
-        >>> find_cycle(0, lambda x: (x + 1) if x < 4 else 2)
-        (2, 3, 2)  # Cycle starts at index 2, length 3
+        Sequence 0, 1, 2, 3, 4, 2, 3, 4, ... (cycle starts at index 2, length 3):
 
-    Example (simple modulo):
+        >>> find_cycle(0, lambda x: (x + 1) if x < 4 else 2)
+        (2, 3, 2)
+
+        Simple modulo (cycle starts at index 0, length 5):
+
         >>> find_cycle(0, lambda x: (x + 1) % 5)
-        (0, 5, 0)  # Cycle starts at index 0, length 5
+        (0, 5, 0)
     """
     # Phase 1: Find a point inside the cycle (tortoise and hare)
     slow = fast = initial_state
@@ -139,13 +141,18 @@ def get_state_at_iteration(
         State at target_iteration
 
     Example:
-        >>> # What's the state after 1 billion iterations of x -> (x+1) % 7?
-        >>> get_state_at_iteration(0, lambda x: (x + 1) % 7, 1_000_000_000)
-        6  # 1_000_000_000 % 7 = 6
+        State after 1 billion iterations of ``x -> (x + 1) % 7``
+        (1_000_000_000 % 7 = 6):
 
-    Example (AoC-style problem):
-        >>> # Simulate game for 1 trillion steps
-        >>> final_state = get_state_at_iteration(initial, game_step, 1_000_000_000_000)
+        >>> get_state_at_iteration(0, lambda x: (x + 1) % 7, 1_000_000_000)
+        6
+
+        AoC-style: simulate a game for 1 trillion steps:
+
+        >>> def game_step(state):
+        ...     return (state * 3 + 1) % 10
+        >>> get_state_at_iteration(1, game_step, 1_000_000_000_000)
+        1
     """
     # Try to find a cycle
     result = find_cycle_with_history(initial_state, step, max_iterations)
@@ -185,8 +192,10 @@ def simulate_until_repeat(
         (iteration_of_repeat, repeated_state) or None
 
     Example:
+        After 5 steps, we see state 0 again:
+
         >>> simulate_until_repeat(0, lambda x: (x + 1) % 5)
-        (5, 0)  # After 5 steps, we see state 0 again
+        (5, 0)
     """
     seen = {initial_state: 0}
     state = initial_state
@@ -213,8 +222,10 @@ def detect_cycle_in_sequence(sequence: list[T]) -> tuple[int, int] | None:
         (cycle_start, cycle_length) or None if no cycle
 
     Example:
+        Cycle starts at index 1, length 3:
+
         >>> detect_cycle_in_sequence([0, 1, 2, 3, 1, 2, 3, 1, 2, 3])
-        (1, 3)  # Cycle starts at index 1, length 3
+        (1, 3)
     """
     seen = {}
 
