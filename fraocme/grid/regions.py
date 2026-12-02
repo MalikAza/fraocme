@@ -55,22 +55,8 @@ class Region:
         return ((min(xs), min(ys)), (max(xs), max(ys)))
 
 
-def _normalize_predicate(predicate: Callable[[T], bool] | T) -> Callable[[T], bool]:
-    """
-    Convert predicate to callable form.
-
-    If predicate is not callable, treat it as a value and check for equality.
-    """
-    if callable(predicate):
-        return predicate
-    else:
-        # Value-based predicate
-        target_value = predicate
-        return lambda cell: cell == target_value
-
-
 def flood_fill(
-    grid: Grid[T], start: Position, predicate: Callable[[T], bool] | T
+    grid: Grid[T], start: Position, predicate: Callable[[Position, T], bool]
 ) -> Region:
     """
     Find all connected positions matching a predicate using flood fill.
@@ -80,8 +66,7 @@ def flood_fill(
     Args:
         grid: Grid to search
         start: Starting position
-        predicate: Either a function that returns True for matching cells,
-                   or a value to match for equality
+        predicate: Function (pos, value) -> bool, True for matching cells
 
     Returns:
         Region containing all connected matching positions
@@ -92,9 +77,7 @@ def flood_fill(
                                 #..")
 
     Example usage:
-        region = grid.flood_fill((0, 0), '#')
-        # or with a function:
-        region = grid.flood_fill((0, 0), lambda cell: cell == '#')
+        region = flood_fill(grid, (0, 0), lambda pos, value: value == '#')
 
     Returns:
         Region with:
@@ -102,10 +85,8 @@ def flood_fill(
         - size: 3
         - bounds: ((0, 0), (1, 1))
     """
-    pred_fn = _normalize_predicate(predicate)
-
     # Check if start position matches
-    if not grid.in_bounds(start) or not pred_fn(grid.at(start)):
+    if not grid.in_bounds(start) or not predicate(start, grid.at(start)):
         return Region(frozenset())
 
     visited = set()
@@ -126,20 +107,21 @@ def flood_fill(
             next_pos = grid.neighbor(current, direction)
 
             if next_pos and next_pos not in visited:
-                if pred_fn(grid.at(next_pos)):
+                if predicate(next_pos, grid.at(next_pos)):
                     stack.append(next_pos)
 
     return Region(frozenset(positions))
 
 
-def find_regions(grid: Grid[T], predicate: Callable[[T], bool] | T) -> list[Region]:
+def find_regions(
+    grid: Grid[T], predicate: Callable[[Position, T], bool]
+) -> list[Region]:
     """
     Find all connected regions matching a predicate.
 
     Args:
         grid: Grid to search
-        predicate: Either a function that returns True for matching cells,
-                   or a value to match for equality
+        predicate: Function (pos, value) -> bool, True for matching cells
 
     Returns:
         List of all distinct connected regions
@@ -148,9 +130,7 @@ def find_regions(grid: Grid[T], predicate: Callable[[T], bool] | T) -> list[Regi
         grid = Grid.from_chars("##.#\\n#...\\n..##")
 
     Example usage:
-        regions = grid.find_regions('#')
-        # or with a function:
-        regions = grid.find_regions(lambda cell: cell != '.')
+        regions = find_regions(grid, lambda pos, value: value == '#')
 
     Returns:
         [Region(size=3, bounds=((0,0), (1,1))),
@@ -161,7 +141,6 @@ def find_regions(grid: Grid[T], predicate: Callable[[T], bool] | T) -> list[Regi
         Uses 4-directional connectivity (NSEW).
         Diagonal neighbors are not considered connected.
     """
-    pred_fn = _normalize_predicate(predicate)
     visited_global = set()
     regions = []
 
@@ -170,7 +149,7 @@ def find_regions(grid: Grid[T], predicate: Callable[[T], bool] | T) -> list[Regi
         for x in range(grid.width):
             pos = (x, y)
 
-            if pos not in visited_global and pred_fn(grid.at((x, y))):
+            if pos not in visited_global and predicate(pos, grid.at(pos)):
                 # Found new region - flood fill from here
                 region = flood_fill(grid, pos, predicate)
                 regions.append(region)

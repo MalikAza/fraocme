@@ -168,14 +168,15 @@ if path:
 
 ```python
 # Flood fill from a position
-region = grid.flood_fill(start=(0, 0), predicate='.')
-# Or use a function: predicate=lambda cell: cell != '#'
+from fraocme.grid.regions import find_regions, flood_fill
+
+region = flood_fill(grid, (0, 0), lambda pos, val: val == '.')
 
 print(f"Region size: {region.size}")
 print(f"Bounds: {region.bounds}")  # ((min_x, min_y), (max_x, max_y))
 
 # Find all connected regions
-regions = grid.find_regions('#')
+regions = find_regions(grid, lambda pos, val: val == '#')
 for i, region in enumerate(regions):
     print(f"Region {i}: size={region.size}")
 ```
