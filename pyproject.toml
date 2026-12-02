@@ -51,11 +51,11 @@ target-version = "py313"
 select = ["E", "F", "W", "I", "N"]  # pycodestyle, Pyflakes, warnings, isort, pep8-naming
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "fraocme"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = "-v --tb=short"
+addopts = "-v --tb=short --doctest-modules"
 
 [[tool.uv.index]]
 name = "testpypi"
