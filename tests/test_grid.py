@@ -3,8 +3,7 @@ import sys
 import unittest
 from io import StringIO
 
-from fraocme.grid import EAST, NORTH, SOUTH, WEST, Grid
-from fraocme.grid.printer import print_grid
+from fraocme.grid import EAST, NORTH, SOUTH, WEST, Grid, print_grid
 
 
 class TestGridParser(unittest.TestCase):

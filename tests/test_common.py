@@ -4,15 +4,9 @@ import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 
-from fraocme.common import memoize_recursive, parser
-from fraocme.common.printer import (
-    print_dict_head,
-    print_dict_row,
-    print_max_in_rows,
-    print_ranges,
-    print_row_stats,
-)
-from fraocme.common.sequence_utils import (
+from fraocme import memoize_recursive, parse
+from fraocme.ranges import print_ranges
+from fraocme.sequences import (
     all_equal,
     chunks,
     flatten,
@@ -21,6 +15,12 @@ from fraocme.common.sequence_utils import (
     rotate,
     unique,
     windows,
+)
+from fraocme.ui import (
+    print_dict_head,
+    print_dict_row,
+    print_max_in_rows,
+    print_row_stats,
 )
 
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
@@ -111,52 +111,52 @@ class TestCommonPrinter(unittest.TestCase):
 class TestCommonParser(unittest.TestCase):
     def test_sections(self):
         raw = "a\nb\n\nc\n"
-        self.assertEqual(parser.sections(raw), ["a\nb", "c"])
+        self.assertEqual(parse.sections(raw), ["a\nb", "c"])
 
     def test_lines_and_ints(self):
         raw = "1\n2\n-3"
-        self.assertEqual(parser.lines(raw), ["1", "2", "-3"])
-        self.assertEqual(parser.ints(raw), [1, 2, -3])
+        self.assertEqual(parse.lines(raw), ["1", "2", "-3"])
+        self.assertEqual(parse.ints(raw), [1, 2, -3])
 
     def test_ranges(self):
         raw = "1-5,10-12,20-20"
-        self.assertEqual(parser.ranges(raw), [(1, 5), (10, 12), (20, 20)])
+        self.assertEqual(parse.ranges(raw), [(1, 5), (10, 12), (20, 20)])
 
     def test_mapped(self):
         raw = "1,2\n3,4"
-        result = parser.mapped(raw, lambda line: tuple(map(int, line.split(","))))
+        result = parse.mapped(raw, lambda line: tuple(map(int, line.split(","))))
         self.assertEqual(result, [(1, 2), (3, 4)])
 
     def test_coordinates(self):
         raw = "10,20\n30,40\n50,60"
-        self.assertEqual(parser.coordinates(raw), [(10, 20), (30, 40), (50, 60)])
+        self.assertEqual(parse.coordinates(raw), [(10, 20), (30, 40), (50, 60)])
 
     def test_coordinates_3d(self):
         raw = "1,2,3\n4,5,6\n7,8,9"
-        self.assertEqual(parser.coordinates(raw), [(1, 2, 3), (4, 5, 6), (7, 8, 9)])
+        self.assertEqual(parse.coordinates(raw), [(1, 2, 3), (4, 5, 6), (7, 8, 9)])
 
     def test_coordinates_with_delimiter(self):
         raw = "10 20\n30 40"
-        self.assertEqual(parser.coordinates(raw, delimiter=" "), [(10, 20), (30, 40)])
+        self.assertEqual(parse.coordinates(raw, delimiter=" "), [(10, 20), (30, 40)])
 
     def test_coordinates_with_float(self):
         raw = "1.5,2.5\n3.5,4.5"
         self.assertEqual(
-            parser.coordinates(raw, value_type=float), [(1.5, 2.5), (3.5, 4.5)]
+            parse.coordinates(raw, value_type=float), [(1.5, 2.5), (3.5, 4.5)]
         )
 
     def test_coordinates_inline_space_separated(self):
         """Test inline coordinates separated by spaces: '1,2 3,4 5,6'"""
         raw = "1,2 3,4 5,6"
         self.assertEqual(
-            parser.coordinates(raw, coord_delimiter=" "), [(1, 2), (3, 4), (5, 6)]
+            parse.coordinates(raw, coord_delimiter=" "), [(1, 2), (3, 4), (5, 6)]
         )
 
     def test_coordinates_inline_dash_notation(self):
         """Test inline coordinates with dash notation: '1-2 3-4 5-6'"""
         raw = "1-2 3-4 5-6"
         self.assertEqual(
-            parser.coordinates(raw, delimiter="-", coord_delimiter=" "),
+            parse.coordinates(raw, delimiter="-", coord_delimiter=" "),
             [(1, 2), (3, 4), (5, 6)],
         )
 
@@ -164,7 +164,7 @@ class TestCommonParser(unittest.TestCase):
         """Test inline coordinates separated by commas: '1-2,3-4,5-6'"""
         raw = "1-2,3-4,5-6"
         self.assertEqual(
-            parser.coordinates(raw, delimiter="-", coord_delimiter=","),
+            parse.coordinates(raw, delimiter="-", coord_delimiter=","),
             [(1, 2), (3, 4), (5, 6)],
         )
 
@@ -173,7 +173,7 @@ class TestCommonParser(unittest.TestCase):
         import re
 
         raw = "x=10, y=20, z=30\nx=40, y=50, z=60"
-        result = parser.mapped(
+        result = parse.mapped(
             raw,
             lambda line: tuple(int(x) for x in re.findall(r"-?\d+", line)),
         )
@@ -297,7 +297,7 @@ class TestCommonPrinterExtras(unittest.TestCase):
 
 
 class TestPublicAll(unittest.TestCase):
-    """Every name in a package's __all__ must exist."""
+    """Every name in a public module's __all__ must exist."""
 
     def test_all_names_exist(self):
         import importlib
@@ -305,17 +305,22 @@ class TestPublicAll(unittest.TestCase):
 
         import fraocme
 
+        checked = []
         for info in pkgutil.iter_modules(fraocme.__path__, "fraocme."):
-            if not info.ispkg or info.name == "fraocme.examples":
+            leaf = info.name.rsplit(".", 1)[1]
+            if leaf.startswith("_") or leaf in ("examples", "cli", "test_runner"):
                 continue
-            with self.subTest(package=info.name):
+            checked.append(info.name)
+            with self.subTest(module=info.name):
                 mod = importlib.import_module(info.name)
                 for name in getattr(mod, "__all__", []):
                     self.assertTrue(hasattr(mod, name), f"{info.name}.{name}")
+        for flat in ("parse", "ranges", "sequences", "geometry"):
+            self.assertIn(f"fraocme.{flat}", checked)
 
-    def test_common_star_import(self):
+    def test_parse_star_import(self):
         ns: dict = {}
-        exec("from fraocme.common import *", ns)
+        exec("from fraocme.parse import *", ns)
         self.assertIn("ints", ns)
 
 

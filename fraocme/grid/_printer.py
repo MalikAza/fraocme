@@ -2,13 +2,15 @@ import time
 from statistics import median
 from typing import TYPE_CHECKING, Any, Callable
 
-from fraocme.grid.directions import Direction
-
-from ..ui.colors import c
-from .types import Position
+from fraocme.geometry import Position
+from fraocme.grid._directions import Direction
+from fraocme.ui._colors import c
 
 if TYPE_CHECKING:
-    from .core import Grid
+    from ._core import Grid
+
+ViewportSize = tuple[int, int]
+"""Viewport size as (columns, rows) to display centered around a position."""
 
 
 def _calculate_viewport(
@@ -322,7 +324,7 @@ def print_grid_path(
         center: Optional position to center viewport on (x, y)
 
     Example:
-        from fraocme.grid import bfs
+        from ._pathfinding import bfs
         path_result = bfs(grid, start=(0,0), end=(5,5), is_walkable=lambda p,v: v!='#')
         if path_result:
             print_grid_path(grid, path_result.positions)

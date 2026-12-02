@@ -1,15 +1,11 @@
 import unittest
 
-from fraocme.graph.analysis import (
+from fraocme.graph import (
     count_paths_dag,
     count_paths_with_length,
     enumerate_all_paths,
     find_bottleneck_edges,
     find_critical_nodes,
-    get_all_nodes,
-    paths_through_node,
-)
-from fraocme.graph.printer import (
     format_bottleneck_edges,
     format_critical_nodes,
     format_edge,
@@ -22,6 +18,8 @@ from fraocme.graph.printer import (
     format_path_count,
     format_paths,
     format_paths_by_length,
+    get_all_nodes,
+    paths_through_node,
 )
 
 

@@ -1,5 +1,8 @@
 from functools import cache
 
+# Adjacency-list representation: node -> list of neighbor node ids
+Graph = dict[str, list[str]]
+
 
 def reverse_graph(graph: dict[str, list[str]]) -> dict[str, list[str]]:
     """

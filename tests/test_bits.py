@@ -2,7 +2,7 @@
 
 import pytest
 
-from fraocme.math.binary import (
+from fraocme.math import (
     clear_bit,
     count_bits,
     get_bit,

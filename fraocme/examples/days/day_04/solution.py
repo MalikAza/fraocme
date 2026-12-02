@@ -1,7 +1,7 @@
 """
 Day 04 Example: Range Utility Functions
 
-Demonstrates range manipulation functions from fraocme.common.range_utils:
+Demonstrates range manipulation functions from fraocme.ranges:
 - ranges_overlap() - Check if two ranges overlap
 - range_intersection() - Get overlapping part
 - merge_ranges() - Merge overlapping ranges
@@ -10,17 +10,17 @@ Demonstrates range manipulation functions from fraocme.common.range_utils:
 """
 
 from fraocme import Solver
-from fraocme.common import RangeMode
-from fraocme.common.parser import ranges, sections
-from fraocme.common.printer import print_ranges
-from fraocme.common.range_utils import (
+from fraocme.parse import ranges, sections
+from fraocme.ranges import (
+    RangeMode,
     merge_ranges,
+    print_ranges,
     range_coverage,
     range_intersection,
     ranges_overlap,
     within_range,
 )
-from fraocme.ui.colors import c
+from fraocme.ui import c
 
 
 class Day4(Solver):

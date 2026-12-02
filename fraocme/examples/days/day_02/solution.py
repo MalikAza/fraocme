@@ -1,7 +1,7 @@
 """
 Day 02 Example: Sequence Utility Functions
 
-Demonstrates sequence manipulation functions from fraocme.common.sequence_utils:
+Demonstrates sequence manipulation functions from fraocme.sequences:
 - frequencies() - Count element occurrences
 - all_equal() - Check if all elements are identical
 - chunks() - Split into fixed-size groups
@@ -13,8 +13,8 @@ Demonstrates sequence manipulation functions from fraocme.common.sequence_utils:
 """
 
 from fraocme import Solver
-from fraocme.common.parser import ints, lines, sections
-from fraocme.common.sequence_utils import (
+from fraocme.parse import ints, lines, sections
+from fraocme.sequences import (
     all_equal,
     chunks,
     flatten,
@@ -24,7 +24,7 @@ from fraocme.common.sequence_utils import (
     unique,
     windows,
 )
-from fraocme.ui.colors import c
+from fraocme.ui import c
 
 
 class Day2(Solver):

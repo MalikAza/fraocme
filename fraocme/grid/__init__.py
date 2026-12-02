@@ -11,8 +11,10 @@ Provides a high-performance, immutable Grid[T] class with:
 - Transformation operations (rotate, flip, transpose)
 """
 
-from .core import Grid
-from .directions import (
+from fraocme.geometry import Position
+
+from ._core import Grid
+from ._directions import (
     ALL_DIRECTIONS,
     CARDINALS,
     DIAGONALS,
@@ -30,16 +32,22 @@ from .directions import (
     turn_left,
     turn_right,
 )
-from .pathfinding import (
+from ._pathfinding import (
     Path,
     a_star,
     bfs,
-    chebyshev_distance,
     dijkstra,
-    manhattan_distance,
 )
-from .regions import Region
-from .types import Position
+from ._printer import (
+    print_grid,
+    print_grid_animated,
+    print_grid_animated_with_direction,
+    print_grid_diff,
+    print_grid_heatmap,
+    print_grid_neighbors,
+    print_grid_path,
+)
+from ._regions import Region, find_regions, flood_fill
 
 __all__ = [
     # Core
@@ -67,8 +75,16 @@ __all__ = [
     "bfs",
     "dijkstra",
     "a_star",
-    "manhattan_distance",
-    "chebyshev_distance",
     # Regions
     "Region",
+    "flood_fill",
+    "find_regions",
+    # Printers
+    "print_grid",
+    "print_grid_heatmap",
+    "print_grid_path",
+    "print_grid_diff",
+    "print_grid_neighbors",
+    "print_grid_animated",
+    "print_grid_animated_with_direction",
 ]

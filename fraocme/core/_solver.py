@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import TypeVar
 
 from fraocme.ui import c
-from fraocme.ui.printer import (
+from fraocme.ui._printer import (
     print_day_header,
     print_part_error,
     print_part_result,

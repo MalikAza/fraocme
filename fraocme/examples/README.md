@@ -28,7 +28,7 @@ This allows adding more examples in each category as needed.
   - `print_dict_row()` - dictionary row display
   - `print_dict_head()` - dictionary preview
 - Debug output with `self.debug()`
-- Color utilities from `fraocme.ui.colors`
+- Color utilities from `fraocme.ui`
 
 **Run**: `fraocme run 0 --debug`
 
@@ -38,7 +38,7 @@ This allows adding more examples in each category as needed.
 **File**: `day_101/solution.py`
 
 **Demonstrates**:
-- All parser functions from `fraocme.common.parser`
+- All parser functions from `fraocme.parse`
 - `sections()` - Split by blank lines
 - `lines()` - Parse as list of strings
 - `ints()` - Parse integers per line
@@ -55,7 +55,7 @@ This allows adding more examples in each category as needed.
 **File**: `day_02/solution.py`
 
 **Demonstrates**:
-- Sequence manipulation from `fraocme.common.sequence_utils`
+- Sequence manipulation from `fraocme.sequences`
 - `frequencies()` - Count occurrences
 - `all_equal()` - Check if all same
 - `chunks()` - Fixed-size groups
@@ -90,7 +90,7 @@ This allows adding more examples in each category as needed.
 **File**: `day_04/solution.py`
 
 **Demonstrates**:
-- Range manipulation from `fraocme.common.range_utils`
+- Range manipulation from `fraocme.ranges`
 - `ranges_overlap()` - Check overlaps
 - `range_intersection()` - Get overlap
 - `merge_ranges()` - Merge overlapping ranges
@@ -106,7 +106,7 @@ This allows adding more examples in each category as needed.
 
 **Demonstrates**:
 - Parsing coordinate lists and character grids
-- Building outlines and flood-filling regions with `fraocme.common.coordinate_utils`
+- Building outlines and flood-filling regions with `fraocme.geometry`
 - Finding largest valid rectangles using `largest_valid_rectangle()`
 - Grid display and highlighting with `fraocme.grid` printers
 
@@ -121,7 +121,7 @@ This allows adding more examples in each category as needed.
 - Counting DAG paths between two nodes with `count_paths_dag()`
 - Listing example paths with `enumerate_all_paths()`
 - Finding critical nodes that all paths pass through with `find_critical_nodes()`
-- Pretty debug printing using `fraocme.graph.printer` and `fraocme.ui.colors`
+- Pretty debug printing using `fraocme.graph` and `fraocme.ui`
 
 **Run**: `fraocme run 6 --debug`
 
@@ -248,23 +248,18 @@ fraocme show <day>
 ### Common Domain Imports
 ```python
 from fraocme import Solver
-from fraocme.common.parser import sections, lines, ints
+from fraocme.parse import sections, lines, ints
 from fraocme.graph import parse_adjacency_list
-from fraocme.common.sequence_utils import chunks, windows, frequencies, pairwise, all_equal
-from fraocme.common.printer import print_ranges, print_dict_head
-from fraocme.ui.colors import c
+from fraocme.sequences import chunks, windows, frequencies, pairwise, all_equal
+from fraocme.ranges import print_ranges
+from fraocme.ui import c, print_dict_head
 ```
 
 ### Grid Domain Imports
 ```python
 from fraocme import Solver
-from fraocme.grid import Grid, NORTH, SOUTH, EAST, WEST
-from fraocme.grid.printer import print_grid, print_grid_animated
-from fraocme.ui.colors import c
-```m fraocme import Solver
-from fraocme.grid import Grid, NORTH, SOUTH, EAST, WEST
-from fraocme.grid.printer import print_grid, print_grid_animated
-from fraocme.ui.colors import c
+from fraocme.grid import Grid, NORTH, SOUTH, EAST, WEST, print_grid, print_grid_animated
+from fraocme.ui import c
 ```
 
 ### Basic Solver Structure

@@ -47,7 +47,7 @@ Here's what a typical solution looks like:
 
 ```python
 from fraocme import Solver
-from fraocme.common.parser import char_lines
+from fraocme.parse import char_lines
 
 class Day1(Solver):
     def parse(self, raw: str) -> list[list[int]]:
@@ -91,10 +91,15 @@ fraocme stats 1                # Show stats for day 1
 ```
 ## 🎁 Parsers & Utilities
 
+**Import rule:** import only from `fraocme` (`Solver`, `Runner`, `memoize_recursive`) or from
+a single-level domain module such as `fraocme.parse`, `fraocme.ranges`, `fraocme.sequences`,
+`fraocme.geometry`, `fraocme.grid`, `fraocme.graph`, `fraocme.cycle`, `fraocme.math`,
+`fraocme.profiling` or `fraocme.ui`. Modules starting with `_` are internal.
+
 Common parsing patterns are built right in:
 
 ```python
-from fraocme.common.parser import (
+from fraocme.parse import (
     lines,        # Split into lines
     ints,         # Parse integers (one per line)
     char_lines,   # Split each line into characters (or digits)
@@ -119,10 +124,10 @@ self.debug(lambda: expensive_visualization(grid))  # Only computed when --debug 
 
 **Available Debug Helpers:**
 ```python
-from fraocme.common.printer import (
+from fraocme.ranges import print_ranges  # Show range summaries
+from fraocme.ui import (
     print_dict_row,      # Pretty-print dictionaries
     print_dict_head,     # Show the first entries of a dictionary
-    print_ranges,        # Show range summaries
     print_max_in_rows,   # Show the max of each row
     print_row_stats,     # Show stats for a row
 )

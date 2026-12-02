@@ -1,7 +1,7 @@
 # Day 01 - Parser Functions
 
 ## Overview
-Demonstrates all parser functions from `fraocme.common.parser`.
+Demonstrates all parser functions from `fraocme.parse`.
 
 ## Functions Demonstrated
 

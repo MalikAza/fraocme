@@ -6,7 +6,7 @@ These are pure formatters - no logic, just display pre-computed data.
 
 from typing import Sequence, TypeVar
 
-from fraocme.ui.colors import c
+from fraocme.ui._colors import c
 
 T = TypeVar("T")
 

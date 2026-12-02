@@ -3,9 +3,10 @@
 from dataclasses import dataclass
 from typing import Callable, TypeVar
 
-from .core import Grid
-from .directions import CARDINALS
-from .types import Position
+from fraocme.geometry import Position
+
+from ._core import Grid
+from ._directions import CARDINALS
 
 T = TypeVar("T")
 

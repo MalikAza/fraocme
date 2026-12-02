@@ -18,11 +18,6 @@ from fraocme.graph import (
     find_critical_nodes,
     find_sinks,
     find_sources,
-    get_all_nodes,
-    paths_through_node,
-)
-from fraocme.graph.parser import parse_adjacency_list
-from fraocme.graph.printer import (
     format_bottleneck_edges,
     format_critical_nodes,
     format_graph,
@@ -31,8 +26,11 @@ from fraocme.graph.printer import (
     format_path_count,
     format_paths,
     format_paths_by_length,
+    get_all_nodes,
+    parse_adjacency_list,
+    paths_through_node,
 )
-from fraocme.ui.colors import c
+from fraocme.ui import c
 
 
 class Day6(Solver):

@@ -3,17 +3,16 @@ Day 09: Movie Theater - Finding largest rectangles
 """
 
 from fraocme import Solver
-from fraocme.common.coordinate_utils import (
+from fraocme.geometry import (
     build_outline_from_vertices,
     fill_outline_floodfill,
     largest_valid_rectangle,
     rectangle_area,
     rectangle_points,
 )
-from fraocme.common.parser import coordinates
-from fraocme.grid.core import Grid
-from fraocme.grid.printer import print_grid
-from fraocme.ui.colors import c
+from fraocme.grid import Grid, print_grid
+from fraocme.parse import coordinates
+from fraocme.ui import c
 
 
 class Day5(Solver):
@@ -179,7 +178,7 @@ class Day5(Solver):
             )
 
             # Show the winning rectangle
-            from fraocme.common.coordinate_utils import rectangle_points
+            from fraocme.geometry import rectangle_points
 
             rect_points = rectangle_points(corners[0], corners[1])
             rect_grid = Grid.from_positions(rect_points, fill="O", default=".")

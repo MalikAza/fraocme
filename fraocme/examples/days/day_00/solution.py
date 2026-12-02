@@ -1,15 +1,10 @@
 import time
 
 from fraocme import Solver
-from fraocme.common.parser import char_lines
-from fraocme.common.printer import (
-    print_dict_head,
-    print_dict_row,
-    print_ranges,
-    print_row_stats,
-)
-from fraocme.profiling.timer import benchmark, timed
-from fraocme.ui.colors import c
+from fraocme.parse import char_lines
+from fraocme.profiling import benchmark, timed
+from fraocme.ranges import print_ranges
+from fraocme.ui import c, print_dict_head, print_dict_row, print_row_stats
 
 
 class Day0(Solver):

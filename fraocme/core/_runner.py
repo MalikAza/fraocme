@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Type
 
-from .solver import Solver
+from ._solver import Solver
 
 
 class Runner:

@@ -4,16 +4,14 @@ from fraocme.cycle import (
     detect_cycle_in_sequence,
     find_cycle,
     find_cycle_with_history,
-    get_state_at_iteration,
-    simulate_until_repeat,
-)
-from fraocme.cycle.printer import (
     format_cycle_history,
     format_cycle_result,
     format_history_table,
     format_iteration_lookup,
     format_repeat_result,
     format_state_at_target,
+    get_state_at_iteration,
+    simulate_until_repeat,
 )
 
 

@@ -8,17 +8,17 @@ Common for:
 
 Usage:
     from fraocme.cycle import find_cycle, get_state_at_iteration
-    from fraocme.cycle.printer import format_cycle_result, format_iteration_lookup
+    from fraocme.cycle import format_cycle_result, format_iteration_lookup
 """
 
-from .analysis import (
+from ._analysis import (
     detect_cycle_in_sequence,
     find_cycle,
     find_cycle_with_history,
     get_state_at_iteration,
     simulate_until_repeat,
 )
-from .printer import (
+from ._printer import (
     format_cycle_history,
     format_cycle_result,
     format_history_table,

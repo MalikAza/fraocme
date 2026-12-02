@@ -2,7 +2,7 @@ import time
 from functools import wraps
 from typing import Any, Callable
 
-from fraocme.ui.printer import print_benchmark, print_timed
+from fraocme.ui._printer import print_benchmark, print_timed
 
 
 class Timer:

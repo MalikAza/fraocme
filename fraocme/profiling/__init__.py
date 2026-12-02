@@ -1,5 +1,5 @@
-from .stats import Stats
-from .timer import Timer, benchmark, timed
+from ._stats import Stats
+from ._timer import Timer, benchmark, timed
 
 # TODO : memory profiler?
 

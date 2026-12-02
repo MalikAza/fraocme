@@ -1,7 +1,7 @@
 """
 Day 01 Example: Parser Functions
 
-Demonstrates all common parser functions from fraocme.common.parser:
+Demonstrates all common parser functions from fraocme.parse:
 - sections() - Parse blocks separated by blank lines
 - lines() - Parse as list of strings
 - ints() - Parse as list of integers
@@ -11,16 +11,9 @@ Demonstrates all common parser functions from fraocme.common.parser:
 """
 
 from fraocme import Solver
-from fraocme.common.parser import (
-    char_lines,
-    ints,
-    lines,
-    mapped,
-    ranges,
-    sections,
-)
-from fraocme.common.printer import print_ranges, print_row_stats
-from fraocme.ui.colors import c
+from fraocme.parse import char_lines, ints, lines, mapped, ranges, sections
+from fraocme.ranges import print_ranges
+from fraocme.ui import c, print_row_stats
 
 
 class Day1(Solver):

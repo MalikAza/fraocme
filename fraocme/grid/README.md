@@ -109,7 +109,7 @@ Built-in algorithms:
 - **dijkstra**: Weighted shortest path. Use when move costs vary (terrain, risk) and you do not have a reliable heuristic.
 - **a_star**: Weighted with heuristic guidance. Best balance of speed and optimality if you provide an admissible heuristic.
 
-Heuristics:
+Heuristics (from `fraocme.geometry`):
 - **manhattan_distance(p1, p2)**: Sum of |dx| + |dy|. Use for 4-way movement with equal costs.
 - **chebyshev_distance(p1, p2)**: max(|dx|, |dy|). Use for 8-way movement when diagonals cost the same as cardinals.
 
@@ -120,8 +120,8 @@ When to choose which:
 
 Examples:
 ```python
-from fraocme.grid import Grid, bfs, dijkstra, a_star, manhattan_distance
-from fraocme.grid.directions import CARDINALS
+from fraocme.geometry import manhattan_distance
+from fraocme.grid import CARDINALS, Grid, a_star, bfs, dijkstra
 
 grid = Grid.from_chars("""
 S..
@@ -168,7 +168,7 @@ if path:
 
 ```python
 # Flood fill from a position
-from fraocme.grid.regions import find_regions, flood_fill
+from fraocme.grid import find_regions, flood_fill
 
 region = flood_fill(grid, (0, 0), lambda pos, val: val == '.')
 

@@ -3,8 +3,9 @@
 import re
 from typing import Callable, Generic, Sequence, TypeVar
 
-from .directions import Direction
-from .types import Position
+from fraocme.geometry import Position
+
+from ._directions import Direction
 
 T = TypeVar("T")
 U = TypeVar("U")
@@ -525,5 +526,5 @@ class Grid(Generic[T]):
         type_name = type(self.data[0][0]).__name__
         return (
             f"Grid[{type_name}]({self.width}x{self.height}) "
-            f"(use fraocme.grid.printer for details)"
+            f"(use fraocme.grid print_grid for details)"
         )
