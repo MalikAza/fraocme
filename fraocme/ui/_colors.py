@@ -21,6 +21,7 @@ class Colors:
     # Styles
     BOLD = "\033[1m"
     DIM = "\033[2m"
+    UNDERLINE = "\033[4m"
 
 
 class c:  # noqa: N801
@@ -72,6 +73,10 @@ class c:  # noqa: N801
     @staticmethod
     def dim(text: str) -> str:
         return c._wrap(Colors.DIM, text)
+
+    @staticmethod
+    def underline(text: str) -> str:
+        return c._wrap(Colors.UNDERLINE, text)
 
     # Semantic colors
     @staticmethod
