@@ -52,23 +52,23 @@ def euclidean_distance(p1: Sequence[int | float], p2: Sequence[int | float]) -> 
     Raises:
         ValueError: If points have different dimensions
 
-    Example (2D):
-        euclidean_distance((0, 0), (3, 4))
-        Returns: 5.0
+    Example:
+        2D:
 
-    Example (3D junction boxes):
-        euclidean_distance((162, 817, 812), (57, 618, 57))
-        Returns: 760.8...
+        >>> euclidean_distance((0, 0), (3, 4))
+        5.0
 
-    Example (with floats):
-        euclidean_distance((1.5, 2.5), (4.5, 6.5))
-        Returns: 5.0
+        With floats:
 
-    Example (finding distance between two positions):
-        box1 = (162, 817, 812)
-        box2 = (57, 618, 57)
-        dist = euclidean_distance(box1, box2)
-        Returns: 760.8222985692171
+        >>> euclidean_distance((1.5, 2.5), (4.5, 6.5))
+        5.0
+
+        3D (junction boxes):
+
+        >>> box1 = (162, 817, 812)
+        >>> box2 = (57, 618, 57)
+        >>> round(euclidean_distance(box1, box2), 3)
+        787.814
     """
     if len(p1) != len(p2):
         raise ValueError(
@@ -96,26 +96,28 @@ def squared_euclidean_distance(
     Raises:
         ValueError: If points have different dimensions
 
-    Example (2D):
-        squared_euclidean_distance((0, 0), (3, 4))
-        Returns: 25.0
+    Example:
+        2D:
 
-    Example (comparing distances without sqrt):
-        box1 = (162, 817, 812)
-        box2 = (57, 618, 57)
-        box3 = (906, 360, 560)
+        >>> squared_euclidean_distance((0, 0), (3, 4))
+        25
 
-        # Find closer box without expensive sqrt
-        dist1 = squared_euclidean_distance(box1, box2)
-        dist2 = squared_euclidean_distance(box1, box3)
-        closer = box2 if dist1 < dist2 else box3
+        Comparing distances without sqrt:
 
-    Example (nearest neighbor search):
-        target = (100, 100, 100)
-        boxes = [(162, 817, 812), (57, 618, 57), (906, 360, 560)]
+        >>> box1 = (162, 817, 812)
+        >>> box2 = (57, 618, 57)
+        >>> box3 = (906, 360, 560)
+        >>> dist1 = squared_euclidean_distance(box1, box2)
+        >>> dist2 = squared_euclidean_distance(box1, box3)
+        >>> box2 if dist1 < dist2 else box3
+        (57, 618, 57)
 
-        # Find nearest box efficiently
-        nearest = min(boxes, key=lambda b: squared_euclidean_distance(target, b))
+        Nearest neighbor search:
+
+        >>> target = (100, 100, 100)
+        >>> boxes = [(162, 817, 812), (57, 618, 57), (906, 360, 560)]
+        >>> min(boxes, key=lambda b: squared_euclidean_distance(target, b))
+        (57, 618, 57)
     """
     if len(p1) != len(p2):
         raise ValueError(
@@ -144,8 +146,8 @@ def line_points(p1: tuple[int, int], p2: tuple[int, int]) -> set[tuple[int, int]
         ValueError: If the line is not horizontal or vertical
 
     Example:
-        >>> line_points((1, 1), (1, 4))
-        {(1, 1), (1, 2), (1, 3), (1, 4)}
+        >>> sorted(line_points((1, 1), (1, 4)))
+        [(1, 1), (1, 2), (1, 3), (1, 4)]
     """
     x1, y1 = p1
     x2, y2 = p2
@@ -172,8 +174,9 @@ def build_outline_from_vertices(
         Set of all points on the outline
 
     Example:
-        >>> build_outline_from_vertices([(0, 0), (0, 2), (2, 2), (2, 0)])
-        {(0, 0), (0, 1), (0, 2), (1, 2), (2, 2), (2, 1), (2, 0), (1, 0)}
+        >>> outline = build_outline_from_vertices([(0, 0), (0, 2), (2, 2), (2, 0)])
+        >>> sorted(outline)
+        [(0, 0), (0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1), (2, 2)]
     """
     outline = set()
     n = len(vertices)
