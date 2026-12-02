@@ -98,7 +98,9 @@ class Day102(Solver):
         from fraocme.grid import Region
 
         region = Region(frozenset(high_positions))
-        self.debug(lambda: format_grid(grid, region, separator=" ", show_coords=True))
+        self.debug(
+            lambda: format_grid(grid, highlight=region, separator=" ", show_coords=True)
+        )
 
         # 4. Large grid truncation demo
         self.debug(c.cyan("\n4. Large grid truncation (10x5 display):"))
