@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from .types import Position
+from fraocme.geometry import Position
 
 
 @dataclass(frozen=True)

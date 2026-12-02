@@ -11,6 +11,8 @@ Provides a high-performance, immutable Grid[T] class with:
 - Transformation operations (rotate, flip, transpose)
 """
 
+from fraocme.geometry import Position
+
 from .core import Grid
 from .directions import (
     ALL_DIRECTIONS,
@@ -34,12 +36,9 @@ from .pathfinding import (
     Path,
     a_star,
     bfs,
-    chebyshev_distance,
     dijkstra,
-    manhattan_distance,
 )
 from .regions import Region
-from .types import Position
 
 __all__ = [
     # Core
@@ -67,8 +66,6 @@ __all__ = [
     "bfs",
     "dijkstra",
     "a_star",
-    "manhattan_distance",
-    "chebyshev_distance",
     # Regions
     "Region",
 ]

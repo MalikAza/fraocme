@@ -5,6 +5,7 @@ import sys
 import unittest
 from io import StringIO
 
+from fraocme.geometry import chebyshev_distance, manhattan_distance
 from fraocme.grid import (
     CARDINALS,
     DIAGONALS,
@@ -19,13 +20,7 @@ from fraocme.grid.directions import (
     turn_left,
     turn_right,
 )
-from fraocme.grid.pathfinding import (
-    a_star,
-    bfs,
-    chebyshev_distance,
-    dijkstra,
-    manhattan_distance,
-)
+from fraocme.grid.pathfinding import a_star, bfs, dijkstra
 from fraocme.grid.printer import (
     print_grid,
     print_grid_animated,

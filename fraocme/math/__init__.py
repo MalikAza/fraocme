@@ -8,10 +8,6 @@ from .binary import (
     toggle_bit,
     xor_swap,
 )
-from .geometry import (
-    euclidean_distance,
-    squared_euclidean_distance,
-)
 from .number_theory import (
     chinese_remainder_theorem,
     digits,
@@ -49,9 +45,6 @@ __all__ = [
     "mod_pow",
     "chinese_remainder_theorem",
     "totient",
-    # Geometry
-    "euclidean_distance",
-    "squared_euclidean_distance",
     # Bit manipulation
     "count_bits",
     "get_bit",

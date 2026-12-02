@@ -5,9 +5,10 @@ from collections import deque
 from dataclasses import dataclass
 from typing import Callable, TypeVar
 
+from fraocme.geometry import Position
+
 from .core import Grid
 from .directions import CARDINALS, Direction
-from .types import Position
 
 T = TypeVar("T")
 
@@ -23,34 +24,6 @@ class Path:
     def length(self) -> int:
         """Get path length (number of positions)."""
         return len(self.positions)
-
-
-def manhattan_distance(p1: Position, p2: Position) -> int:
-    """
-    Calculate Manhattan distance between two positions.
-
-    Args:
-        p1: First position
-        p2: Second position
-
-    Returns:
-        Manhattan distance (sum of absolute differences)
-    """
-    return abs(p1[0] - p2[0]) + abs(p1[1] - p2[1])
-
-
-def chebyshev_distance(p1: Position, p2: Position) -> int:
-    """
-    Calculate Chebyshev distance between two positions.
-
-    Args:
-        p1: First position
-        p2: Second position
-
-    Returns:
-        Chebyshev distance (maximum absolute difference)
-    """
-    return max(abs(p1[0] - p2[0]), abs(p1[1] - p2[1]))
 
 
 def bfs(

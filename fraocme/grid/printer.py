@@ -2,10 +2,10 @@ import time
 from statistics import median
 from typing import TYPE_CHECKING, Any, Callable
 
+from fraocme.geometry import Position
 from fraocme.grid.directions import Direction
 
 from ..ui.colors import c
-from .types import Position
 
 if TYPE_CHECKING:
     from .core import Grid
