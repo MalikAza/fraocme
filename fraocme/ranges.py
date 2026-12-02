@@ -24,7 +24,7 @@ def ranges_overlap(r1: tuple[int, int], r2: tuple[int, int]) -> bool:
         r1: First range as (start, end)
         r2: Second range as (start, end)
 
-    Example (overlapping):
+    Example:
         Overlapping (they share 3, 4, 5):
 
         >>> ranges_overlap((1, 5), (3, 8))

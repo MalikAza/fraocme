@@ -91,8 +91,8 @@ def find_cycle_with_history(
         >>> history
         [0, 1, 2, 3, 4]
 
-    Example (with prefix before cycle):
-        >>> # 0 -> 1 -> 2 -> 3 -> 1 -> 2 -> 3 -> 1 -> ...
+        With a prefix before the cycle (0 -> 1 -> 2 -> 3 -> 1 -> 2 -> 3 -> 1 -> ...):
+
         >>> def next_state(x):
         ...     return 1 if x == 3 else x + 1
         >>> start, length, history = find_cycle_with_history(0, next_state)

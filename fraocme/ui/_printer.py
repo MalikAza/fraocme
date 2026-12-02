@@ -122,8 +122,13 @@ def format_dict_row(data: dict[int, list[int]], key: int) -> str:
         key: The key to format
 
     Example:
-        data = {190: [10, 19], 3267: [81, 40, 27]}
-        format_dict_row(data, 190)
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.ui import format_dict_row
+        >>> data = {190: [10, 19], 3267: [81, 40, 27]}
+        >>> print(format_dict_row(data, 190))  # doctest: +SKIP
+        📊 Stats → Min: 10 │ Max: 19 │ Med: 14.5 │ Avg: 14.50
+        190 → [10, 19]
     """
     out: list[str] = []
     if key not in data:
@@ -159,8 +164,16 @@ def format_dict_head(data: dict[int, list[int]], n: int = 5) -> str:
         n: Number of rows to format (default: 5)
 
     Example:
-        data = {190: [10, 19], 3267: [81, 40, 27], 83: [17, 5]}
-        format_dict_head(data, 2)
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.ui import format_dict_head
+        >>> data = {190: [10, 19], 3267: [81, 40, 27], 83: [17, 5]}
+        >>> print(format_dict_head(data, 2))  # doctest: +SKIP
+        🔑 Keys (3) → Min: 83 │ Max: 3267 │ Med: 190 │ Avg: 1180.00
+        📊 Values → Min: 5 │ Max: 81 │ Med: 19 │ Avg: 28.43
+          190 → [10, 19]
+         3267 → [81, 40, 27]
+        ... and 1 more
     """
     out: list[str] = []
     if not data:

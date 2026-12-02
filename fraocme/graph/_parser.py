@@ -22,7 +22,7 @@ def parse_adjacency_list(
         key_type: Type conversion for keys (default: str)
         value_type: Type conversion for values (default: str)
 
-    Examples:
+    Example:
         Adjacency list (strings, auto-detect):
         >>> parse_adjacency_list("aaa: bbb ccc\\nbbb: ddd")
         {'aaa': ['bbb', 'ccc'], 'bbb': ['ddd']}

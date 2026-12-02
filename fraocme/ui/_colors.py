@@ -27,10 +27,16 @@ class c:  # noqa: N801
     """
     Short color formatting helpers.
 
-    Usage:
-        print(c.green("Success!"))
-        print(c.red("Error!"))
-        print(c.bold(c.cyan("Important")))
+    Example:
+        The output contains ANSI codes (shown here without them):
+
+        >>> from fraocme.ui import c
+        >>> print(c.green("Success!"))  # doctest: +SKIP
+        Success!
+        >>> print(c.bold(c.cyan("Important")))  # doctest: +SKIP
+        Important
+        >>> c.red("Error!") == "\033[31mError!\033[0m"
+        True
     """
 
     @staticmethod
