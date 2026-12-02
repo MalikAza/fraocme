@@ -129,8 +129,11 @@ class Solver(ABC):
         To not print function call results directly,
             pass a callable as argument (lambda).
 
-        Example:
-            self.debug("Value is", lambda: compute_expensive_value())
+        Example (inside a ``Solver`` method, so not run as a doctest):
+
+        ```python
+        self.debug("Value is", lambda: compute_expensive_value())
+        ```
         """
         if not self.debug_enabled:
             return

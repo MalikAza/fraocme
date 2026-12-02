@@ -14,11 +14,13 @@ def memoize_recursive(func: Callable) -> Callable:
     `functools.lru_cache(maxsize=None)`.
 
     Example:
-        @memoize_recursive
-        def fib(n):
-            if n < 2:
-                return n
-            return fib(n-1) + fib(n-2)
+        >>> @memoize_recursive
+        ... def fib(n):
+        ...     if n < 2:
+        ...         return n
+        ...     return fib(n - 1) + fib(n - 2)
+        >>> fib(30)
+        832040
     """
     memo: dict[tuple[Any, ...], Any] = {}
 
