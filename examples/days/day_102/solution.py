@@ -99,7 +99,9 @@ class Day102(Solver):
 
         region = Region(frozenset(high_positions))
         self.debug(
-            lambda: format_grid(grid, highlight=region, separator=" ", show_coords=True)
+            lambda: format_grid(
+                grid, highlight=set(region.positions), separator=" ", show_coords=True
+            )
         )
 
         # 4. Large grid truncation demo
