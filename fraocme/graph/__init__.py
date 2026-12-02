@@ -27,6 +27,7 @@ from ._printer import (
     format_graph_as_tree,
     format_node_importance,
     format_node_set,
+    format_path,
     format_path_count,
     format_paths,
     format_paths_by_length,
@@ -59,6 +60,7 @@ __all__ = [
     "format_graph",
     "format_graph_as_tree",
     # Printer - analysis formatting
+    "format_path",
     "format_paths",
     "format_paths_by_length",
     "format_path_count",

@@ -14,13 +14,13 @@ from fraocme.graph import (
     format_graph_as_tree,
     format_node_importance,
     format_node_set,
+    format_path,
     format_path_count,
     format_paths,
     format_paths_by_length,
     get_all_nodes,
     paths_through_node,
 )
-from fraocme.graph._printer import format_path
 
 
 class TestFormatPath(unittest.TestCase):
