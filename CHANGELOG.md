@@ -28,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   | `print_ranges` (`fraocme.ranges`) | `format_ranges` |
   | `print_header`, `print_section`, `print_row_stats`, `print_dict_row`, `print_dict_head`, `print_max_in_rows` (`fraocme.ui`) | `format_header`, `format_section`, `format_row_stats`, `format_dict_row`, `format_dict_head`, `format_max_in_rows` |
 
-  The text is unchanged; wrap the call in `print(...)` to display it.
+  The text each function returns is identical to what it used to print; wrap the call in `print(...)` to display it. The only visible difference is that `self.debug(lambda: print_x(...))` no longer emits a stray blank line after the block.
 - `str(grid)` now renders the grid (same as `format_grid(grid)` with default options) instead of a one-line summary; `repr(grid)` is unchanged
 - `format_grid_neighbors` (ex-`print_grid_neighbors`): `include_diagonals` now defaults to `False`, like `Grid.neighbors`
 
