@@ -1,3 +1,27 @@
+"""
+Distances, lines, rectangles and polygons on integer coordinates.
+
+Positions are `(x, y)` tuples: `x` is the column, `y` the row (see `Position`).
+
+## When to use
+
+Manhattan/Chebyshev distance between points, drawing a line of cells,
+rectangle areas and containment, polygon outlines and interiors (loops of
+pipes, red/green tiles).
+
+## Typical AoC example
+
+>>> from fraocme.geometry import manhattan_distance, rectangle_area, line_points
+>>> manhattan_distance((0, 0), (3, 4))
+7
+>>> rectangle_area((0, 0), (2, 3))
+12
+>>> sorted(line_points((0, 0), (0, 3)))
+[(0, 0), (0, 1), (0, 2), (0, 3)]
+
+The distances double as heuristics for `fraocme.grid.a_star`.
+"""
+
 import math
 from typing import Sequence
 

@@ -1,5 +1,23 @@
 """
-Sequence-related utilities split from utils.py
+Small helpers for lists and other sequences.
+
+## When to use
+
+Counting, comparing neighbours, splitting into pieces. These mirror the
+standard library on purpose (`frequencies` is a `Counter`, `pairwise` is
+`itertools.pairwise`) to keep the AoC vocabulary in one place.
+
+## Typical AoC example
+
+Count how often a window of three increases:
+
+>>> from fraocme.sequences import frequencies, windows
+>>> depths = [199, 200, 208, 210, 200, 207]
+>>> sums = [sum(w) for w in windows(depths, 3)]
+>>> sums
+[607, 618, 618, 617]
+>>> frequencies("mississippi")
+{'m': 1, 'i': 4, 's': 4, 'p': 2}
 """
 
 from collections import Counter

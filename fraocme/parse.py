@@ -1,3 +1,39 @@
+r"""
+Turn raw puzzle input into Python values.
+
+## When to use
+
+Start of every solution: `Solver.parse(raw)` is usually one call to one of
+these helpers. Input is stripped first, so a trailing newline is harmless.
+
+## Typical AoC example
+
+A puzzle gives a list of ranges, then coordinates:
+
+>>> from fraocme.parse import coordinates, ints, lines, ranges, sections
+>>> raw = "1-5,10-15\n\n3,4\n7,8"
+>>> head, tail = sections(raw)
+>>> ranges(head)
+[(1, 5), (10, 15)]
+>>> coordinates(tail)
+[(3, 4), (7, 8)]
+>>> ints("4\n8\n15")
+[4, 8, 15]
+
+## Which parser?
+
+| Input shape | Parser |
+|---|---|
+| blocks separated by blank lines | `sections` |
+| one string per line | `lines` |
+| one integer per line | `ints` |
+| digit/character grid rows | `char_lines` |
+| `a-b,c-d` ranges | `ranges` |
+| `x,y` pairs | `coordinates` |
+| anything else | `mapped(raw, line_parser)` |
+| `key: v1 v2` graphs | `fraocme.graph.parse_adjacency_list` |
+"""
+
 from typing import Callable, TypeVar
 
 T = TypeVar("T")

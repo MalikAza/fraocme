@@ -1,5 +1,26 @@
 """
-Range-related utilities split from utils.py
+Integer ranges: overlap, merge, subtract, coverage.
+
+## When to use
+
+"Fresh ingredient IDs", "seed ranges", "how many positions are covered":
+anything described by `(start, end)` intervals. By default ranges are
+inclusive on both ends; `RangeMode` switches to half-open or exclusive.
+
+## Typical AoC example
+
+>>> from fraocme.ranges import merge_ranges, range_coverage, within_range
+>>> spans = [(1, 5), (3, 8), (10, 12)]
+>>> merge_ranges(spans)
+[(1, 8), (10, 12)]
+>>> range_coverage(spans)
+9
+>>> within_range(7, spans)
+True
+
+## Display
+
+`format_ranges` returns a colored summary string for `Solver.debug`.
 """
 
 import statistics

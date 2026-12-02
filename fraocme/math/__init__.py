@@ -1,3 +1,27 @@
+"""
+Number theory and bit manipulation.
+
+## When to use
+
+Greatest common divisor and least common multiple of cycle lengths, primes and
+factors, modular arithmetic, digit manipulation, bit flags. `gcd`, `lcm` and
+`mod_pow` duplicate the standard library on purpose, to keep the vocabulary in
+one place.
+
+## Typical AoC example
+
+Several loops meet again after the least common multiple of their lengths:
+
+>>> from functools import reduce
+>>> from fraocme.math import lcm, prime_factors, digits
+>>> reduce(lcm, [4, 6, 10])
+60
+>>> prime_factors(60)
+{2: 2, 3: 1, 5: 1}
+>>> digits(1234)
+[1, 2, 3, 4]
+"""
+
 from ._binary import (
     clear_bit,
     count_bits,
