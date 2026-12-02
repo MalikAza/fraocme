@@ -1,7 +1,7 @@
 import unittest
 
-from fraocme.common import RangeMode
-from fraocme.common.range_utils import (
+from fraocme.ranges import (
+    RangeMode,
     merge_ranges,
     range_coverage,
     range_intersection,

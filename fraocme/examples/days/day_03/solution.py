@@ -12,7 +12,6 @@ Demonstrates numeric functions from fraocme.math.:
 """
 
 from fraocme import Solver
-from fraocme.common.parser import ints, sections
 from fraocme.math import (
     digits,
     divisors,
@@ -22,6 +21,7 @@ from fraocme.math import (
     sign,
     wrap,
 )
+from fraocme.parse import ints, sections
 from fraocme.ui.colors import c
 
 

@@ -298,3 +298,16 @@ def largest_valid_polygon(
                 best_polygon = vertices
 
     return max_area, best_polygon
+
+
+__all__ = [
+    "line_points",
+    "build_outline_from_vertices",
+    "fill_outline_floodfill",
+    "polygon_interior_points",
+    "rectangle_area",
+    "rectangle_points",
+    "rectangle_contains",
+    "largest_valid_rectangle",
+    "largest_valid_polygon",
+]

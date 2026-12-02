@@ -13,8 +13,8 @@ Demonstrates sequence manipulation functions from fraocme.common.sequence_utils:
 """
 
 from fraocme import Solver
-from fraocme.common.parser import ints, lines, sections
-from fraocme.common.sequence_utils import (
+from fraocme.parse import ints, lines, sections
+from fraocme.sequences import (
     all_equal,
     chunks,
     flatten,

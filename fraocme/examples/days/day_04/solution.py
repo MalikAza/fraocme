@@ -10,11 +10,11 @@ Demonstrates range manipulation functions from fraocme.common.range_utils:
 """
 
 from fraocme import Solver
-from fraocme.common import RangeMode
-from fraocme.common.parser import ranges, sections
-from fraocme.common.printer import print_ranges
-from fraocme.common.range_utils import (
+from fraocme.parse import ranges, sections
+from fraocme.ranges import (
+    RangeMode,
     merge_ranges,
+    print_ranges,
     range_coverage,
     range_intersection,
     ranges_overlap,

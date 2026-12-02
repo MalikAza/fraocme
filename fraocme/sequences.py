@@ -153,3 +153,15 @@ def flatten(nested: Sequence[Sequence[T]]) -> list[T]:
     Note: Only flattens one level. For deeper nesting, apply multiple times.
     """
     return [item for sublist in nested for item in sublist]
+
+
+__all__ = [
+    "frequencies",
+    "all_equal",
+    "chunks",
+    "windows",
+    "pairwise",
+    "rotate",
+    "unique",
+    "flatten",
+]
