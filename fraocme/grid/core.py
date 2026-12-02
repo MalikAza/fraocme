@@ -262,8 +262,8 @@ class Grid(Generic[T]):
 
         object.__setattr__(self, "_index", index)
 
-    def get_neighbors(
-        self, pos: Position, ring: int = 1, include_diagonals: bool = True
+    def neighbors(
+        self, pos: Position, ring: int = 1, include_diagonals: bool = False
     ) -> list[Position]:
         """
         Get all neighbor positions at a specific ring distance.
@@ -273,17 +273,17 @@ class Grid(Generic[T]):
         Args:
             pos: Center position
             ring: Distance ring (1 = immediate neighbors, 2 = next layer, etc.)
-            include_diagonals: Whether to include diagonal neighbors
+            include_diagonals: Whether to include diagonal neighbors (default: False)
 
         Returns:
             List of valid in-bounds neighbor positions at the specified ring
 
         Example:
             grid = Grid.from_chars("abc\ndef\nghi")
-            grid.get_neighbors((1, 1))
-            # [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
-            grid.get_neighbors((1, 1), include_diagonals=False)
+            grid.neighbors((1, 1))
             # [(1, 0), (2, 1), (1, 2), (0, 1)]
+            grid.neighbors((1, 1), include_diagonals=True)
+            # [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
         """
         x, y = pos
         neighbors = []
@@ -306,29 +306,6 @@ class Grid(Generic[T]):
                             neighbors.append(neighbor)
 
         return neighbors
-
-    def get_neighbor_values(
-        self, pos: Position, ring: int = 1, include_diagonals: bool = True
-    ) -> list[tuple[Position, T]]:
-        """
-        Get all neighbor positions with their values at a specific ring distance.
-
-        Args:
-            pos: Center position
-            ring: Distance ring
-            include_diagonals: Whether to include diagonal neighbors
-
-        Example:
-            grid = Grid.from_chars("abc\ndef\nghi")
-            grid.get_neighbor_values((1, 1), include_diagonals=False)
-
-        Returns:
-            List of (position, value) tuples for neighbors at the specified ring
-            [((1, 0), 'b'), ((2, 1), 'f'), ((1, 2), 'h'), ((0, 1), 'd')]
-
-        """
-        neighbors = self.get_neighbors(pos, ring, include_diagonals)
-        return [(neighbor, self.at(neighbor)) for neighbor in neighbors]
 
     def neighbor(
         self, pos: Position, direction: Direction, distance: int = 1

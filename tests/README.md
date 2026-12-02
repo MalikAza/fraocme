@@ -124,7 +124,7 @@ Tests for the `fraocme.grid` module:
 - **Grid Core**: Modern Grid[T] class functionality
   - Position checking: `in_bounds()`
   - Direction movement: `move()` with Direction objects
-  - Neighbor queries: `get_neighbors()` with ring support
+  - Neighbor queries: `neighbors()` with ring support
   - Value operations: `find()`, `find_first()`, `at()`
   - Immutable updates: `set()`, `bulk_set()`
 

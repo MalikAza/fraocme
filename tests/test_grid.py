@@ -255,18 +255,22 @@ class TestGridCore(unittest.TestCase):
         self.assertEqual(self.grid.neighbor(pos, NORTH, 1), (1, 0))
         self.assertEqual(self.grid.neighbor(pos, WEST, 1), (0, 1))
 
-    def test_get_neighbors_cardinal(self):
+    def test_neighbors_cardinal(self):
         """Test getting cardinal neighbors."""
-        neighbors = self.grid.get_neighbors((1, 1), include_diagonals=False)
+        neighbors = self.grid.neighbors((1, 1), include_diagonals=False)
         self.assertEqual(len(neighbors), 4)
         self.assertIn((1, 0), neighbors)  # up
         self.assertIn((1, 2), neighbors)  # down
         self.assertIn((0, 1), neighbors)  # left
         self.assertIn((2, 1), neighbors)  # right
 
-    def test_get_neighbors_all(self):
+    def test_neighbors_default_is_cardinal(self):
+        """Without include_diagonals, only the 4 cardinal neighbors are returned."""
+        self.assertEqual(len(self.grid.neighbors((1, 1))), 4)
+
+    def test_neighbors_all(self):
         """Test getting all 8 neighbors."""
-        neighbors = self.grid.get_neighbors((1, 1), include_diagonals=True)
+        neighbors = self.grid.neighbors((1, 1), include_diagonals=True)
         self.assertEqual(len(neighbors), 8)
 
     def test_find_single(self):

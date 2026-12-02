@@ -532,7 +532,7 @@ def print_grid_neighbors(
         grid = Grid.from_chars("abc\\ndef\\nghi")
         print_grid_neighbors(grid, (1, 1), ring=1, include_diagonals=True)
     """
-    neighbors = grid.get_neighbors(pos, ring=ring, include_diagonals=include_diagonals)
+    neighbors = grid.neighbors(pos, ring=ring, include_diagonals=include_diagonals)
     neighbor_set = set(neighbors)
 
     # Calculate viewport centered on pos

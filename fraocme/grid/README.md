@@ -38,17 +38,18 @@ pos = grid.find_first('a')      # first position with 'a', or None
 ## Neighbor Operations
 
 ```python
-# Get neighbors at different rings
-neighbors = grid.get_neighbors((1, 1), ring=1, include_diagonals=True)
-# Ring 1 with diagonals = 8 neighbors (3x3 minus center)
+# Get neighbors at different rings (cardinal by default)
+neighbors = grid.neighbors((1, 1))
 # Ring 1 cardinal only = 4 neighbors (NSEW)
 
-neighbors = grid.get_neighbors((1, 1), ring=2, include_diagonals=True)
+neighbors = grid.neighbors((1, 1), ring=1, include_diagonals=True)
+# Ring 1 with diagonals = 8 neighbors (3x3 minus center)
+
+neighbors = grid.neighbors((1, 1), ring=2, include_diagonals=True)
 # Ring 2 with diagonals = 16 neighbors (5x5 minus inner 3x3)
 
-# Get neighbor values
-neighbor_vals = grid.get_neighbor_values((1, 1), ring=1)
-# Returns list of (position, value) tuples
+# Neighbor values: combine with at()
+neighbor_vals = [(p, grid.at(p)) for p in grid.neighbors((1, 1))]
 ```
 
 ## Directions

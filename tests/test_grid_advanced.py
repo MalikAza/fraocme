@@ -403,10 +403,10 @@ class TestGridEdgeCases(unittest.TestCase):
         grid = Grid.from_chars("ab\ncd")
         self.assertIsNone(grid.neighbor((0, 0), NORTH, distance=5))
 
-    def test_get_neighbors_ring_two_cardinal_only(self):
+    def test_neighbors_ring_two_cardinal_only(self):
         """Ring>1 cardinal neighbor lookup returns expected positions."""
         grid = Grid.from_chars(".....\n.....\n.....\n.....\n.....")
-        neighbors = grid.get_neighbors((2, 2), ring=2, include_diagonals=False)
+        neighbors = grid.neighbors((2, 2), ring=2, include_diagonals=False)
         neighbor_set = set(neighbors)
         expected = {(2, 0), (4, 2), (2, 4), (0, 2)}
         self.assertTrue(expected.issubset(neighbor_set))
