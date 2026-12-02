@@ -92,10 +92,10 @@ Tests for the `fraocme.debug` module:
   - `c.red()`, `c.green()`, `c.blue()`, etc.
   - `c.bold()`, `c.cyan()`, etc.
 - **Printing Functions**:
-  - `print_header()` - formatted headers with lines
-  - `print_section()` - section dividers
-  - `print_grid()` - 2D grid display with separators
-  - `print_max_in_rows()` - max value per row
+  - `format_header()` - formatted headers with lines
+  - `format_section()` - section dividers
+  - `format_grid()` - 2D grid display with separators
+  - `format_max_in_rows()` - max value per row
 
 ### `test_ui.py`
 Tests for the `fraocme.ui` module:
@@ -106,13 +106,13 @@ Tests for the `fraocme.ui` module:
   - Semantic colors: `success()`, `error()`, `warning()`, `info()`
   - Time formatting: `time()` with performance-based coloring
 - **Printer Functions**:
-  - `print_header()` - headers with box drawing characters
-  - `print_section()` - section dividers
+  - `format_header()` - headers with box drawing characters
+  - `format_section()` - section dividers
 
 ### `test_common.py`
 Tests for the flat modules `fraocme.parse`, `fraocme.ranges`, `fraocme.sequences`, `fraocme.core` (`memoize_recursive`) and the `fraocme.ui` row/dict printers:
 - **Printer**: Common printing utilities
-  - `print_max_in_rows()` - display maximum value per row
+  - `format_max_in_rows()` - display maximum value per row
 
 ### `test_grid.py`
 Tests for the `fraocme.grid` module:
@@ -120,7 +120,7 @@ Tests for the `fraocme.grid` module:
   - `lines()` - parse lines from raw string
   - `int_grid()` - parse 2D grid of single digits
 - **Printer**: Grid display utilities
-  - `print_grid()` - display 2D grids with optional highlighting
+  - `format_grid()` - display 2D grids with optional highlighting
 - **Grid Core**: Modern Grid[T] class functionality
   - Position checking: `in_bounds()`
   - Direction movement: `move()` with Direction objects
