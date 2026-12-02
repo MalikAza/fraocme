@@ -10,6 +10,14 @@ Demonstrates sequence manipulation functions from fraocme.sequences:
 - rotate() - Rotate sequence
 - unique() - Remove duplicates preserving order
 - flatten() - Flatten nested lists
+
+Key takeaways:
+- windows() for sliding analysis (moving averages, ...)
+- pairwise() detects increases/decreases
+- chunks() vs windows(): chunks do not overlap, windows do
+- unique() preserves order, unlike set()
+
+Run: fraocme run 2 --debug
 """
 
 from fraocme import Solver
