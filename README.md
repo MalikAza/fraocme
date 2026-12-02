@@ -130,8 +130,8 @@ from fraocme.common.printer import (
 
 ## ⏱️ Stats & Timing
 
-Run times are collected by the framework and can be saved to `stats.json`
-(`fraocme stats`). The decorators `@timed` and `@benchmark` are available under
+Run times are collected by the framework and saved to `stats.json`; display them
+with `fraocme stats`. The decorators `@timed` and `@benchmark` are available under
 `fraocme.profiling`.
 
 ## ✨ Code Quality

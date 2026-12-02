@@ -296,10 +296,6 @@ class TestCommonPrinterExtras(unittest.TestCase):
         self.assertIn("... and 1 more", output)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestPublicAll(unittest.TestCase):
     """Every name in a package's __all__ must exist."""
 
@@ -321,3 +317,7 @@ class TestPublicAll(unittest.TestCase):
         ns: dict = {}
         exec("from fraocme.common import *", ns)
         self.assertIn("ints", ns)
+
+
+if __name__ == "__main__":
+    unittest.main()
