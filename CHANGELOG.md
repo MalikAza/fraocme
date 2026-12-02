@@ -15,10 +15,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Grid.from_delimited` (ex-`from_dense`): `delimiter=None` (default) splits on whitespace, a `str` is a literal separator, a compiled `re.Pattern` is a regex
 - `Grid` constructors (`from_string`, `from_chars`, `from_digits`, `from_delimited`) and transformations (`transpose`, `rotate_*`, `flip_*`) are now defined in the class instead of being attached at import time
 - Import rule: examples, README and docs import only from `fraocme` or from a single-level domain module (`fraocme.parse`, `fraocme.grid`, ...); the internal files of `core`, `grid`, `graph`, `cycle`, `math`, `profiling` and `ui` are now private (`fraocme.grid._core`, `fraocme.ui._printer`, ...)
-- `fraocme.grid` now also exports `print_grid`, `print_grid_heatmap`, `print_grid_path`, `print_grid_diff`, `print_grid_neighbors`, `print_grid_animated`, `print_grid_animated_with_direction`, `flood_fill` and `find_regions`; `fraocme.graph` exports `Graph`; `fraocme.ui` exports `print_row_stats`, `print_dict_row`, `print_dict_head` and `print_max_in_rows`
+- `fraocme.grid` now also exports `format_grid`, `format_grid_heatmap`, `format_grid_path`, `format_grid_diff`, `format_grid_neighbors`, `animate_grid`, `animate_grid_with_direction`, `flood_fill` and `find_regions`; `fraocme.graph` exports `Graph`; `fraocme.ui` exports `format_row_stats`, `format_dict_row`, `format_dict_head` and `format_max_in_rows`
 - `manhattan_distance`, `chebyshev_distance`, `euclidean_distance` and `squared_euclidean_distance` now live in `fraocme.geometry`, together with the former `fraocme.common.coordinate_utils` functions and `Position` (still exported by `fraocme.grid`)
 - `char_lines` and `subtract_interval` are now listed in the public `__all__` of `fraocme.parse` and `fraocme.ranges`
 - `fraocme.ranges` / `fraocme.parse.ranges`: the module and the parser function share a name, so the root `fraocme` never re-exports domain names
+- Display convention: every public display function returns a `str` instead of printing (`format_*`), so it composes with f-strings and `self.debug(...)`; animations that play in the terminal are `animate_*`. No `print_*` is exported any more. Renamed, without aliases:
+
+  | Old name | New name |
+  |---|---|
+  | `print_grid`, `print_grid_heatmap`, `print_grid_path`, `print_grid_diff`, `print_grid_neighbors` (`fraocme.grid`) | `format_grid`, `format_grid_heatmap`, `format_grid_path`, `format_grid_diff`, `format_grid_neighbors` |
+  | `print_grid_animated`, `print_grid_animated_with_direction` (`fraocme.grid`) | `animate_grid`, `animate_grid_with_direction` (still return `None`) |
+  | `print_ranges` (`fraocme.ranges`) | `format_ranges` |
+  | `print_header`, `print_section`, `print_row_stats`, `print_dict_row`, `print_dict_head`, `print_max_in_rows` (`fraocme.ui`) | `format_header`, `format_section`, `format_row_stats`, `format_dict_row`, `format_dict_head`, `format_max_in_rows` |
+
+  The text each function returns is identical to what it used to print; wrap the call in `print(...)` to display it. The only visible difference is that `self.debug(lambda: print_x(...))` no longer emits a stray blank line after the block.
+- `str(grid)` now renders the grid (same as `format_grid(grid)` with default options) instead of a one-line summary; `repr(grid)` is unchanged
+- `format_grid_neighbors` (ex-`print_grid_neighbors`): `include_diagonals` now defaults to `False`, like `Grid.neighbors`
 
 ### Removed
 - `Grid.__getitem__`: `grid[y][x]` no longer works, use `grid.at((x, y))` or `grid.data[y]`

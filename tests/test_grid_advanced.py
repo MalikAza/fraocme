@@ -14,19 +14,19 @@ from fraocme.grid import (
     WEST,
     Grid,
     a_star,
+    animate_grid,
+    animate_grid_with_direction,
     bfs,
     dijkstra,
     direction_from_delta,
     find_regions,
     flood_fill,
+    format_grid,
+    format_grid_diff,
+    format_grid_heatmap,
+    format_grid_neighbors,
+    format_grid_path,
     opposite,
-    print_grid,
-    print_grid_animated,
-    print_grid_animated_with_direction,
-    print_grid_diff,
-    print_grid_heatmap,
-    print_grid_neighbors,
-    print_grid_path,
     turn_left,
     turn_right,
 )
@@ -258,47 +258,43 @@ class TestPrinterFunctions(unittest.TestCase):
         sys.stdout = sys.__stdout__
         return captured.getvalue()
 
-    def test_print_grid_basic(self):
+    def test_format_grid_basic(self):
         """Test basic grid printing."""
-        output = self._capture_print(lambda: print_grid(self.char_grid))
+        output = format_grid(self.char_grid)
         self.assertIn("abc", output)
         self.assertIn("def", output)
 
-    def test_print_grid_heatmap(self):
+    def test_format_grid_heatmap(self):
         """Test heatmap printing."""
-        output = self._capture_print(
-            lambda: print_grid_heatmap(self.grid, separator=" ")
-        )
+        output = format_grid_heatmap(self.grid, separator=" ")
         self.assertIn("1", output)
         self.assertIn("9", output)
 
-    def test_print_grid_path(self):
+    def test_format_grid_path(self):
         """Test path printing."""
         path = [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2)]
-        output = self._capture_print(lambda: print_grid_path(self.char_grid, path))
+        output = format_grid_path(self.char_grid, path)
         self.assertIn("S", output)  # Start marker
         self.assertIn("E", output)  # End marker
 
-    def test_print_grid_diff(self):
+    def test_format_grid_diff(self):
         """Test diff printing."""
         grid1 = Grid.from_chars("abc\ndef\nghi")
         grid2 = grid1.set((1, 1), "X")
-        output = self._capture_print(lambda: print_grid_diff(grid1, grid2))
+        output = format_grid_diff(grid1, grid2)
         self.assertIn("X", output)
 
-    def test_print_grid_neighbors(self):
+    def test_format_grid_neighbors(self):
         """Test neighbors printing."""
-        output = self._capture_print(
-            lambda: print_grid_neighbors(self.char_grid, (1, 1))
-        )
+        output = format_grid_neighbors(self.char_grid, (1, 1))
         self.assertIn("Center:", output)
         self.assertIn("Neighbors:", output)
 
-    def test_print_grid_animated_basic(self):
+    def test_animate_grid_basic(self):
         """Test animated grid printing."""
         positions = [(0, 0), (1, 0), (2, 0)]
         output = self._capture_print(
-            lambda: print_grid_animated(
+            lambda: animate_grid(
                 self.char_grid,
                 positions,
                 delay=0.01,
@@ -308,14 +304,14 @@ class TestPrinterFunctions(unittest.TestCase):
         )
         self.assertIn("Animation complete", output)
 
-    def test_print_grid_animated_with_direction(self):
+    def test_animate_grid_with_direction(self):
         """Test animated grid with direction."""
         from fraocme.grid import EAST
 
         positions = [(0, 0), (1, 0), (2, 0)]
         directions = [EAST, EAST, EAST]
         output = self._capture_print(
-            lambda: print_grid_animated_with_direction(
+            lambda: animate_grid_with_direction(
                 self.char_grid,
                 positions,
                 directions=directions,
@@ -331,7 +327,7 @@ class TestPrinterFunctions(unittest.TestCase):
         # Create many positions
         positions = [(i % 3, i // 3) for i in range(100)]
         output = self._capture_print(
-            lambda: print_grid_animated(
+            lambda: animate_grid(
                 self.char_grid,
                 positions,
                 delay=0.01,
@@ -441,6 +437,12 @@ class TestGridMisc(unittest.TestCase):
         str_repr = str(grid)
         self.assertIn("Grid[str]", str_repr)
         self.assertIn("3x2", str_repr)
+        self.assertIn("abc", str_repr)
+        self.assertIn("def", str_repr)
+
+    def test_grid_str_single_cell(self):
+        """str() of a 1x1 grid renders without error."""
+        self.assertIn("a", str(Grid.from_chars("a")))
 
     def test_in_bounds(self):
         """Test boundary checking."""
@@ -517,69 +519,61 @@ class TestPrinterEdgeCases(unittest.TestCase):
         sys.stdout = sys.__stdout__
         return captured.getvalue()
 
-    def test_print_grid_highlight_truncated_coords(self):
-        """print_grid handles lists, highlight, coords, and truncation."""
-        output = self._capture_print(
-            lambda: print_grid(
-                self.list_grid,
-                separator=" ",
-                highlight={(1, 1)},
-                max_rows=2,
-                max_cols=2,
-                show_coords=True,
-            )
+    def test_format_grid_highlight_truncated_coords(self):
+        """format_grid handles lists, highlight, coords, and truncation."""
+        output = format_grid(
+            self.list_grid,
+            separator=" ",
+            highlight={(1, 1)},
+            max_rows=2,
+            max_cols=2,
+            show_coords=True,
         )
         self.assertIn("...", output)
         self.assertIn("0", output)
 
-    def test_print_grid_heatmap_coords_and_footer(self):
+    def test_format_grid_heatmap_coords_and_footer(self):
         """Heatmap prints header/footer with coords when truncated."""
-        output = self._capture_print(
-            lambda: print_grid_heatmap(
-                self.grid,
-                separator=" ",
-                max_rows=1,
-                max_cols=1,
-                show_coords=True,
-            )
+        output = format_grid_heatmap(
+            self.grid,
+            separator=" ",
+            max_rows=1,
+            max_cols=1,
+            show_coords=True,
         )
         self.assertIn("Legend", output)
         self.assertIn("...", output)
 
-    def test_print_grid_heatmap_non_numeric(self):
+    def test_format_grid_heatmap_non_numeric(self):
         """Non-numeric grids print a helpful message."""
-        output = self._capture_print(
-            lambda: print_grid_heatmap(self.char_grid, max_rows=1, max_cols=1)
-        )
+        output = format_grid_heatmap(self.char_grid, max_rows=1, max_cols=1)
         self.assertIn("non-numeric", output)
 
-    def test_print_grid_diff_dimension_mismatch(self):
+    def test_format_grid_diff_dimension_mismatch(self):
         """Dimension mismatch path is covered."""
         grid1 = Grid.from_chars("ab\ncd")
         grid2 = Grid.from_chars("ab")
-        output = self._capture_print(lambda: print_grid_diff(grid1, grid2))
+        output = format_grid_diff(grid1, grid2)
         self.assertIn("Dimension mismatch", output)
 
-    def test_print_grid_neighbors_ring_two_coords(self):
+    def test_format_grid_neighbors_ring_two_coords(self):
         """Neighbors view with ring>1 and coords."""
-        output = self._capture_print(
-            lambda: print_grid_neighbors(
-                self.char_grid,
-                (1, 1),
-                ring=2,
-                include_diagonals=False,
-                max_rows=2,
-                max_cols=3,
-                show_coords=True,
-            )
+        output = format_grid_neighbors(
+            self.char_grid,
+            (1, 1),
+            ring=2,
+            include_diagonals=False,
+            max_rows=2,
+            max_cols=3,
+            show_coords=True,
         )
         self.assertIn("Ring: 2", output)
         self.assertIn("Neighbors:", output)
 
-    def test_print_grid_animated_empty_positions(self):
+    def test_animate_grid_empty_positions(self):
         """Animated grid handles empty positions gracefully."""
         output = self._capture_print(
-            lambda: print_grid_animated(
+            lambda: animate_grid(
                 self.char_grid,
                 [],
                 delay=0,
@@ -588,11 +582,11 @@ class TestPrinterEdgeCases(unittest.TestCase):
         )
         self.assertIn("no positions", output)
 
-    def test_print_grid_animated_with_coords_and_steps(self):
+    def test_animate_grid_with_coords_and_steps(self):
         """Animated grid exercises coord and step branches."""
         positions = [(0, 0), (1, 0)]
         output = self._capture_print(
-            lambda: print_grid_animated(
+            lambda: animate_grid(
                 self.char_grid,
                 positions,
                 delay=0,
@@ -606,12 +600,12 @@ class TestPrinterEdgeCases(unittest.TestCase):
         self.assertIn("Step 1", output)
         self.assertIn("Animation complete", output)
 
-    def test_print_grid_animated_with_direction_coords(self):
+    def test_animate_grid_with_direction_coords(self):
         """Directional animation covers facing text and coords."""
         positions = [(0, 0), (1, 0)]
         directions = [EAST, EAST]
         output = self._capture_print(
-            lambda: print_grid_animated_with_direction(
+            lambda: animate_grid_with_direction(
                 self.char_grid,
                 positions,
                 directions=directions,

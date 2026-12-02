@@ -10,7 +10,7 @@ from fraocme.geometry import (
     rectangle_area,
     rectangle_points,
 )
-from fraocme.grid import Grid, print_grid
+from fraocme.grid import Grid, format_grid
 from fraocme.parse import coordinates
 from fraocme.ui import c
 
@@ -49,7 +49,7 @@ class Day5(Solver):
         highlight_translated = {(x - min_x, y - min_y) for x, y in red_tiles}
         self.debug(c.bold("Red tile grid:"))
         self.debug(
-            lambda: print_grid(
+            lambda: format_grid(
                 grid, separator=" ", highlight=highlight_translated, show_coords=True
             )
         )
@@ -89,7 +89,7 @@ class Day5(Solver):
             }
             self.debug(c.bold("\nWinning rectangle (corners highlighted):"))
             self.debug(
-                lambda: print_grid(
+                lambda: format_grid(
                     rect_grid,
                     separator=" ",
                     highlight=corners_translated,
@@ -125,7 +125,7 @@ class Day5(Solver):
         self.debug(c.bold("\nOutline connecting red tiles:"))
         outline_translated = {(x - min_x, y - min_y) for x, y in outline}
         self.debug(
-            lambda: print_grid(
+            lambda: format_grid(
                 outline_grid,
                 separator=" ",
                 highlight=outline_translated,
@@ -162,7 +162,7 @@ class Day5(Solver):
         # Translate highlight positions to grid coordinates
         highlight_translated = {(x - offset_x, y - offset_y) for x, y in red_set}
         self.debug(
-            lambda: print_grid(
+            lambda: format_grid(
                 grid, separator=" ", highlight=highlight_translated, show_coords=True
             )
         )
@@ -183,6 +183,6 @@ class Day5(Solver):
             rect_points = rectangle_points(corners[0], corners[1])
             rect_grid = Grid.from_positions(rect_points, fill="O", default=".")
             self.debug(c.bold("\nWinning rectangle:"))
-            self.debug(lambda: print_grid(rect_grid, separator=" ", show_coords=True))
+            self.debug(lambda: format_grid(rect_grid, separator=" ", show_coords=True))
 
         return max_area

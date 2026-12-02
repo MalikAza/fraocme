@@ -6,6 +6,7 @@ from typing import Callable, Generic, Sequence, TypeVar
 from fraocme.geometry import Position
 
 from ._directions import Direction
+from ._printer import format_grid
 
 T = TypeVar("T")
 U = TypeVar("U")
@@ -522,9 +523,5 @@ class Grid(Generic[T]):
         return f"Grid[{type_name}]({self.width}x{self.height})"
 
     def __str__(self) -> str:
-        """String representation. For detailed printing, use printer functions."""
-        type_name = type(self.data[0][0]).__name__
-        return (
-            f"Grid[{type_name}]({self.width}x{self.height}) "
-            f"(use fraocme.grid print_grid for details)"
-        )
+        """The grid as rendered by format_grid (default options)."""
+        return format_grid(self)

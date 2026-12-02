@@ -29,6 +29,7 @@ value = grid.at((1, 1))  # x=1, y=1 (center cell)
 # Grid properties
 w, h = grid.dimensions
 print(grid.width, grid.height)
+print(grid)  # same as format_grid(grid); format_grid(...) takes display options
 
 # Find values
 positions = grid.find(5)        # list of all positions with value 5

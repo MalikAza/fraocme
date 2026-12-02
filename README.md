@@ -122,14 +122,14 @@ self.debug("Current value:", x)
 self.debug(lambda: expensive_visualization(grid))  # Only computed when --debug is used
 ```
 
-**Available Debug Helpers:**
+**Available Debug Helpers** (each `format_*` returns a string, so `self.debug(format_grid(grid))` works):
 ```python
-from fraocme.ranges import print_ranges  # Show range summaries
+from fraocme.ranges import format_ranges  # Show range summaries
 from fraocme.ui import (
-    print_dict_row,      # Pretty-print dictionaries
-    print_dict_head,     # Show the first entries of a dictionary
-    print_max_in_rows,   # Show the max of each row
-    print_row_stats,     # Show stats for a row
+    format_dict_row,      # Pretty-print dictionaries
+    format_dict_head,     # Show the first entries of a dictionary
+    format_max_in_rows,   # Show the max of each row
+    format_row_stats,     # Show stats for a row
 )
 ```
 

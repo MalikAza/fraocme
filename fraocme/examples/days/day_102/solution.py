@@ -7,11 +7,11 @@ Demonstrates all the grid printer utilities for debugging and visualization.
 from fraocme import Solver
 from fraocme.grid import (
     Grid,
-    print_grid,
-    print_grid_diff,
-    print_grid_heatmap,
-    print_grid_neighbors,
-    print_grid_path,
+    format_grid,
+    format_grid_diff,
+    format_grid_heatmap,
+    format_grid_neighbors,
+    format_grid_path,
 )
 from fraocme.ui import c
 
@@ -29,17 +29,17 @@ class Day102(Solver):
 
         # 1. Basic print with coordinates
         self.debug(c.cyan("1. Basic grid with coordinates:"))
-        self.debug(lambda: print_grid(grid, separator=" ", show_coords=True))
+        self.debug(lambda: format_grid(grid, separator=" ", show_coords=True))
 
         # 2. Heat map (color-coded by value)
         self.debug(c.cyan("\n2. Heat map (auto-colored by value):"))
-        self.debug(lambda: print_grid_heatmap(grid, separator=" ", show_coords=True))
+        self.debug(lambda: format_grid_heatmap(grid, separator=" ", show_coords=True))
 
         # 3. Highlight specific positions
         self.debug(c.cyan("\n3. Highlighting specific positions:"))
         highlights = {(0, 0), (2, 2), (4, 1)}
         self.debug(
-            lambda: print_grid(
+            lambda: format_grid(
                 grid, separator=" ", highlight=highlights, show_coords=True
             )
         )
@@ -47,7 +47,7 @@ class Day102(Solver):
         # 4. Neighbor visualization
         self.debug(c.cyan("\n4. Neighbors of position (4, 1):"))
         self.debug(
-            lambda: print_grid_neighbors(
+            lambda: format_grid_neighbors(
                 grid,
                 (4, 1),
                 ring=1,
@@ -69,7 +69,7 @@ class Day102(Solver):
         modified = grid.set((1, 1), 0).set((3, 0), 0).set((5, 2), 0)
         self.debug(c.cyan("1. Grid diff (shows changes):"))
         self.debug(
-            lambda: print_grid_diff(grid, modified, separator=" ", show_coords=True)
+            lambda: format_grid_diff(grid, modified, separator=" ", show_coords=True)
         )
 
         # 2. Path visualization
@@ -87,7 +87,9 @@ class Day102(Solver):
             (7, 1),
             (8, 1),
         ]
-        self.debug(lambda: print_grid_path(grid, path, separator=" ", show_coords=True))
+        self.debug(
+            lambda: format_grid_path(grid, path, separator=" ", show_coords=True)
+        )
 
         # 3. Region highlighting
         self.debug(c.cyan("\n3. Region highlighting (high values):"))
@@ -96,7 +98,7 @@ class Day102(Solver):
         from fraocme.grid import Region
 
         region = Region(frozenset(high_positions))
-        self.debug(lambda: print_grid(grid, region, separator=" ", show_coords=True))
+        self.debug(lambda: format_grid(grid, region, separator=" ", show_coords=True))
 
         # 4. Large grid truncation demo
         self.debug(c.cyan("\n4. Large grid truncation (10x5 display):"))
@@ -104,7 +106,7 @@ class Day102(Solver):
         large_rows = [[i * 10 + j for j in range(20)] for i in range(15)]
         large_grid = Grid(large_rows)
         self.debug(
-            lambda: print_grid(
+            lambda: format_grid(
                 large_grid, separator=" ", max_rows=10, max_cols=15, show_coords=True
             )
         )

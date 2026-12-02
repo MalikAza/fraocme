@@ -1,9 +1,7 @@
 import re
-import sys
 import unittest
-from io import StringIO
 
-from fraocme.grid import EAST, NORTH, SOUTH, WEST, Grid, print_grid
+from fraocme.grid import EAST, NORTH, SOUTH, WEST, Grid, format_grid
 
 
 class TestGridParser(unittest.TestCase):
@@ -149,73 +147,58 @@ class TestGridPrinter(unittest.TestCase):
 
     """Test grid printer functions."""
 
-    def test_print_grid_basic(self):
+    def test_format_grid_basic(self):
         """Test printing basic grid."""
         grid = [["a", "b"], ["c", "d"]]
 
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_grid(grid)
-        sys.stdout = sys.__stdout__
+        result = format_grid(grid)
 
-        output = captured_output.getvalue().strip().split("\n")
+        output = result.strip().split("\n")
         # First line is info, second is col header, then grid rows
         self.assertIn("Grid", self.strip_ansi(output[0]))
         self.assertEqual(self.strip_row_header(self.strip_ansi(output[2])), "ab")
         self.assertEqual(self.strip_row_header(self.strip_ansi(output[3])), "cd")
 
-    def test_print_grid_with_separator(self):
+    def test_format_grid_with_separator(self):
         """Test printing grid with separator."""
         grid = [["a", "b"], ["c", "d"]]
 
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_grid(grid, separator=" ")
-        sys.stdout = sys.__stdout__
+        result = format_grid(grid, separator=" ")
 
-        output = captured_output.getvalue().strip().split("\n")
+        output = result.strip().split("\n")
         self.assertIn("Grid", self.strip_ansi(output[0]))
         self.assertEqual(self.strip_row_header(self.strip_ansi(output[2])), "a b")
         self.assertEqual(self.strip_row_header(self.strip_ansi(output[3])), "c d")
 
-    def test_print_grid_with_numbers(self):
+    def test_format_grid_with_numbers(self):
         """Test printing grid with numbers."""
         grid = [[1, 2], [3, 4]]
 
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_grid(grid, separator=",")
-        sys.stdout = sys.__stdout__
+        result = format_grid(grid, separator=",")
 
-        output = captured_output.getvalue().strip().split("\n")
+        output = result.strip().split("\n")
         self.assertIn("Grid", self.strip_ansi(output[0]))
         self.assertEqual(self.strip_row_header(self.strip_ansi(output[2])), "1,2")
         self.assertEqual(self.strip_row_header(self.strip_ansi(output[3])), "3,4")
 
-    def test_print_grid_with_highlight(self):
+    def test_format_grid_with_highlight(self):
         """Test printing grid with highlighted positions."""
         grid = [["a", "b"], ["c", "d"]]
         highlight = {(0, 0), (1, 1)}
 
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_grid(grid, highlight=highlight)
-        sys.stdout = sys.__stdout__
+        result = format_grid(grid, highlight=highlight)
 
-        output = captured_output.getvalue()
+        output = result
         # Should contain ANSI codes for highlighting
         self.assertIn("\033[", output)
 
-    def test_print_grid_empty(self):
+    def test_format_grid_empty(self):
         """Test printing empty grid."""
         grid = []
 
-        captured_output = StringIO()
-        sys.stdout = captured_output
-        print_grid(grid)
-        sys.stdout = sys.__stdout__
+        result = format_grid(grid)
 
-        output = captured_output.getvalue().strip()
+        output = result.strip()
         # Should print only the info line for empty grid
         self.assertIn("Grid", output)
 

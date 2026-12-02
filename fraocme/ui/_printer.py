@@ -3,23 +3,21 @@ import statistics
 from ._colors import c
 
 
-def print_header(text: str, width: int = 30) -> None:
-    """Print a festive header with Christmas decorations."""
+def format_header(text: str, width: int = 30) -> str:
+    """Format a festive header with Christmas decorations."""
     border = "❄ " + "═" * (width - 4) + " ❄"
-    print(f"\n{border}")
-    print(f"  🎄 {text}")
-    print(border)
+    return f"\n{border}\n  🎄 {text}\n{border}"
 
 
-def print_section(text: str, width: int = 30) -> None:
-    """Print a section divider with winter theme."""
+def format_section(text: str, width: int = 30) -> str:
+    """Format a section divider with winter theme."""
     stars = "⭐" * 3
-    print(f"\n{stars} {text} {stars}")
+    return f"\n{stars} {text} {stars}"
 
 
 def print_day_header(day: int) -> None:
     """Print a festive day header."""
-    print_header("Day " + c.bold(c.green(str(day))))
+    print(format_header("Day " + c.bold(c.green(str(day)))))
 
 
 def print_part_result(part: int, answer: int, elapsed_ms: float) -> None:
@@ -81,23 +79,23 @@ def print_benchmark(
     print(c.muted(line))
 
 
-def print_row_stats(row: list[int]) -> None:
+def format_row_stats(row: list[int]) -> str:
     """
-    Print a row with colored stats:
+    Format a row with colored stats:
     - Green: maximum value
     - Red: minimum value
     - Yellow: median value
     - Muted: everything else
     """
+    out: list[str] = []
     if not row:
-        print("Empty row")
-        return
+        return "Empty row"
 
     min_val = min(row)
     max_val = max(row)
     median_val = statistics.median(row)
     avg_val = statistics.mean(row)
-    print(
+    out.append(
         f"📊 Stats → {c.red('Min')}: {c.red(str(min_val))} │ "
         f"{c.green('Max')}: {c.green(str(max_val))} │ "
         f"{c.yellow('Med')}: {c.yellow(str(median_val))} │ "
@@ -111,24 +109,25 @@ def print_row_stats(row: list[int]) -> None:
             colored_val = c.underline(colored_val)
         colored.append(colored_val)
 
-    print("[" + ", ".join(colored) + "]")
+    out.append("[" + ", ".join(colored) + "]")
+    return "\n".join(out)
 
 
-def print_dict_row(data: dict[int, list[int]], key: int) -> None:
+def format_dict_row(data: dict[int, list[int]], key: int) -> str:
     """
-    Print a single row from a dict by key with stats.
+    Format a single row from a dict by key with stats.
 
     Args:
         data: Dict from parse_adjacency_list
-        key: The key to print
+        key: The key to format
 
     Example:
         data = {190: [10, 19], 3267: [81, 40, 27]}
-        print_dict_row(data, 190)
+        format_dict_row(data, 190)
     """
+    out: list[str] = []
     if key not in data:
-        print(f"{c.red('Key not found')}: {key}")
-        return
+        return f"{c.red('Key not found')}: {key}"
 
     values = data[key]
     min_val = min(values)
@@ -137,7 +136,7 @@ def print_dict_row(data: dict[int, list[int]], key: int) -> None:
     avg_val = statistics.mean(values)
 
     # Stats line
-    print(
+    out.append(
         f"📊 Stats → {c.red('Min')}: {c.red(str(min_val))} │ "
         f"{c.green('Max')}: {c.green(str(max_val))} │ "
         f"{c.yellow('Med')}: {c.yellow(str(median_val))} │ "
@@ -147,24 +146,25 @@ def print_dict_row(data: dict[int, list[int]], key: int) -> None:
     # Colored values
     colored = [c.stat(val, min_val, max_val, median_val) for val in values]
 
-    print(f"{c.cyan(str(key))} → [{', '.join(colored)}]")
+    out.append(f"{c.cyan(str(key))} → [{', '.join(colored)}]")
+    return "\n".join(out)
 
 
-def print_dict_head(data: dict[int, list[int]], n: int = 5) -> None:
+def format_dict_head(data: dict[int, list[int]], n: int = 5) -> str:
     """
-    Print first N rows from a dict with key stats.
+    Format first N rows from a dict with key stats.
 
     Args:
         data: Dict from parse_adjacency_list
-        n: Number of rows to print (default: 5)
+        n: Number of rows to format (default: 5)
 
     Example:
         data = {190: [10, 19], 3267: [81, 40, 27], 83: [17, 5]}
-        print_dict_head(data, 2)
+        format_dict_head(data, 2)
     """
+    out: list[str] = []
     if not data:
-        print("Empty dict")
-        return
+        return "Empty dict"
 
     keys = list(data.keys())
     all_keys = keys
@@ -183,14 +183,14 @@ def print_dict_head(data: dict[int, list[int]], n: int = 5) -> None:
     median_val = statistics.median(all_values)
     avg_val = statistics.mean(all_values)
 
-    print(
+    out.append(
         f"🔑 Keys ({c.cyan(str(len(all_keys)))}) → "
         f"{c.red('Min')}: {c.red(str(min_key))} │ "
         f"{c.green('Max')}: {c.green(str(max_key))} │ "
         f"{c.yellow('Med')}: {c.yellow(str(median_key))} │ "
         f"{c.cyan('Avg')}: {c.cyan(f'{avg_key:.2f}')}"
     )
-    print(
+    out.append(
         f"📊 Values → "
         f"{c.red('Min')}: {c.red(str(min_val))} │ "
         f"{c.green('Max')}: {c.green(str(max_val))} │ "
@@ -208,18 +208,21 @@ def print_dict_head(data: dict[int, list[int]], n: int = 5) -> None:
         # Color values based on all values
         colored = [c.stat(val, min_val, max_val, median_val) for val in values]
 
-        print(f"{key_str} → [{', '.join(colored)}]")
+        out.append(f"{key_str} → [{', '.join(colored)}]")
 
     remaining = len(all_keys) - n
     if remaining > 0:
-        print(c.muted(f"... and {remaining} more"))
+        out.append(c.muted(f"... and {remaining} more"))
+    return "\n".join(out)
 
 
-def print_max_in_rows(grid: list[list[int]]) -> None:
-    """Print the maximum value in each row."""
+def format_max_in_rows(grid: list[list[int]]) -> str:
+    """Format the maximum value in each row (one per line)."""
+    out: list[str] = []
     for row in grid:
         if row:
             max_val = max(row)
-            print(max_val)
+            out.append(str(max_val))
         else:
-            print("Empty row")
+            out.append("Empty row")
+    return "\n".join(out)
