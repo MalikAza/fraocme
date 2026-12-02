@@ -325,12 +325,12 @@ class TestCmdRun(unittest.TestCase):
 class TestCmdStats(unittest.TestCase):
     """Test cmd_stats function."""
 
-    @patch("fraocme.profiling.printer.print_stats_day")
-    @patch("fraocme.profiling.printer.print_stats_summary_table")
-    @patch("fraocme.cli.print_header")
+    @patch("fraocme.profiling._printer.print_stats_day")
+    @patch("fraocme.profiling._printer.print_stats_summary_table")
+    @patch("fraocme.cli.format_header")
     @patch("fraocme.cli.Stats")
     def test_cmd_stats_all(
-        self, mock_stats_class, mock_print_header, mock_summary_table, mock_stats_day
+        self, mock_stats_class, mock_format_header, mock_summary_table, mock_stats_day
     ):
         """Test stats command for all days."""
         mock_stats = MagicMock()
@@ -349,15 +349,15 @@ class TestCmdStats(unittest.TestCase):
 
         cmd_stats(args)
 
-        mock_print_header.assert_called_once()
+        mock_format_header.assert_called_once()
         self.assertEqual(mock_stats_day.call_count, 2)
         mock_summary_table.assert_not_called()
 
-    @patch("fraocme.profiling.printer.print_stats_day")
-    @patch("fraocme.cli.print_header")
+    @patch("fraocme.profiling._printer.print_stats_day")
+    @patch("fraocme.cli.format_header")
     @patch("fraocme.cli.Stats")
     def test_cmd_stats_specific_day(
-        self, mock_stats_class, mock_print_header, mock_stats_day
+        self, mock_stats_class, mock_format_header, mock_stats_day
     ):
         """Test stats command for specific day."""
         mock_stats = MagicMock()
@@ -376,11 +376,11 @@ class TestCmdStats(unittest.TestCase):
             5, mock_stats.get_day.return_value, best_only=False
         )
 
-    @patch("fraocme.profiling.printer.print_stats_summary_table")
-    @patch("fraocme.cli.print_header")
+    @patch("fraocme.profiling._printer.print_stats_summary_table")
+    @patch("fraocme.cli.format_header")
     @patch("fraocme.cli.Stats")
     def test_cmd_stats_best_only(
-        self, mock_stats_class, mock_print_header, mock_summary_table
+        self, mock_stats_class, mock_format_header, mock_summary_table
     ):
         """Test stats command with best_only flag."""
         mock_stats = MagicMock()
