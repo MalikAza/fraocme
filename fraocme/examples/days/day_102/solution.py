@@ -66,7 +66,7 @@ class Day102(Solver):
         self.debug(c.bold("\n=== Part 2: Advanced Grid Printing ===\n"))
 
         # 1. Create a modified grid for diff demo
-        modified = grid.set(1, 1, 0).set(3, 0, 0).set(5, 2, 0)
+        modified = grid.set((1, 1), 0).set((3, 0), 0).set((5, 2), 0)
         self.debug(c.cyan("1. Grid diff (shows changes):"))
         self.debug(
             lambda: print_grid_diff(grid, modified, separator=" ", show_coords=True)

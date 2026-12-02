@@ -114,7 +114,7 @@ def print_grid(
         if hasattr(grid, "at"):
             for y in range(height):
                 for x in range(width):
-                    sample = grid.at(x, y)
+                    sample = grid.at((x, y))
                     if sample is not None:
                         break
                 if sample is not None:
@@ -168,7 +168,7 @@ def print_grid(
         # Cells
         for col_idx in range(num_cols):
             x = start_x + col_idx
-            cell = grid[y][x] if isinstance(grid, list) else grid.at(x, y)
+            cell = grid[y][x] if isinstance(grid, list) else grid.at((x, y))
             cell_str = str(cell)
             if highlight and (x, y) in highlight:
                 cell_str = c.cyan(cell_str)
@@ -225,7 +225,7 @@ def print_grid_heatmap(
     values = []
     for y in range(grid.height):
         for x in range(grid.width):
-            cell = grid.at(x, y)
+            cell = grid.at((x, y))
             val = value_fn(cell) if value_fn else cell
             if isinstance(val, (int, float)):
                 values.append(val)
@@ -270,7 +270,7 @@ def print_grid_heatmap(
 
         for col_idx in range(num_cols):
             x = start_x + col_idx
-            cell = grid.at(x, y)
+            cell = grid.at((x, y))
             val = value_fn(cell) if value_fn else cell
 
             # Color based on value
@@ -358,7 +358,7 @@ def print_grid_path(
         for col_idx in range(num_cols):
             x = start_x + col_idx
             pos = (x, y)
-            cell = grid.at(x, y)
+            cell = grid.at((x, y))
 
             if pos in path_set:
                 idx = path_indices[pos]
@@ -436,7 +436,7 @@ def print_grid_diff(
 
     Example:
         original = Grid.from_chars("abc\\ndef\\nghi")
-        modified = original.set(1, 1, "X")
+        modified = original.set((1, 1), "X")
         print_grid_diff(original, modified)  # Shows X highlighted
     """
     if grid1.dimensions != grid2.dimensions:
@@ -472,8 +472,8 @@ def print_grid_diff(
 
         for col_idx in range(num_cols):
             x = start_x + col_idx
-            cell1 = grid1.at(x, y)
-            cell2 = grid2.at(x, y)
+            cell1 = grid1.at((x, y))
+            cell2 = grid2.at((x, y))
 
             if cell1 != cell2:
                 cell_str = c.success(str(cell2))  # Green for changes
@@ -567,7 +567,7 @@ def print_grid_neighbors(
         for col_idx in range(num_cols):
             x = start_x + col_idx
             cell_pos = (x, y)
-            cell = grid.at(x, y)
+            cell = grid.at((x, y))
 
             if cell_pos == pos:
                 cell_str = c.success(str(cell))  # Green for center
@@ -722,7 +722,7 @@ def print_grid_animated(
             for col_idx in range(num_cols):
                 x = start_x + col_idx
                 pos = (x, y)
-                cell = grid.at(x, y)
+                cell = grid.at((x, y))
 
                 if pos == current_pos:
                     # Current position - bright cyan/bold @ symbol
@@ -909,7 +909,7 @@ def print_grid_animated_with_direction(
             for col_idx in range(num_cols):
                 x = start_x + col_idx
                 pos = (x, y)
-                cell = grid.at(x, y)
+                cell = grid.at((x, y))
 
                 if pos == current_pos:
                     # Show arrow for current direction

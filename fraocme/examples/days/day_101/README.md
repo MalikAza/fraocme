@@ -53,14 +53,13 @@ if next_pos is None:
 
 ### 6. Cell Access
 ```python
-cell = grid.at(x, y)          # Access by (x, y)
-cell = grid[y][x]             # Or by [row][col]
+cell = grid.at((x, y))        # Access by (x, y)
 ```
 
 ### 7. Immutable Updates
 ```python
 # Create new grid with obstacle added
-new_grid = grid.set(x, y, '#')
+new_grid = grid.set((x, y), '#')
 # Original grid unchanged!
 ```
 
@@ -117,7 +116,7 @@ while True:
 Tests each empty position by creating a modified grid:
 ```python
 for obstacle_pos in empty_positions:
-    test_grid = grid.set(*obstacle_pos, '#')
+    test_grid = grid.set(obstacle_pos, '#')
     if creates_loop(test_grid, start):
         loop_count += 1
 ```

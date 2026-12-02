@@ -105,7 +105,7 @@ def flood_fill(
     pred_fn = _normalize_predicate(predicate)
 
     # Check if start position matches
-    if not grid.in_bounds(start) or not pred_fn(grid.at(*start)):
+    if not grid.in_bounds(start) or not pred_fn(grid.at(start)):
         return Region(frozenset())
 
     visited = set()
@@ -126,7 +126,7 @@ def flood_fill(
             next_pos = grid.neighbor(current, direction)
 
             if next_pos and next_pos not in visited:
-                if pred_fn(grid.at(*next_pos)):
+                if pred_fn(grid.at(next_pos)):
                     stack.append(next_pos)
 
     return Region(frozenset(positions))
@@ -170,7 +170,7 @@ def find_regions(grid: Grid[T], predicate: Callable[[T], bool] | T) -> list[Regi
         for x in range(grid.width):
             pos = (x, y)
 
-            if pos not in visited_global and pred_fn(grid.at(x, y)):
+            if pos not in visited_global and pred_fn(grid.at((x, y))):
                 # Found new region - flood fill from here
                 region = flood_fill(grid, pos, predicate)
                 regions.append(region)

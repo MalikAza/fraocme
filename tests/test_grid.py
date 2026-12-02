@@ -14,30 +14,30 @@ class TestGridParser(unittest.TestCase):
         """Test parsing 2D integer grid."""
         raw = "123\n456"
         grid = Grid.from_ints(raw)
-        self.assertEqual(grid.at(0, 0), 1)
-        self.assertEqual(grid.at(2, 1), 6)
+        self.assertEqual(grid.at((0, 0)), 1)
+        self.assertEqual(grid.at((2, 1)), 6)
         self.assertEqual(grid.dimensions, (3, 2))
 
     def test_from_chars(self):
         """Test parsing character grid."""
         raw = "abc\ndef"
         grid = Grid.from_chars(raw)
-        self.assertEqual(grid.at(0, 0), "a")
-        self.assertEqual(grid.at(2, 1), "f")
+        self.assertEqual(grid.at((0, 0)), "a")
+        self.assertEqual(grid.at((2, 1)), "f")
         self.assertEqual(grid.dimensions, (3, 2))
 
     def test_from_dense(self):
         """Test parsing space-separated grid."""
         raw = "10 20 30\n40 50 60"
         grid = Grid.from_dense(raw)
-        self.assertEqual(grid.at(0, 0), 10)
-        self.assertEqual(grid.at(2, 1), 60)
+        self.assertEqual(grid.at((0, 0)), 10)
+        self.assertEqual(grid.at((2, 1)), 60)
 
     def test_from_dense_default_splits_on_whitespace(self):
         """None (default) splits on any run of whitespace."""
         grid = Grid.from_dense("10  20   30\n40\t50 60")
         self.assertEqual(grid.dimensions, (3, 2))
-        self.assertEqual(grid.at(2, 1), 60)
+        self.assertEqual(grid.at((2, 1)), 60)
 
     def test_from_dense_str_is_literal(self):
         """A str delimiter is literal, so regex metacharacters work."""
@@ -46,87 +46,87 @@ class TestGridParser(unittest.TestCase):
                 f"a{delim}b\nc{delim}d", delimiter=delim, cell_parser=str
             )
             self.assertEqual(grid.dimensions, (2, 2))
-            self.assertEqual(grid.at(1, 1), "d")
+            self.assertEqual(grid.at((1, 1)), "d")
 
     def test_from_dense_regex_single_space(self):
         """Test regex splitting with single space delimiter."""
         raw = "10 20 30\n40 50 60"
         grid = Grid.from_dense(raw, delimiter=" ")
         self.assertEqual(grid.dimensions, (3, 2))
-        self.assertEqual(grid.at(0, 0), 10)
-        self.assertEqual(grid.at(1, 0), 20)
-        self.assertEqual(grid.at(2, 0), 30)
-        self.assertEqual(grid.at(0, 1), 40)
-        self.assertEqual(grid.at(2, 1), 60)
+        self.assertEqual(grid.at((0, 0)), 10)
+        self.assertEqual(grid.at((1, 0)), 20)
+        self.assertEqual(grid.at((2, 0)), 30)
+        self.assertEqual(grid.at((0, 1)), 40)
+        self.assertEqual(grid.at((2, 1)), 60)
 
     def test_from_dense_regex_multiple_spaces(self):
         """Test regex splitting with multiple spaces pattern."""
         raw = "10  20   30\n40   50  60"
         grid = Grid.from_dense(raw, delimiter=re.compile(r"\s+"))
         self.assertEqual(grid.dimensions, (3, 2))
-        self.assertEqual(grid.at(0, 0), 10)
-        self.assertEqual(grid.at(2, 0), 30)
-        self.assertEqual(grid.at(2, 1), 60)
+        self.assertEqual(grid.at((0, 0)), 10)
+        self.assertEqual(grid.at((2, 0)), 30)
+        self.assertEqual(grid.at((2, 1)), 60)
 
     def test_from_dense_regex_comma_delimiter(self):
         """Test regex splitting with comma delimiter."""
         raw = "a,b,c\nd,e,f"
         grid = Grid.from_dense(raw, delimiter=",", cell_parser=str)
         self.assertEqual(grid.dimensions, (3, 2))
-        self.assertEqual(grid.at(0, 0), "a")
-        self.assertEqual(grid.at(1, 0), "b")
-        self.assertEqual(grid.at(2, 0), "c")
-        self.assertEqual(grid.at(0, 1), "d")
-        self.assertEqual(grid.at(2, 1), "f")
+        self.assertEqual(grid.at((0, 0)), "a")
+        self.assertEqual(grid.at((1, 0)), "b")
+        self.assertEqual(grid.at((2, 0)), "c")
+        self.assertEqual(grid.at((0, 1)), "d")
+        self.assertEqual(grid.at((2, 1)), "f")
 
     def test_from_dense_regex_comma_or_semicolon(self):
         """Test regex splitting with alternation pattern (comma or semicolon)."""
         raw = "10,20;30\n40;50,60"
         grid = Grid.from_dense(raw, delimiter=re.compile(r"[,;]"))
         self.assertEqual(grid.dimensions, (3, 2))
-        self.assertEqual(grid.at(0, 0), 10)
-        self.assertEqual(grid.at(1, 0), 20)
-        self.assertEqual(grid.at(2, 0), 30)
-        self.assertEqual(grid.at(0, 1), 40)
-        self.assertEqual(grid.at(2, 1), 60)
+        self.assertEqual(grid.at((0, 0)), 10)
+        self.assertEqual(grid.at((1, 0)), 20)
+        self.assertEqual(grid.at((2, 0)), 30)
+        self.assertEqual(grid.at((0, 1)), 40)
+        self.assertEqual(grid.at((2, 1)), 60)
 
     def test_from_dense_regex_mixed_whitespace(self):
         """Test regex splitting with mixed whitespace pattern."""
         raw = "a\tb c\nd e\tf"
         grid = Grid.from_dense(raw, delimiter=re.compile(r"[\s]+"), cell_parser=str)
         self.assertEqual(grid.dimensions, (3, 2))
-        self.assertEqual(grid.at(0, 0), "a")
-        self.assertEqual(grid.at(1, 0), "b")
-        self.assertEqual(grid.at(2, 0), "c")
-        self.assertEqual(grid.at(0, 1), "d")
-        self.assertEqual(grid.at(2, 1), "f")
+        self.assertEqual(grid.at((0, 0)), "a")
+        self.assertEqual(grid.at((1, 0)), "b")
+        self.assertEqual(grid.at((2, 0)), "c")
+        self.assertEqual(grid.at((0, 1)), "d")
+        self.assertEqual(grid.at((2, 1)), "f")
 
     def test_from_dense_regex_custom_pattern(self):
         """Test regex splitting with custom pattern."""
         raw = "10--20--30\n40--50--60"
         grid = Grid.from_dense(raw, delimiter=re.compile(r"--"))
         self.assertEqual(grid.dimensions, (3, 2))
-        self.assertEqual(grid.at(0, 0), 10)
-        self.assertEqual(grid.at(1, 0), 20)
-        self.assertEqual(grid.at(2, 0), 30)
+        self.assertEqual(grid.at((0, 0)), 10)
+        self.assertEqual(grid.at((1, 0)), 20)
+        self.assertEqual(grid.at((2, 0)), 30)
 
     def test_create_with_default_value(self):
         """Test creating grid with default value."""
         grid = Grid.create(3, 2, ".")
         self.assertEqual(grid.dimensions, (3, 2))
-        self.assertEqual(grid.at(0, 0), ".")
-        self.assertEqual(grid.at(2, 1), ".")
+        self.assertEqual(grid.at((0, 0)), ".")
+        self.assertEqual(grid.at((2, 1)), ".")
         # Check all cells have the default value
         for y in range(2):
             for x in range(3):
-                self.assertEqual(grid.at(x, y), ".")
+                self.assertEqual(grid.at((x, y)), ".")
 
     def test_create_with_custom_value(self):
         """Test creating grid with custom value."""
         grid = Grid.create(2, 3, 0)
         self.assertEqual(grid.dimensions, (2, 3))
-        self.assertEqual(grid.at(0, 0), 0)
-        self.assertEqual(grid.at(1, 2), 0)
+        self.assertEqual(grid.at((0, 0)), 0)
+        self.assertEqual(grid.at((1, 2)), 0)
 
     def test_create_invalid_dimensions(self):
         """Test creating grid with invalid dimensions."""
@@ -289,9 +289,9 @@ class TestGridCore(unittest.TestCase):
 
     def test_at_valid(self):
         """Test getting cell value at valid position."""
-        self.assertEqual(self.grid.at(0, 0), "a")
-        self.assertEqual(self.grid.at(1, 1), "e")
-        self.assertEqual(self.grid.at(2, 2), "i")
+        self.assertEqual(self.grid.at((0, 0)), "a")
+        self.assertEqual(self.grid.at((1, 1)), "e")
+        self.assertEqual(self.grid.at((2, 2)), "i")
 
     def test_find_first(self):
         """Test finding first occurrence of a value."""

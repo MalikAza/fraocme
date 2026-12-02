@@ -24,8 +24,7 @@ grid = Grid.from_chars("abc\ndef\nghi")
 grid = Grid.from_dense("1 2 3\n4 5 6")  # space-separated
 
 # Access cells
-value = grid.at(1, 1)  # x=1, y=1 (center cell)
-value = grid[1][1]     # also works (row, then column)
+value = grid.at((1, 1))  # x=1, y=1 (center cell)
 
 # Grid properties
 w, h = grid.dimensions
@@ -79,7 +78,7 @@ print(NORTH.delta)  # (0, -1)
 
 ```python
 # Single cell update (creates new Grid, reuses unchanged rows)
-new_grid = grid.set(1, 1, 9)
+new_grid = grid.set((1, 1), 9)
 
 # Bulk updates (efficient - groups by row)
 changes = {(0, 0): 9, (2, 2): 9, (1, 1): 5}
@@ -191,7 +190,7 @@ positions = grid.filter_positions(lambda pos, val: val > 5)
 
 # Check bounds
 if grid.in_bounds((10, 10)):
-    value = grid.at(10, 10)
+    value = grid.at((10, 10))
 ```
 
 ## Position Convention
@@ -200,7 +199,7 @@ if grid.in_bounds((10, 10)):
 - `x` = column (horizontal, increases right)
 - `y` = row (vertical, increases down)
 
-Grid access: `grid[y][x]` or `grid.at(x, y)`
+Grid access: `grid.at((x, y))`; raw rows via `grid.data[y]`
 
 ```
      x=0 x=1 x=2

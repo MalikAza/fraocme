@@ -17,14 +17,14 @@ class Grid(Generic[T]):
     Supports lazy indexing, efficient transformations, and neighbor queries.
 
     Position convention: (x, y) where x is column, y is row.
-    Grid access: grid[y][x] or grid.at(x, y)
+    Grid access: grid.at((x, y)); raw rows via grid.data[y].
 
     Example:
         grid = Grid.from_chars("abc\ndef")    # 3x2 grid of strings
         grid.width, grid.height               # (3, 2)
-        grid.at(1, 0)                         # 'b'
-        grid = grid.set(0, 1, "z")            # structural sharing copy
-        grid.transpose()[0]                   # first column after transpose
+        grid.at((1, 0))                       # 'b'
+        grid = grid.set((0, 1), "z")          # structural sharing copy
+        grid.transpose().data[0]             # first column after transpose
     """
 
     __slots__ = ("data", "_index", "_width", "_height")
@@ -140,13 +140,12 @@ class Grid(Generic[T]):
         """Get grid dimensions as (width, height)."""
         return (self._width, self._height)
 
-    def at(self, x: int, y: int) -> T:
+    def at(self, pos: Position) -> T:
         """
         Get value at position (x, y).
 
         Args:
-            x: Column index
-            y: Row index
+            pos: (x, y) position
 
         Returns:
             Value at the position
@@ -154,35 +153,28 @@ class Grid(Generic[T]):
         Raises:
             IndexError: If position is out of bounds
         """
+        x, y = pos
         return self.data[y][x]
-
-    def __getitem__(self, key: int) -> tuple[T, ...]:
-        """
-        Support subscript access: grid[y] returns row tuple.
-
-        Enables grid[y][x] syntax for cell access.
-        """
-        return self.data[key]
 
     def in_bounds(self, pos: Position) -> bool:
         """Check if position is within grid boundaries."""
         x, y = pos
         return 0 <= x < self.width and 0 <= y < self.height
 
-    def set(self, x: int, y: int, value: T) -> "Grid[T]":
+    def set(self, pos: Position, value: T) -> "Grid[T]":
         """
         Create new Grid with updated value at (x, y).
 
         Uses structural sharing - only copies the affected row.
 
         Args:
-            x: Column index
-            y: Row index
+            pos: (x, y) position
             value: New value
 
         Returns:
             New Grid instance with the change
         """
+        x, y = pos
         # Create new row with updated value
         old_row = self.data[y]
         new_row = old_row[:x] + (value,) + old_row[x + 1 :]
@@ -336,7 +328,7 @@ class Grid(Generic[T]):
 
         """
         neighbors = self.get_neighbors(pos, ring, include_diagonals)
-        return [(neighbor, self.at(*neighbor)) for neighbor in neighbors]
+        return [(neighbor, self.at(neighbor)) for neighbor in neighbors]
 
     def neighbor(
         self, pos: Position, direction: Direction, distance: int = 1

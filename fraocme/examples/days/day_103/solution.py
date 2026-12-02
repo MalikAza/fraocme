@@ -45,7 +45,7 @@ class Day103(Solver):
                 break
 
             # Check for obstacle
-            if grid.at(*next_pos) == "#":
+            if grid.at(next_pos) == "#":
                 # Turn right at obstacle
                 direction = turn_right(direction)
                 directions.append(direction)

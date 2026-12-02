@@ -184,39 +184,39 @@ class TestTransformations(unittest.TestCase):
     def test_rotate_90(self):
         """Test 90-degree clockwise rotation."""
         rotated = self.grid.rotate_90()
-        self.assertEqual(rotated.at(0, 0), "g")
-        self.assertEqual(rotated.at(2, 2), "c")
+        self.assertEqual(rotated.at((0, 0)), "g")
+        self.assertEqual(rotated.at((2, 2)), "c")
 
     def test_rotate_180(self):
         """Test 180-degree rotation."""
         rotated = self.grid.rotate_180()
-        self.assertEqual(rotated.at(0, 0), "i")
-        self.assertEqual(rotated.at(2, 2), "a")
+        self.assertEqual(rotated.at((0, 0)), "i")
+        self.assertEqual(rotated.at((2, 2)), "a")
 
     def test_rotate_270(self):
         """Test 270-degree rotation."""
         rotated = self.grid.rotate_270()
-        self.assertEqual(rotated.at(0, 0), "c")
-        self.assertEqual(rotated.at(2, 2), "g")
+        self.assertEqual(rotated.at((0, 0)), "c")
+        self.assertEqual(rotated.at((2, 2)), "g")
 
     def test_flip_horizontal(self):
         """Test horizontal flip."""
         flipped = self.grid.flip_horizontal()
-        self.assertEqual(flipped.at(0, 0), "c")
-        self.assertEqual(flipped.at(2, 0), "a")
+        self.assertEqual(flipped.at((0, 0)), "c")
+        self.assertEqual(flipped.at((2, 0)), "a")
 
     def test_flip_vertical(self):
         """Test vertical flip."""
         flipped = self.grid.flip_vertical()
-        self.assertEqual(flipped.at(0, 0), "g")
-        self.assertEqual(flipped.at(0, 2), "a")
+        self.assertEqual(flipped.at((0, 0)), "g")
+        self.assertEqual(flipped.at((0, 2)), "a")
 
     def test_transpose(self):
         """Test matrix transpose."""
         transposed = self.grid.transpose()
-        self.assertEqual(transposed.at(0, 0), "a")
-        self.assertEqual(transposed.at(1, 0), "d")
-        self.assertEqual(transposed.at(0, 1), "b")
+        self.assertEqual(transposed.at((0, 0)), "a")
+        self.assertEqual(transposed.at((1, 0)), "d")
+        self.assertEqual(transposed.at((0, 1)), "b")
         self.assertEqual(transposed.dimensions, (3, 3))
 
 
@@ -288,7 +288,7 @@ class TestPrinterFunctions(unittest.TestCase):
     def test_print_grid_diff(self):
         """Test diff printing."""
         grid1 = Grid.from_chars("abc\ndef\nghi")
-        grid2 = grid1.set(1, 1, "X")
+        grid2 = grid1.set((1, 1), "X")
         output = self._capture_print(lambda: print_grid_diff(grid1, grid2))
         self.assertIn("X", output)
 
@@ -359,24 +359,24 @@ class TestGridSetOperations(unittest.TestCase):
 
     def test_set_updates_value(self):
         """Test single cell update."""
-        new_grid = self.grid.set(1, 1, 99)
-        self.assertEqual(new_grid.at(1, 1), 99)
-        self.assertEqual(self.grid.at(1, 1), 5)  # Original unchanged
+        new_grid = self.grid.set((1, 1), 99)
+        self.assertEqual(new_grid.at((1, 1)), 99)
+        self.assertEqual(self.grid.at((1, 1)), 5)  # Original unchanged
 
     def test_bulk_set(self):
         """Test multiple cell updates."""
         changes = {(0, 0): 0, (2, 2): 0, (1, 1): 0}
         new_grid = self.grid.bulk_set(changes)
-        self.assertEqual(new_grid.at(0, 0), 0)
-        self.assertEqual(new_grid.at(2, 2), 0)
-        self.assertEqual(new_grid.at(1, 1), 0)
-        self.assertEqual(new_grid.at(0, 1), 4)  # Unchanged
+        self.assertEqual(new_grid.at((0, 0)), 0)
+        self.assertEqual(new_grid.at((2, 2)), 0)
+        self.assertEqual(new_grid.at((1, 1)), 0)
+        self.assertEqual(new_grid.at((0, 1)), 4)  # Unchanged
 
     def test_map_transform(self):
         """Test map function."""
         doubled = self.grid.map(lambda x: x * 2)
-        self.assertEqual(doubled.at(0, 0), 2)
-        self.assertEqual(doubled.at(1, 1), 10)
+        self.assertEqual(doubled.at((0, 0)), 2)
+        self.assertEqual(doubled.at((1, 1)), 10)
 
 
 class TestGridEdgeCases(unittest.TestCase):
