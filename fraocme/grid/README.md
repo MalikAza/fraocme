@@ -121,8 +121,7 @@ When to choose which:
 Examples:
 ```python
 from fraocme.geometry import manhattan_distance
-from fraocme.grid import Grid, bfs, dijkstra, a_star
-from fraocme.grid.directions import CARDINALS
+from fraocme.grid import CARDINALS, Grid, a_star, bfs, dijkstra
 
 grid = Grid.from_chars("""
 S..
@@ -169,7 +168,7 @@ if path:
 
 ```python
 # Flood fill from a position
-from fraocme.grid.regions import find_regions, flood_fill
+from fraocme.grid import find_regions, flood_fill
 
 region = flood_fill(grid, (0, 0), lambda pos, val: val == '.')
 

@@ -110,7 +110,7 @@ Tests for the `fraocme.ui` module:
   - `print_section()` - section dividers
 
 ### `test_common.py`
-Tests for the `fraocme.common` module:
+Tests for the flat modules `fraocme.parse`, `fraocme.ranges`, `fraocme.sequences`, `fraocme.core` (`memoize_recursive`) and the `fraocme.ui` row/dict printers:
 - **Printer**: Common printing utilities
   - `print_max_in_rows()` - display maximum value per row
 

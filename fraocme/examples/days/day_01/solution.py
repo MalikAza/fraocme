@@ -1,7 +1,7 @@
 """
 Day 01 Example: Parser Functions
 
-Demonstrates all common parser functions from fraocme.common.parser:
+Demonstrates all common parser functions from fraocme.parse:
 - sections() - Parse blocks separated by blank lines
 - lines() - Parse as list of strings
 - ints() - Parse as list of integers
