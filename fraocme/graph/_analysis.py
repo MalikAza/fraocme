@@ -10,7 +10,7 @@ def reverse_graph(graph: dict[str, list[str]]) -> dict[str, list[str]]:
 
     Example:
         >>> reverse_graph({'A': ['B', 'C'], 'B': ['C']})
-        {'B': ['A'], 'C': ['A', 'B']}
+        {'A': [], 'B': ['A'], 'C': ['A', 'B']}
     """
     reversed_graph = {}
     for node, neighbors in graph.items():
@@ -28,8 +28,8 @@ def get_all_nodes(graph: dict[str, list[str]]) -> set[str]:
     Get all nodes in graph (including those only appearing as neighbors).
 
     Example:
-        >>> get_all_nodes({'A': ['B', 'C']})
-        {'A', 'B', 'C'}
+        >>> sorted(get_all_nodes({'A': ['B', 'C']}))
+        ['A', 'B', 'C']
     """
     nodes = set(graph.keys())
     for neighbors in graph.values():
@@ -114,8 +114,16 @@ def count_paths_with_length(
         Dict mapping path_length -> count of paths with that length
 
     Example:
-        >>> count_paths_with_length(graph, 'you', 'out')
-        {3: 2, 4: 3}  # 2 paths of length 3, 3 paths of length 4
+        Length is the number of edges. Here 3 paths have length 3 and 2 paths
+        have length 4:
+
+        >>> graph = {
+        ...     'you': ['bbb', 'ccc'], 'bbb': ['ddd', 'eee'],
+        ...     'ccc': ['ddd', 'eee', 'fff'], 'ddd': ['ggg'],
+        ...     'eee': ['out'], 'fff': ['out'], 'ggg': ['out'],
+        ... }
+        >>> sorted(count_paths_with_length(graph, 'you', 'out').items())
+        [(3, 3), (4, 2)]
     """
     from collections import defaultdict
 
@@ -159,8 +167,18 @@ def enumerate_all_paths(
         List of paths, where each path is a list of nodes
 
     Example:
-        >>> enumerate_all_paths(graph, 'you', 'out')
-        [['you', 'bbb', 'ddd', 'ggg', 'out'], ['you', 'bbb', 'eee', 'out'], ...]
+        >>> graph = {
+        ...     'you': ['bbb', 'ccc'], 'bbb': ['ddd', 'eee'],
+        ...     'ccc': ['ddd', 'eee', 'fff'], 'ddd': ['ggg'],
+        ...     'eee': ['out'], 'fff': ['out'], 'ggg': ['out'],
+        ... }
+        >>> paths = enumerate_all_paths(graph, 'you', 'out')
+        >>> len(paths)
+        5
+        >>> paths[0]
+        ['you', 'bbb', 'ddd', 'ggg', 'out']
+        >>> enumerate_all_paths(graph, 'you', 'out', max_paths=2)
+        [['you', 'bbb', 'ddd', 'ggg', 'out'], ['you', 'bbb', 'eee', 'out']]
     """
     all_paths = []
 
@@ -187,8 +205,18 @@ def enumerate_paths_generator(graph: dict[str, list[str]], start: str, end: str)
     Generator version - yields paths one at a time (memory efficient).
 
     Example:
+        >>> graph = {
+        ...     'you': ['bbb', 'ccc'], 'bbb': ['ddd', 'eee'],
+        ...     'ccc': ['ddd', 'eee', 'fff'], 'ddd': ['ggg'],
+        ...     'eee': ['out'], 'fff': ['out'], 'ggg': ['out'],
+        ... }
         >>> for path in enumerate_paths_generator(graph, 'you', 'out'):
         ...     print(path)
+        ['you', 'bbb', 'ddd', 'ggg', 'out']
+        ['you', 'bbb', 'eee', 'out']
+        ['you', 'ccc', 'ddd', 'ggg', 'out']
+        ['you', 'ccc', 'eee', 'out']
+        ['you', 'ccc', 'fff', 'out']
     """
 
     def dfs(node: str, path: list[str]):
@@ -216,8 +244,11 @@ def find_critical_nodes(graph: dict[str, list[str]], start: str, end: str) -> se
     These are "critical" - if they fail, no path exists.
 
     Example:
-        >>> find_critical_nodes(graph, 'you', 'out')
-        {'you', 'out'}  # These must appear in every path
+        Every path goes through A, B and E:
+
+        >>> graph = {'A': ['B'], 'B': ['C', 'D'], 'C': ['E'], 'D': ['E']}
+        >>> sorted(find_critical_nodes(graph, 'A', 'E'))
+        ['A', 'B', 'E']
     """
     all_paths = enumerate_all_paths(graph, start, end)
     if not all_paths:
@@ -238,8 +269,11 @@ def find_bottleneck_edges(
     Find edges that appear in ALL paths from start to end.
 
     Example:
-        >>> find_bottleneck_edges(graph, 'A', 'D')
-        {('A', 'B'), ('C', 'D')}  # If A->B or C->D fails, no path exists
+        If A->B fails, no path exists:
+
+        >>> graph = {'A': ['B'], 'B': ['C', 'D'], 'C': ['E'], 'D': ['E']}
+        >>> find_bottleneck_edges(graph, 'A', 'E')
+        {('A', 'B')}
     """
     all_paths = enumerate_all_paths(graph, start, end)
     if not all_paths:
@@ -262,8 +296,13 @@ def paths_through_node(
     Count paths from start to end that pass through a specific node.
 
     Example:
+        >>> graph = {
+        ...     'you': ['bbb', 'ccc'], 'bbb': ['ddd', 'eee'],
+        ...     'ccc': ['ddd', 'eee', 'fff'], 'ddd': ['ggg'],
+        ...     'eee': ['out'], 'fff': ['out'], 'ggg': ['out'],
+        ... }
         >>> paths_through_node(graph, 'you', 'out', 'bbb')
-        2  # 2 paths go through 'bbb'
+        2
     """
     # Paths from start to through × Paths from through to end
     paths_to = count_paths_dag(graph, start, through)
@@ -278,8 +317,14 @@ def node_path_counts(
     Count how many paths each node appears in.
 
     Example:
-        >>> node_path_counts(graph, 'you', 'out')
-        {'you': 5, 'bbb': 2, 'ccc': 3, 'ddd': 2, ...}
+        >>> graph = {
+        ...     'you': ['bbb', 'ccc'], 'bbb': ['ddd', 'eee'],
+        ...     'ccc': ['ddd', 'eee', 'fff'], 'ddd': ['ggg'],
+        ...     'eee': ['out'], 'fff': ['out'], 'ggg': ['out'],
+        ... }
+        >>> counts = node_path_counts(graph, 'you', 'out')
+        >>> counts['you'], counts['bbb'], counts['ccc'], counts['ddd']
+        (5, 2, 3, 2)
     """
     return {
         node: paths_through_node(graph, start, end, node)

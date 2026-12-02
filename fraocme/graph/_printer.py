@@ -26,8 +26,10 @@ def format_path(
         end: Optional end node (colored red)
 
     Example:
+        The output is colored with ANSI codes (shown here without them).
+
         >>> path = ['you', 'bbb', 'eee', 'out']
-        >>> print(format_path(path, start='you', end='out'))
+        >>> print(format_path(path, start='you', end='out'))  # doctest: +SKIP
         you → bbb → eee → out
     """
     if not path:
@@ -54,7 +56,9 @@ def format_edge(
     Format a single edge with colors.
 
     Example:
-        >>> print(format_edge(('you', 'bbb'), start='you'))
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> print(format_edge(('you', 'bbb'), start='you'))  # doctest: +SKIP
         you → bbb
     """
     src, dst = edge
@@ -82,9 +86,11 @@ def format_node_set(
     Format a set of nodes with colors.
 
     Example:
+        The output is colored with ANSI codes (shown here without them).
+
         >>> critical = {'you', 'out', 'bbb'}
-        >>> print(format_node_set(critical, start='you', end='out'))
-        {you, bbb, out}
+        >>> print(format_node_set(critical, start='you', end='out'))  # doctest: +SKIP
+        {bbb, out, you}
     """
     if not nodes:
         return c.dim("∅")
@@ -112,8 +118,11 @@ def format_edge_set(
     Format a set of edges.
 
     Example:
+        The output is colored with ANSI codes (shown here without them).
+
         >>> bottlenecks = {('you', 'bbb'), ('eee', 'out')}
-        >>> print(format_edge_set(bottlenecks))
+        >>> print(format_edge_set(bottlenecks))  # doctest: +SKIP
+        {eee → out, you → bbb}
     """
     if not edges:
         return c.dim("∅")
@@ -145,8 +154,26 @@ def format_paths(
         group_by_length: Group paths by their length
 
     Example:
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.graph import *
+        >>> graph = {
+        ...     'you': ['bbb', 'ccc'], 'bbb': ['ddd', 'eee'],
+        ...     'ccc': ['ddd', 'eee', 'fff'], 'ddd': ['ggg'],
+        ...     'eee': ['out'], 'fff': ['out'], 'ggg': ['out'],
+        ... }
         >>> paths = enumerate_all_paths(graph, 'you', 'out')
-        >>> print(format_paths(paths, start='you', end='out'))
+        >>> print(format_paths(paths, start='you', end='out'))  # doctest: +SKIP
+        Found 5 paths:
+
+          Length 3:
+            you → bbb → eee → out
+            you → ccc → eee → out
+            you → ccc → fff → out
+
+          Length 4:
+            you → bbb → ddd → ggg → out
+            you → ccc → ddd → ggg → out
     """
     if not paths:
         return c.dim("(no paths)")
@@ -191,8 +218,16 @@ def format_path_count(count: int, start: str, end: str) -> str:
     Format path count with context.
 
     Example:
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.graph import *
+        >>> graph = {
+        ...     'you': ['bbb', 'ccc'], 'bbb': ['ddd', 'eee'],
+        ...     'ccc': ['ddd', 'eee', 'fff'], 'ddd': ['ggg'],
+        ...     'eee': ['out'], 'fff': ['out'], 'ggg': ['out'],
+        ... }
         >>> count = count_paths_dag(graph, 'you', 'out')
-        >>> print(format_path_count(count, 'you', 'out'))
+        >>> print(format_path_count(count, 'you', 'out'))  # doctest: +SKIP
         5 paths from you to out
     """
     start_str = c.green(c.bold(start))
@@ -214,11 +249,19 @@ def format_paths_by_length(
         length_counts: Dict mapping path_length -> count
 
     Example:
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.graph import *
+        >>> graph = {
+        ...     'you': ['bbb', 'ccc'], 'bbb': ['ddd', 'eee'],
+        ...     'ccc': ['ddd', 'eee', 'fff'], 'ddd': ['ggg'],
+        ...     'eee': ['out'], 'fff': ['out'], 'ggg': ['out'],
+        ... }
         >>> counts = count_paths_with_length(graph, 'you', 'out')
-        >>> print(format_paths_by_length(counts))
-        Paths by length:
-          Length 3: 2 paths
-          Length 4: 3 paths
+        >>> print(format_paths_by_length(counts))  # doctest: +SKIP
+        Paths by length (5 total):
+          Length 3: ████████████░░░░░░░░ 3 (60%)
+          Length 4: ████████░░░░░░░░░░░░ 2 (40%)
     """
     if not length_counts:
         return c.dim("(no paths)")
@@ -260,7 +303,24 @@ def format_graph(
         max_nodes: Max nodes to display
 
     Example:
-        >>> print(format_graph(graph, highlight_nodes={'you', 'out'}))
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.graph import *
+        >>> graph = {
+        ...     'you': ['bbb', 'ccc'], 'bbb': ['ddd', 'eee'],
+        ...     'ccc': ['ddd', 'eee', 'fff'], 'ddd': ['ggg'],
+        ...     'eee': ['out'], 'fff': ['out'], 'ggg': ['out'],
+        ... }
+        >>> print(format_graph(graph, highlight_nodes={'you', 'out'}))  # doctest: +SKIP
+        Nodes: 8 │ Edges: 11 │ Sources: 1 │ Sinks: 1
+
+          bbb → [ddd, eee]
+          ccc → [ddd, eee, fff]
+          ddd → [ggg]
+          eee → [out]
+          fff → [out]
+          ggg → [out]
+          you → [bbb, ccc]
     """
     # Calculate sources and sinks
     all_nodes = set(graph.keys())
@@ -354,8 +414,18 @@ def format_critical_nodes(
         end: End node
 
     Example:
-        >>> critical = find_critical_nodes(graph, 'you', 'out')
-        >>> print(format_critical_nodes(critical, start='you', end='out'))
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.graph import *
+        >>> graph = {'A': ['B'], 'B': ['C', 'D'], 'C': ['E'], 'D': ['E']}
+        >>> critical = find_critical_nodes(graph, 'A', 'E')
+        >>> print(format_critical_nodes(critical, start='A', end='E'))  # doctest: +SKIP
+        Critical Nodes (3)
+        Nodes that appear in ALL paths (removal breaks connectivity)
+
+          ▶ A (start)
+          ★ B (critical)
+          ◀ E (end)
     """
     lines = []
 
@@ -401,8 +471,16 @@ def format_bottleneck_edges(
         end: End node for coloring
 
     Example:
-        >>> bottlenecks = find_bottleneck_edges(graph, 'you', 'out')
-        >>> print(format_bottleneck_edges(bottlenecks))
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.graph import *
+        >>> graph = {'A': ['B'], 'B': ['C', 'D'], 'C': ['E'], 'D': ['E']}
+        >>> bottlenecks = find_bottleneck_edges(graph, 'A', 'E')
+        >>> print(format_bottleneck_edges(bottlenecks))  # doctest: +SKIP
+        Bottleneck Edges (1)
+        Edges that appear in ALL paths (removal breaks connectivity)
+
+          ⚡ A → B
     """
     lines = []
 
@@ -439,11 +517,30 @@ def format_node_importance(
         max_display: Max nodes to show
 
     Example:
-        >>> # First compute the data
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.graph import *
+        >>> graph = {
+        ...     'you': ['bbb', 'ccc'], 'bbb': ['ddd', 'eee'],
+        ...     'ccc': ['ddd', 'eee', 'fff'], 'ddd': ['ggg'],
+        ...     'eee': ['out'], 'fff': ['out'], 'ggg': ['out'],
+        ... }
         >>> total = count_paths_dag(graph, 'you', 'out')
         >>> counts = {node: paths_through_node(graph, 'you', 'out', node)
         ...           for node in get_all_nodes(graph)}
         >>> print(format_node_importance(counts, total, start='you', end='out'))
+        ... # doctest: +SKIP
+        Node Importance (5 total paths)
+        How many paths pass through each node
+
+          ◀ out ████████████████████    5 (100.0%)
+          ▶ you ████████████████████    5 (100.0%)
+            ccc ████████████░░░░░░░░    3 ( 60.0%)
+            ggg ████████░░░░░░░░░░░░    2 ( 40.0%)
+            ddd ████████░░░░░░░░░░░░    2 ( 40.0%)
+            bbb ████████░░░░░░░░░░░░    2 ( 40.0%)
+            eee ████████░░░░░░░░░░░░    2 ( 40.0%)
+            fff ████░░░░░░░░░░░░░░░░    1 ( 20.0%)
     """
     if not node_path_counts:
         return c.dim("(no nodes)")
@@ -525,17 +622,32 @@ def format_graph_as_tree(
         path_counts: Optional pre-computed path counts per node
 
     Example:
-        >>> print(format_graph_as_tree(graph, 'you', end='out'))
-        you (5 paths)
+        The output is colored with ANSI codes (shown here without them).
+
+        >>> from fraocme.graph import *
+        >>> graph = {
+        ...     'you': ['bbb', 'ccc'], 'bbb': ['ddd', 'eee'],
+        ...     'ccc': ['ddd', 'eee', 'fff'], 'ddd': ['ggg'],
+        ...     'eee': ['out'], 'fff': ['out'], 'ggg': ['out'],
+        ... }
+        >>> counts = node_path_counts(graph, 'you', 'out')
+        >>> print(format_graph_as_tree(graph, 'you', end='out', path_counts=counts))
+        ... # doctest: +SKIP
+        you (5 total paths)
         ├── bbb (2 paths)
-        │   ├── ddd (1 path)
-        │   │   └── ggg → out ✓
-        │   └── eee → out ✓
+        │   ├── ddd (2 paths)
+        │   │   └── ggg (2 paths)
+        │   │       └── out ✓
+        │   └── eee (2 paths)
+        │       └── out ✓
         └── ccc (3 paths)
-            ├── ddd (1 path)
-            │   └── ggg → out ✓
-            ├── eee → out ✓
-            └── fff → out ✓
+            ├── ddd (2 paths)
+            │   └── ggg (2 paths)
+            │       └── out ✓
+            ├── eee (2 paths)
+            │   └── out ✓
+            └── fff (1 path)
+                └── out ✓
     """
     lines = []
     visited_in_path = set()
